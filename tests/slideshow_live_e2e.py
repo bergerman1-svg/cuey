@@ -94,5 +94,38 @@ async def main():
         await pg.keyboard.press('Space'); await pg.wait_for_timeout(500); s = await pg.evaluate(S)
         ok('…and GO goes on to the next cue', s['cur'] == 1, s)
         ok('no page errors (4)', not errs, errs); await b.close()
+        # 5. Avi 20.12: a show made while ANOTHER cue is on the screen is NEXT; removing the live slide goes on to the next slide
+        TICK = r"(n=>{sel.clear();n.forEach(k=>sel.add(items.find(x=>x.name.replace(/\.png$/,'')===k.replace(/\.png$/,'')).id));makeGroup();const g=Object.keys(groups)[0];groups[g].hold=30;applyGrp(g)})"
+        NM = "({cur:cur>=0?items[cur].name.replace(/\\.png$/,'')+'.png':null,next:nextIdx()>=0?items[nextIdx()].name.replace(/\\.png$/,'')+'.png':null,hold:!!holdTimer,grp:items.map(x=>x.grp?1:0).join(''),black:blackOn})"
+        b, pg, errs = await fresh(p, ['blue.png', 'green.png', 'purple.png', 'red.png', 'yellow.png'])
+        await pg.evaluate("show(1)"); await pg.wait_for_timeout(300)                      # green live; show = red, blue, purple → sits above green
+        await pg.evaluate(TICK + "(['red.png','blue.png','purple.png'])"); await pg.wait_for_timeout(300); s = await pg.evaluate(NM)
+        ok('show made around a live cue that is not in it: the show is NEXT', s['cur'] == 'green.png' and s['next'] in ('blue.png', 'purple.png', 'red.png') and await pg.evaluate("items[nextIdx()].grp!=null"), s)
+        await pg.keyboard.press('Space'); await pg.wait_for_timeout(500); s = await pg.evaluate(NM)
+        ok('…GO runs it', await pg.evaluate("items[cur].grp!=null") and s['hold'], s)
+        await pg.keyboard.press('Space'); await pg.wait_for_timeout(500); s = await pg.evaluate(NM)
+        ok('…and the next GO goes on with the cue after the one that was live', s['cur'] == 'yellow.png', s)
+        ok('no page errors (5a)', not errs, errs); await b.close()
+        b, pg, errs = await fresh(p, ['blue.png', 'green.png', 'purple.png', 'red.png', 'yellow.png'])
+        await pg.evaluate("show(4)"); await pg.wait_for_timeout(300)                      # the last cue live, the show is made of the first three
+        await pg.evaluate(TICK + "(['blue.png','green.png','purple.png'])"); await pg.keyboard.press('Space'); await pg.wait_for_timeout(500); s = await pg.evaluate(NM)
+        ok('the last cue is live, a show is made above it: GO runs the show (it used to do nothing)', s['cur'] == 'blue.png' and s['hold'], s)
+        ok('no page errors (5b)', not errs, errs); await b.close()
+        b, pg, errs = await fresh(p, ['blue.png', 'green.png', 'purple.png', 'red.png', 'yellow.png'])
+        await pg.evaluate("show(0)"); await pg.wait_for_timeout(200); await pg.evaluate("takeSet(4)")   # the operator already took yellow
+        await pg.evaluate(TICK + "(['green.png','purple.png'])"); s = await pg.evaluate(NM)
+        ok('a take the operator already chose stays', s['next'] == 'yellow.png', s); await b.close()
+        b, pg, errs = await fresh(p, ['blue.png', 'green.png', 'purple.png', 'red.png', 'yellow.png'])
+        await pg.evaluate(TICK + "(['blue.png','green.png','purple.png'])"); await pg.evaluate("grpAct(Object.keys(groups)[0],'tog')"); await pg.keyboard.press('Space'); await pg.wait_for_timeout(400)
+        await pg.evaluate("(()=>{sel.clear();sel.add(items[cur].id);cueDel()})()"); await pg.wait_for_timeout(600)
+        asked = await pg.locator('.uiq button[data-v=yes]').count(); s = await pg.evaluate(NM)
+        ok('the live slide of a running show is removed: no warning, the show goes on to the slide that followed', asked == 0 and s['cur'] == 'green.png' and s['hold'] and s['grp'] == '1100' and not s['black'], [asked, s])
+        dark = await pg.evaluate("(()=>{const c=document.querySelector('#nowStage canvas,#nowStage img,#nowStage video');return !c})()")
+        await pg.evaluate("show(1)"); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{sel.clear();sel.add(items[cur].id);cueDel()})()"); await pg.wait_for_timeout(600); s = await pg.evaluate(NM)
+        ok('the last slide in order is removed while live: the show goes on from its first slide', s['cur'] == 'green.png' and s['hold'] and s['grp'] == '100', s)
+        await pg.evaluate("show(1)"); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{sel.clear();sel.add(items[cur].id);cueDel()})()"); await pg.wait_for_timeout(600)
+        asked = await pg.locator('.uiq button').count()
+        ok('a live cue that is not in a show still asks first (the screen would go dark)', asked > 0 and await pg.evaluate("items.length===3"), asked)
+        ok('no page errors (5c)', not errs, errs); await b.close()
     print(f'\n{sum(res)}/{len(res)} passed'); raise SystemExit(0 if all(res) else 1)
 asyncio.run(main())

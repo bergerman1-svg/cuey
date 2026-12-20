@@ -2835,9 +2835,12 @@ function cueDup(){const ts=cueTargets();if(!ts.length){flash(t('m_pick'));return
   ts.forEach(x=>{const i=items.indexOf(x);const c=cloneCue(x);items.splice(i+1,0,c);if(cur>i)cur++;if(c.pend&&window.sceneRebake)sceneRebake(c)});render()}
 function liveOk(ids){const L=cur>=0&&items[cur]?items[cur].id:null;return (L&&ids.includes(L))?uiAsk(t('del_live'),{ok:t('m_del'),danger:true}):Promise.resolve(true)}
 async function cueDel(){const ts=cueTargets();if(!ts.length){flash(t('m_pick'));return}
-  if(!(await liveOk(ts.map(x=>x.id))))return;
+  /* Avi 20.12: the slide on the screen is removed from a Slide show that still has slides — the show goes on to the slide that followed (no dark screen, so no warning) */
+  const L0=cur>=0?items[cur]:null,gone0=new Set(ts.map(x=>x.id));let goOn=null;
+  if(L0&&gone0.has(L0.id)&&L0.grp&&groups[L0.grp]){const [ga,gb]=grpRange(L0.grp);for(let k=cur+1;k<=gb&&!goOn;k++)if(!gone0.has(items[k].id))goOn=items[k];for(let k=ga;k<cur&&!goOn;k++)if(!gone0.has(items[k].id))goOn=items[k]}
+  if(!goOn&&!(await liveOk(ts.map(x=>x.id))))return;
   const liveId=cur>=0&&items[cur]?items[cur].id:null;const gone=new Set(ts.map(x=>x.id));items=items.filter(x=>!gone.has(x.id));
-  if(liveId&&gone.has(liveId)){cur=-1;clearStages()}else cur=liveId?items.findIndex(x=>x.id===liveId):-1;sel.clear();render()}
+  if(liveId&&gone.has(liveId)){const k=goOn?items.indexOf(goOn):-1;if(k>=0){cur=-1;sel.clear();show(k);return}cur=-1;clearStages()}else cur=liveId?items.findIndex(x=>x.id===liveId):-1;sel.clear();render()}
 function selAll(){items.forEach(x=>sel.add(x.id));render()}
 $('#mUp').onclick=()=>cueMove(-1);$('#mDown').onclick=()=>cueMove(1);$('#mDup').onclick=cueDup;$('#mDel').onclick=cueDel;$('#mAll').onclick=selAll;
 /* ---------- Open recent ---------- */
@@ -3452,6 +3455,7 @@ function makeGroup(){
   mem.forEach(x=>x.grp=g);applyGrp(g);sel.clear();selAnchor=null;
   cur=curId===null?-1:items.findIndex(x=>x.id===curId);
   grpFresh=cur>=0&&items[cur].grp===g&&!holdTimer?g:null;
+  if(cur>=0&&items[cur].grp!==g&&!takeMode&&takeIdx()<0){takeId=mem[0].id;track('slideshow-next')} /* Avi 20.12: a Slide show made while another cue is on the screen is the NEXT cue, wherever it sits in the list — GO runs it (it used to go on to the next cue in order). A take the operator already chose stays */
   track('slideshow-make');render();
 }
 function moveGroup(g,to){
