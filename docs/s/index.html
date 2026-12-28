@@ -69,12 +69,34 @@ document.getElementById('fs').onclick=()=>document.documentElement.requestFullsc
 document.addEventListener('dblclick',()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());
 const st=document.getElementById('st'),msg=document.getElementById('msg');
 /* ---- live stream from the Cuey app (WebRTC) ---- */
+/* the meeting point: how two devices find each other (screen sharing, phone remote). Our own server (Supabase Realtime broadcast), not a stranger's free service:
+   ntfy.sh closed its door to web pages on 17.12.2026 and the remote died with it. Nothing is stored; a message reaches only who is listening on the same code right now.
+   send() keeps a message for 15 s while the line is down. onUp(true/false) tells when the line is really open, so "waiting" is never shown for "no connection" */
+function relay(name,onMsg,onUp){
+  const T='realtime:'+name,U='wss://lgemvnntlgasxhrpsdww.supabase.co/realtime/v1/websocket?apikey=sb_publishable_h4rKk5eB9He62to_-CnpJg_Y0KwJmby&vsn=1.0.0';
+  let ws=null,ref=0,up=false,dead=false,hb=0,joinT=0,again=0,tries=0,q=[],down=Date.now();
+  const raw=(topic,event,payload)=>{try{ws.send(JSON.stringify({topic,event,payload,ref:String(++ref),join_ref:'1'}))}catch(e){}};
+  const put=o=>raw(T,'broadcast',{type:'broadcast',event:'m',payload:o});
+  const tell=()=>{if(onUp)onUp(up)},late=()=>setTimeout(()=>{if(!up&&!dead)tell()},5000);
+  const set=v=>{if(up!==v){up=v;if(!v){down=Date.now();late()}tell()}};late();
+  function drop(){clearInterval(hb);clearTimeout(joinT);if(ws){const w=ws;ws=null;w.onopen=w.onmessage=w.onclose=null;try{w.close()}catch(e){}}set(false);if(!dead){clearTimeout(again);again=setTimeout(open,Math.min(10000,1000*Math.pow(1.6,tries++)))}}
+  function open(){clearTimeout(again);if(dead||ws)return;let wait=false;const w=ws=new WebSocket(U);
+    joinT=setTimeout(drop,10000);
+    w.onopen=()=>{raw(T,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}});
+      hb=setInterval(()=>{if(wait)return drop();wait=true;raw('phoenix','heartbeat',{})},20000)};
+    w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}
+      if(d.topic==='phoenix'){wait=false;return}if(d.topic!==T)return;
+      if(d.event==='broadcast'){if(d.payload&&d.payload.event==='m'&&d.payload.payload)onMsg(d.payload.payload)}
+      else if(d.event==='phx_reply'&&!up){if(d.payload&&d.payload.status==='ok'){clearTimeout(joinT);tries=0;set(true);const now=Date.now();q.splice(0).forEach(x=>{if(now-x[0]<15000)put(x[1])})}else drop()}
+      else if(d.event==='phx_error'||d.event==='phx_close')drop()};
+    w.onclose=drop}
+  open();
+  return {send(o){if(up)put(o);else if(!dead){q.push([Date.now(),o]);if(q.length>30)q.shift()}},up:()=>up,bad:()=>!up&&Date.now()-down>4500,wake(){if(!up&&!dead){tries=0;if(ws&&ws.readyState>1)ws=null;if(!ws)open()}},close(){dead=true;clearTimeout(again);drop()}}}
 const myId=Math.random().toString(36).slice(2,10);let pc=null,rtcOn=false,helloT=0;
 const rtc=document.getElementById('rtc'),snd=document.getElementById('snd');
-function post(o){return fetch('https://ntfy.sh/cuey-v1-'+code,{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
-async function body(d){if(d.attachment&&d.attachment.url){try{return await (await fetch(d.attachment.url)).text()}catch(e){return ''}}return d.message||''}
+let line=null;function post(o){if(line)line.send(o)}
 /* every hello carries a fresh nonce; only an offer that answers the latest hello is taken (an old offer replayed after a reconnect is ignored) */
-let helloN='',lastMsg='',offerT=0;
+let helloN='',offerT=0;
 function hello(){if(rtcOn)return;helloN=Math.random().toString(36).slice(2,12);post({t:'hello',id:myId,n:helloN})}
 function rtcLive(){return !!(pc&&pc.connectionState==='connected')}
 function waitIce(p){return new Promise(r=>{if(p.iceGatheringState==='complete')return r();const f=()=>{if(p.iceGatheringState==='complete'){p.removeEventListener('icegatheringstatechange',f);r()}};p.addEventListener('icegatheringstatechange',f);setTimeout(r,2500)})}
@@ -116,25 +138,15 @@ function webSync(seek){if(!web)return;const t=webTarget(),mute=rtc.muted||!web.s
   if(yt&&ytReady){try{const c=yt.getCurrentTime();if(seek||Math.abs(c-t)>1.5)yt.seekTo(t,true);web.playing?yt.playVideo():yt.pauseVideo();mute?yt.mute():(yt.unMute(),yt.setVolume(Math.round((web.vol??1)*100)))}catch(e){}}
   if(vmF){if(seek)vm('setCurrentTime',t);vm(web.playing?'play':'pause');vm('setVolume',mute?0:(web.vol??1))}}
 setInterval(()=>{if(yt&&ytReady)webSync(false)},2000);
-setInterval(()=>{if(!rtcOn&&code)hello()},20000);
-function handle(d){
-  if(d.event!=='message')return;
-  const m=d.message||'';
-  if(d.attachment&&m.startsWith('cue:')){const i=+m.split(':')[1];cues[i]={t:d.attachment.url};if(live===i&&shown!==i)show(i,'cut');return}
-  let s;try{s=JSON.parse(m)}catch(e){return}
-  if(s.t!=='state'||s.ts<lastTs)return;lastTs=s.ts;n=s.n;
-  if(s.live>=0)document.getElementById('wait').classList.add('off');else{document.getElementById('wait').classList.remove('off');msg.textContent=S.ready}
-  if(s.live!==live||shown!==s.live){live=s.live;if(live>=0&&cues[live])show(live,s.trans||'dissolve')}
-  setBlack(s.black)}
-function connect(){const ws=new WebSocket('wss://ntfy.sh/cuey-v1-'+code+'/ws?since='+(lastMsg||'6h'));
-  ws.onopen=()=>{setSt('ok','connected');if(live<0)msg.textContent=S.waiting;hello()};
-  ws.onmessage=async e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}if(d.event!=='message')return;if(d.id)lastMsg=d.id;let m=null;try{m=JSON.parse(await body(d))}catch(x){}
-    if(m&&m.t==='offer'&&m.to===myId){onOffer(m);return}
-    if(m&&m.t==='bye'&&m.host){if(pc){try{pc.close()}catch(x){}}webOff();return}
-    if(m&&m.t==='web'){onWeb(m);return}
-    if(m&&m.t==='full'&&m.to===myId){rtcOn=true;msg.textContent=S.full;return}
-    handle(d)};
-  ws.onclose=()=>{setSt('warn','reconnecting');setTimeout(connect,2000)};ws.onerror=()=>setSt('warn','error')}
+setInterval(()=>{if(!rtcOn&&code&&!(pc&&pc.connectionState==='connecting'))hello()},20000);
+function connect(){line=relay('cuey-v1-'+code,m=>{
+    if(m.t==='here')hello();
+    else if(m.t==='offer'&&m.to===myId)onOffer(m);
+    else if(m.t==='bye'&&m.host){if(pc){try{pc.close()}catch(x){}}webOff()}
+    else if(m.t==='web')onWeb(m);
+    else if(m.t==='full'&&m.to===myId){rtcOn=true;msg.textContent=S.full}},
+  up=>{if(up){setSt('ok','connected');if(!rtcOn)msg.textContent=S.waiting;hello()}else setSt('warn','reconnecting')})}
+addEventListener('online',()=>line&&line.wake());document.addEventListener('visibilitychange',()=>{if(line&&!document.hidden)line.wake()});
 if(code)connect();
 </script>
 </body>

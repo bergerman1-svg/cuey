@@ -1,7 +1,8 @@
-"""End-to-end share-screen test with a local stand-in for ntfy.sh (the real one isn't reachable here).
+"""End-to-end share-screen test with a local stand-in for the meeting point (relay_mock.py).
 App (signed-in mock) shares -> the screen page /s/?c=CODE connects over WebRTC -> GO -> the screen shows the cue."""
 import asyncio, json, os, re, sys
 from playwright.async_api import async_playwright
+from relay_mock import Relay
 import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FIX = os.environ.get('CUEY_FIXTURES') or os.path.join(ROOT, 'tests', 'fixtures')
@@ -12,32 +13,11 @@ res = []
 def ok(n, c, extra=''):
     res.append(c); print(('PASS ' if c else 'FAIL ') + n + (('  -> ' + str(extra)) if extra and not c else ''))
 
-subs = {}   # topic -> list of ws routes
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream'])
         ctx = await b.new_context()
-        posts = []
-        async def on_post(route):
-            req = route.request
-            m = re.search(r'ntfy\.sh/([^/?]+)', req.url)
-            topic = m.group(1); body = req.post_data or ''
-            posts.append((topic, body))
-            msg = json.dumps({'event': 'message', 'topic': topic, 'message': body})
-            for ws in list(subs.get(topic, [])):
-                try: ws.send(msg)
-                except Exception: pass
-            await route.fulfill(status=200, body='{}', headers={'access-control-allow-origin': '*'})
-        await ctx.route(re.compile(r'https://ntfy\.sh/.*'), on_post)
-        def on_ws(ws):
-            topic = re.search(r'ntfy\.sh/([^/]+)/ws', ws.url).group(1)
-            subs.setdefault(topic, []).append(ws)
-            ws.send(json.dumps({'event': 'open', 'topic': topic}))
-            # (no ws.on_close: Playwright's handler for it crashes with KeyError 'code' when a page closes its socket; sending to a closed socket is already caught)
-        await ctx.route_web_socket(re.compile(r'wss://ntfy\.sh/.*'), on_ws)
-        # a page closing its socket without a close code trips Playwright's websocket stand-in (KeyError 'code') and fails a later step at random: always close with 1000
-        await ctx.add_init_script("(()=>{const c=WebSocket.prototype.close;WebSocket.prototype.close=function(code,reason){return c.call(this,code||1000,reason||'')}})()")
-
+        relay = Relay(); await relay.attach(ctx); posts = relay.posts
         app = await ctx.new_page(); errs = []
         app.on('pageerror', lambda e: errs.append(str(e)))
         await app.goto(APP); await app.wait_for_timeout(800)
@@ -86,6 +66,15 @@ async def main():
         ok('next GO shows the second cue (green)', px[1] > 120 and px[0] < 120, px)
         # traffic only on the new topic
         ok('signalling only on topic cuey-v1-CODE', posts and all(t == 'cuey-v1-' + code for t, _ in posts), {t for t, _ in posts})
+        # the meeting point drops during the show: the picture stays, and a screen that has to come back finds the show again
+        relay.cut(); await app.wait_for_timeout(2500); await app.evaluate("go()"); await app.evaluate("show(0)")
+        px = await settle(lambda c: c[0] > 150 and c[1] < 90)
+        ok('meeting point drops: the shared picture goes on', px[0] > 150 and px[1] < 90, px)
+        await scr.reload(); con = False
+        for _ in range(60):
+            await scr.wait_for_timeout(250)
+            if await scr.evaluate("rtcOn&&document.getElementById('rtc').videoWidth>0"): con = True; break
+        ok('…and a screen that was reloaded finds the show again', con)
         # a stranger with an old-style 4-char guess finds nothing
         s2 = await ctx.new_page(); await s2.goto(SCREEN + '?c=' + code[:4]); await s2.wait_for_timeout(2500)
         ok('a guessed short code gets no picture', not await s2.evaluate("rtcOn"))

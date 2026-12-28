@@ -1,8 +1,9 @@
 """Cuey Remote (Avi, 31.10): the phone is the clicker. App → "Remote" → QR → phone page /r/?c=CODE connects (WebRTC data channel,
-signalling through a local stand-in for ntfy.sh) → GO / BACK / FREEZE / BLACK from the phone run the show; the phone shows LIVE / NEXT.
-Also: the ntfy fallback when the data channel is down, one press = one command, disconnect makes a new code, the screen-share code is separate."""
+signalling through a local stand-in, relay_mock.py) → GO / BACK / FREEZE / BLACK from the phone run the show; the phone shows LIVE / NEXT.
+Also: the relay fallback when the data channel is down, one press = one command, disconnect makes a new code, the screen-share code is separate."""
 import asyncio, json, os, re
 from playwright.async_api import async_playwright
+from relay_mock import Relay
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FIX = os.environ.get('CUEY_FIXTURES') or os.path.join(ROOT, 'tests', 'fixtures')
 APP = 'file://' + ROOT + '/app/cuey.html?nosplash&notour&lang='
@@ -11,28 +12,11 @@ res = []
 def ok(n, c, extra=''):
     res.append(bool(c)); print(('PASS ' if c else 'FAIL ') + n + (('  -> ' + str(extra)[:300]) if extra and not c else ''), flush=True)
 
-subs = {}
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required'])
         ctx = await b.new_context()
-        posts = []
-        async def on_post(route):
-            req = route.request; topic = re.search(r'ntfy\.sh/([^/?]+)', req.url).group(1); body = req.post_data or ''
-            posts.append((topic, body)); msg = json.dumps({'event': 'message', 'topic': topic, 'message': body, 'id': str(len(posts))})
-            for ws in list(subs.get(topic, [])):
-                try: ws.send(msg)
-                except Exception: pass
-            await route.fulfill(status=200, body='{}', headers={'access-control-allow-origin': '*'})
-        await ctx.route(re.compile(r'https://ntfy\.sh/.*'), on_post)
-        def on_ws(ws):
-            topic = re.search(r'ntfy\.sh/([^/]+)/ws', ws.url).group(1); subs.setdefault(topic, []).append(ws)
-            ws.send(json.dumps({'event': 'open', 'topic': topic}))
-            # (no ws.on_close: Playwright's handler for it crashes with KeyError 'code' when a page closes its socket; sending to a closed socket is already caught)
-        await ctx.route_web_socket(re.compile(r'wss://ntfy\.sh/.*'), on_ws)
-        # a page closing its socket without a close code trips Playwright's websocket stand-in (KeyError 'code') and fails a later step at random: always close with 1000
-        await ctx.add_init_script("(()=>{const c=WebSocket.prototype.close;WebSocket.prototype.close=function(code,reason){return c.call(this,code||1000,reason||'')}})()")
-
+        relay = Relay(); await relay.attach(ctx)
         app = await ctx.new_page(); errs = []
         app.on('pageerror', lambda e: errs.append(str(e)))
         await app.goto(APP + 'he'); await app.wait_for_timeout(800)
@@ -120,26 +104,50 @@ async def main():
         await ph.wait_for_timeout(1600); await ph.evaluate("document.querySelector('#blk').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}))"); await app.wait_for_timeout(800)
         ok('keyboard press (click only) still works, once', await app.evaluate("blackOn") is True)
         await ph.wait_for_timeout(400); await ph.dispatch_event('#blk', 'pointerdown'); await app.wait_for_timeout(600)
-        # fallback through ntfy (no data channel): the same command id twice runs once
+        # fallback through the relay (no data channel): the same command id twice runs once
         n0 = await app.evaluate("cur")
-        await app.evaluate(f"fetch('https://ntfy.sh/cuey-r1-{code}',{{method:'POST',body:JSON.stringify({{t:'cmd',id:'zz1',c:'back',s:7}})}})")
-        await app.evaluate(f"fetch('https://ntfy.sh/cuey-r1-{code}',{{method:'POST',body:JSON.stringify({{t:'cmd',id:'zz1',c:'back',s:7}})}})")
+        relay.post('cuey-r1-' + code, {'t': 'cmd', 'id': 'zz1', 'c': 'back', 's': 7})
+        relay.post('cuey-r1-' + code, {'t': 'cmd', 'id': 'zz1', 'c': 'back', 's': 7})
         await app.wait_for_timeout(700)
         ok('fallback path (through the internet relay) works, and a repeated press runs once', await app.evaluate("cur") == n0 - 1, await app.evaluate("cur"))
         # unknown command does nothing
-        await app.evaluate(f"fetch('https://ntfy.sh/cuey-r1-{code}',{{method:'POST',body:JSON.stringify({{t:'cmd',id:'zz1',c:'delete-all',s:8}})}})"); await app.wait_for_timeout(400)
+        relay.post('cuey-r1-' + code, {'t': 'cmd', 'id': 'zz1', 'c': 'delete-all', 's': 8}); await app.wait_for_timeout(400)
         ok('an unknown command does nothing', await app.evaluate("items.length") == 3)
         # remote and screen share never share a topic
         await app.evaluate("sess={email:'t@e.com',id:'00000000-0000-0000-0000-000000000000'};licensed=true;startShare()"); await app.wait_for_timeout(300)
         ok('screen-share code is different from the remote code', await app.evaluate("shCode!==rmCode"))
         await app.evaluate("stopShare()")
         ok('remote still connected after screen share stops', await ph.evaluate("document.getElementById('conn').classList.contains('ok')"))
+        # the line to the meeting point drops in the middle of the show: buttons go on working, and a phone that arrives later still finds Cuey
+        relay.cut(); await app.wait_for_timeout(300); c0 = await app.evaluate("cur"); await tap('#go' if c0 < 2 else '#back'); await app.wait_for_timeout(600)
+        ok('meeting point drops: the connected phone goes on working', await app.evaluate("cur") != c0)
+        await app.wait_for_timeout(2500); p2 = await ctx.new_page(); await p2.goto(PHONE + '?c=' + code + '&l=he'); two = False
+        for _ in range(60):
+            await p2.wait_for_timeout(250)
+            if await p2.evaluate("document.getElementById('conn').classList.contains('ok')"): two = True; break
+        ok('…and a second phone still connects after it came back', two); await p2.close()
         # disconnect phones → phone told, new code next time
         await app.click('#rmBtn'); await app.click('#rmStop'); await ph.wait_for_timeout(800)
         ok('Disconnect phones: phone says it was disconnected', 'נותק' in await ph.evaluate("document.getElementById('msg').textContent") and not await ph.evaluate("document.getElementById('conn').classList.contains('ok')"))
         ok('…the saved code is gone', await app.evaluate("localStorage.getItem('cuey.rm')") is None)
         await app.click('#rmBtn'); await app.wait_for_timeout(200)
         ok('…and the next Remote has a new code', await app.evaluate("rmCode") != code)
+        # the phone page was opened first, Remote is pressed in Cuey only later: connects at once
+        await app.evaluate("stopRemote()"); await app.evaluate("localStorage.setItem('cuey.rm','ABCDEFGH2345')")
+        p3 = await ctx.new_page(); await p3.goto(PHONE + '?c=ABCDEFGH2345&l=he'); await p3.wait_for_timeout(1500); await app.click('#rmBtn'); late = False
+        for _ in range(14):
+            await p3.wait_for_timeout(250)
+            if await p3.evaluate("document.getElementById('conn').classList.contains('ok')"): late = True; break
+        ok('phone first, Remote pressed later: connected within 3.5 s', late); await p3.close()
+        await app.evaluate("stopRemote()")
+        # no way to the server: Cuey says so instead of waiting for a phone for ever
+        relay.refuse = True; await app.evaluate("$('#rmDlg').hidden=true"); await app.click('#rmBtn'); await app.wait_for_timeout(5600)
+        ok('server not reachable: Cuey says so', 'אין חיבור לשרת' in await app.evaluate("$('#rmStat').textContent"), await app.evaluate("$('#rmStat').textContent"))
+        relay.refuse = False; back = False
+        for _ in range(48):
+            await app.wait_for_timeout(250)
+            if 'מחכה לטלפון' in await app.evaluate("$('#rmStat').textContent"): back = True; break
+        ok('…and it comes back by itself', back)
         await app.evaluate("stopRemote()")
         ok('no page errors (app)', not errs, errs[:3]); ok('no page errors (phone)', not perrs, perrs[:3])
         print(f'\n{sum(res)}/{len(res)} passed', flush=True)  # before closing: playwright's websocket stand-in can trip while pages close

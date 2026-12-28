@@ -107,8 +107,8 @@ button:disabled{opacity:.35}
 (function(){
 const q=new URLSearchParams(location.search);
 let saved={};try{saved=JSON.parse(localStorage.getItem('cuey.remote')||'{}')||{}}catch(e){}
-const T={he:{live:'PROGRAM',next:'NEXT',back:'אחורה',freeze:'הקפאה',resume:'המשך',black:'מסך שחור',go:'GO',play:'הפעל',look:'מתחבר ל־Cuey…',tip:'השאירו את Cuey פתוח במחשב. בפעם הראשונה: לוחצים שם על 📱 שלט וסורקים את הקוד.',on:'מחובר',off:'מתחבר…',lost:'מתחבר מחדש… הכפתורים ממשיכים לעבוד',end:'השלט נותק מהמחשב. כדי לחבר שוב, לחצו ב־Cuey על 📱 שלט וסרקו את הקוד החדש.',full:'כבר מחוברים 3 טלפונים להופעה הזו.',nocode:'עוד אין שלט מחובר. ב־Cuey במחשב לוחצים על 📱 שלט וסורקים את הקוד.',none:'אין עוד קיואים',empty:'—',slow:'השלט עובד דרך האינטרנט — לחיצות עלולות להגיע לאט יותר',blk:'מסך שחור',frz:'הקפאה',inst:'התקינו את השלט בטלפון',instGo:'התקנה',instHow:'איך?',instDone:'השלט הותקן — הוא במסך הבית',instSam:'לוחצים על ☰ למטה ← "הוסף דף אל" ← "מסך הבית"',instIos:'לוחצים על כפתור השיתוף ⬆︎ למטה ← "הוסף למסך הבית"'},
-         en:{live:'PROGRAM',next:'NEXT',back:'BACK',freeze:'FREEZE',resume:'PLAY',black:'BLACK',go:'GO',play:'PLAY',look:'Connecting to Cuey…',tip:'Keep Cuey open on the computer. First time: press 📱 Remote there and scan the code.',on:'Connected',off:'Connecting…',lost:'Reconnecting… the buttons still work',end:'The remote was disconnected on the computer. To connect again, press 📱 Remote in Cuey and scan the new code.',full:'3 phones are already connected to this show.',nocode:'No remote connected yet. In Cuey on the computer, press 📱 Remote and scan the code.',none:'No more cues',empty:'—',slow:'The remote is going through the internet — presses may arrive a bit slower',blk:'BLACK',frz:'FREEZE',inst:'Install the remote on your phone',instGo:'Install',instHow:'How?',instDone:'Installed — it is on your home screen',instSam:'Tap ☰ at the bottom → “Add page to” → “Home screen”',instIos:'Tap Share ⬆︎ at the bottom → “Add to Home Screen”'}};
+const T={he:{live:'PROGRAM',next:'NEXT',back:'אחורה',freeze:'הקפאה',resume:'המשך',black:'מסך שחור',go:'GO',play:'הפעל',look:'מתחבר ל־Cuey…',tip:'השאירו את Cuey פתוח במחשב. בפעם הראשונה: לוחצים שם על 📱 שלט וסורקים את הקוד.',long:'עוד לא מתחבר? ב־Cuey במחשב לוחצים על 📱 שלט. אם זה לא עוזר: מעדכנים את Cuey לגרסה האחרונה, ובודקים שיש אינטרנט בטלפון ובמחשב.',on:'מחובר',off:'מתחבר…',lost:'מתחבר מחדש… הכפתורים ממשיכים לעבוד',end:'השלט נותק מהמחשב. כדי לחבר שוב, לחצו ב־Cuey על 📱 שלט וסרקו את הקוד החדש.',full:'כבר מחוברים 3 טלפונים להופעה הזו.',nocode:'עוד אין שלט מחובר. ב־Cuey במחשב לוחצים על 📱 שלט וסורקים את הקוד.',none:'אין עוד קיואים',empty:'—',slow:'השלט עובד דרך האינטרנט — לחיצות עלולות להגיע לאט יותר',blk:'מסך שחור',frz:'הקפאה',inst:'התקינו את השלט בטלפון',instGo:'התקנה',instHow:'איך?',instDone:'השלט הותקן — הוא במסך הבית',instSam:'לוחצים על ☰ למטה ← "הוסף דף אל" ← "מסך הבית"',instIos:'לוחצים על כפתור השיתוף ⬆︎ למטה ← "הוסף למסך הבית"'},
+         en:{live:'PROGRAM',next:'NEXT',back:'BACK',freeze:'FREEZE',resume:'PLAY',black:'BLACK',go:'GO',play:'PLAY',look:'Connecting to Cuey…',tip:'Keep Cuey open on the computer. First time: press 📱 Remote there and scan the code.',long:'Still not connecting? In Cuey on the computer press 📱 Remote. If that does not help: update Cuey to the latest version, and check the internet on the phone and on the computer.',on:'Connected',off:'Connecting…',lost:'Reconnecting… the buttons still work',end:'The remote was disconnected on the computer. To connect again, press 📱 Remote in Cuey and scan the new code.',full:'3 phones are already connected to this show.',nocode:'No remote connected yet. In Cuey on the computer, press 📱 Remote and scan the code.',none:'No more cues',empty:'—',slow:'The remote is going through the internet — presses may arrive a bit slower',blk:'BLACK',frz:'FREEZE',inst:'Install the remote on your phone',instGo:'Install',instHow:'How?',instDone:'Installed — it is on your home screen',instSam:'Tap ☰ at the bottom → “Add page to” → “Home screen”',instIos:'Tap Share ⬆︎ at the bottom → “Add to Home Screen”'}};
 let HE=((q.get('l')||saved.l||'')||(navigator.language||'')).toLowerCase().startsWith('he'),S=T[HE?'he':'en'];
 function applyLang(){S=T[HE?'he':'en'];document.documentElement.lang=HE?'he':'en';document.body.dir=HE?'rtl':'ltr';document.querySelectorAll('[data-s]').forEach(e=>{e.textContent=S[e.dataset.s]});
   const c=document.getElementById('conn');if(c)document.getElementById('connT').textContent=c.classList.contains('ok')?S.on:S.off;document.getElementById('lostT').textContent=S.lost;document.getElementById('instT').textContent=S.inst;document.getElementById('instGo').textContent=S.instGo}
@@ -119,10 +119,32 @@ const code=((q.get('c')||saved.c||'')+'').toUpperCase().replace(/[^A-Z0-9]/g,'')
 if(!code){$('msg').textContent=S.nocode;$('tip').textContent='';$('wait').querySelector('.dot').style.display='none';return}
 try{localStorage.setItem('cuey.remote',JSON.stringify({c:code,l:HE?'he':'en'}))}catch(e){}
 history.replaceState(null,'',location.pathname+'?c='+code+'&l='+(HE?'he':'en')); // tidy link, still saveable to the home screen
+/* the meeting point: how two devices find each other (screen sharing, phone remote). Our own server (Supabase Realtime broadcast), not a stranger's free service:
+   ntfy.sh closed its door to web pages on 17.12.2026 and the remote died with it. Nothing is stored; a message reaches only who is listening on the same code right now.
+   send() keeps a message for 15 s while the line is down. onUp(true/false) tells when the line is really open, so "waiting" is never shown for "no connection" */
+function relay(name,onMsg,onUp){
+  const T='realtime:'+name,U='wss://lgemvnntlgasxhrpsdww.supabase.co/realtime/v1/websocket?apikey=sb_publishable_h4rKk5eB9He62to_-CnpJg_Y0KwJmby&vsn=1.0.0';
+  let ws=null,ref=0,up=false,dead=false,hb=0,joinT=0,again=0,tries=0,q=[],down=Date.now();
+  const raw=(topic,event,payload)=>{try{ws.send(JSON.stringify({topic,event,payload,ref:String(++ref),join_ref:'1'}))}catch(e){}};
+  const put=o=>raw(T,'broadcast',{type:'broadcast',event:'m',payload:o});
+  const tell=()=>{if(onUp)onUp(up)},late=()=>setTimeout(()=>{if(!up&&!dead)tell()},5000);
+  const set=v=>{if(up!==v){up=v;if(!v){down=Date.now();late()}tell()}};late();
+  function drop(){clearInterval(hb);clearTimeout(joinT);if(ws){const w=ws;ws=null;w.onopen=w.onmessage=w.onclose=null;try{w.close()}catch(e){}}set(false);if(!dead){clearTimeout(again);again=setTimeout(open,Math.min(10000,1000*Math.pow(1.6,tries++)))}}
+  function open(){clearTimeout(again);if(dead||ws)return;let wait=false;const w=ws=new WebSocket(U);
+    joinT=setTimeout(drop,10000);
+    w.onopen=()=>{raw(T,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}});
+      hb=setInterval(()=>{if(wait)return drop();wait=true;raw('phoenix','heartbeat',{})},20000)};
+    w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}
+      if(d.topic==='phoenix'){wait=false;return}if(d.topic!==T)return;
+      if(d.event==='broadcast'){if(d.payload&&d.payload.event==='m'&&d.payload.payload)onMsg(d.payload.payload)}
+      else if(d.event==='phx_reply'&&!up){if(d.payload&&d.payload.status==='ok'){clearTimeout(joinT);tries=0;set(true);const now=Date.now();q.splice(0).forEach(x=>{if(now-x[0]<15000)put(x[1])})}else drop()}
+      else if(d.event==='phx_error'||d.event==='phx_close')drop()};
+    w.onclose=drop}
+  open();
+  return {send(o){if(up)put(o);else if(!dead){q.push([Date.now(),o]);if(q.length>30)q.shift()}},up:()=>up,bad:()=>!up&&Date.now()-down>4500,wake(){if(!up&&!dead){tries=0;if(ws&&ws.readyState>1)ws=null;if(!ws)open()}},close(){dead=true;clearTimeout(again);drop()}}}
 const topic='cuey-r1-'+code, myId=(crypto.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join(''):Math.random().toString(36).slice(2,10));
-function post(o){return fetch('https://ntfy.sh/'+topic,{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
-async function body(d){if(d.attachment&&d.attachment.url){try{return await (await fetch(d.attachment.url)).text()}catch(e){return ''}}return d.message||''}
-let pc=null,dc=null,helloN='',ws=null,lastId='',seq=Date.now()%1e6,ended=false,helloT=0,slowShown=false;
+function post(o){if(line)line.send(o)}
+let pc=null,dc=null,helloN='',line=null,seq=Date.now()%1e6,ended=false,helloT=0,slowShown=false;
 const dcOpen=()=>!!(dc&&dc.readyState==='open');
 let everOk=false;
 function setConn(ok){$('conn').classList.toggle('ok',ok);$('connT').textContent=ok?S.on:S.off;if(ok)everOk=true;$('wait').classList.toggle('off',ok||(everOk&&!ended));document.body.classList.toggle('lost',!ok&&everOk&&!ended);if(ok)instShow()}
@@ -138,17 +160,14 @@ async function onOffer(m){
   await pc.setRemoteDescription({type:'offer',sdp:m.sdp});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
   post({t:'answer',id:myId,sdp:pc.localDescription.sdp});
 }
-function connect(){if(ws&&ws.readyState<2)return;
-  ws=new WebSocket('wss://ntfy.sh/'+topic+'/ws?since='+(lastId||'30s'));
-  ws.onopen=()=>{hello()};
-  ws.onmessage=async e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}if(d.event!=='message')return;if(d.id)lastId=d.id;let m;try{m=JSON.parse(await body(d))}catch(x){return}
-    if(m.t==='offer'&&m.to===myId)onOffer(m);
+function connect(){line=relay(topic,m=>{
+    if(m.t==='here')hello();
+    else if(m.t==='offer'&&m.to===myId)onOffer(m);
     else if(m.t==='full'&&m.to===myId){ended=true;$('msg').textContent=S.full;$('tip').textContent=''}
-    else if(m.t==='bye'&&m.host){if(m.end){ended=true;setConn(false);$('wait').classList.remove('off');document.body.classList.remove('lost');$('msg').textContent=S.end;$('tip').textContent='';try{pc&&pc.close()}catch(x){}}else{setConn(false);$('msg').textContent=S.lost}}};
-  ws.onclose=()=>{if(!ended)setTimeout(connect,2000)};
-}
+    else if(m.t==='bye'&&m.host){if(m.end){ended=true;setConn(false);$('wait').classList.remove('off');document.body.classList.remove('lost');$('msg').textContent=S.end;$('tip').textContent='';try{pc&&pc.close()}catch(x){}}else{setConn(false);$('msg').textContent=S.lost}}},
+  up=>{if(up)hello()})}
 // keep asking until Cuey answers (Cuey may open the Remote window after the phone scanned)
-helloT=setInterval(()=>{if(!dcOpen()&&!ended)hello()},5000);
+let asked=0;const t0=Date.now();helloT=setInterval(()=>{if(dcOpen()||ended)return;if(Date.now()-t0>20000&&!everOk)$('tip').textContent=S.long;if(++asked<36||asked%6===0)hello()},5000); /* after 3 minutes: every 30 s */
 connect();
 // ---- state from Cuey
 let tm=null,tmRx=0;
@@ -182,7 +201,7 @@ function bind(id,c){const b=$(id);let lock=0,lastDown=0;
 bind('go','go');bind('back','back');bind('frz','freeze');bind('blk','black');
 // the screen stays on while the remote is open
 let wl=null;async function wake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}}
-wake();function revive(){if(ended)return;if(!ws||ws.readyState>1){try{ws&&(ws.onclose=null)}catch(e){}connect()}else if(!dcOpen())hello()}
+wake();function revive(){if(ended)return;asked=0;if(line&&!line.up())line.wake();else if(!dcOpen())hello()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wake();revive()}});addEventListener('online',revive);addEventListener('pageshow',revive);
 // save to home screen: Android asks with its own prompt; iPhone gets the two-tap hint. Shown once it works, until closed.
 /* Install Cuey Remote:

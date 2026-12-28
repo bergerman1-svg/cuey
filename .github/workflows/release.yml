@@ -24,6 +24,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: gate-screens, path: /tmp/gate/*.png, if-no-files-found: ignore }
 
+  # the phone remote and screen sharing through the real services, no stand-ins (they were dead for 12 days in December 2026 while every test was green)
+  live:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python tests/live_connect.py repo || (sleep 60 && python tests/live_connect.py repo)
+
   version:
     runs-on: ubuntu-latest
     outputs:
@@ -39,7 +49,7 @@ jobs:
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "new=false" >> $GITHUB_OUTPUT; else echo "new=true" >> $GITHUB_OUTPUT; fi
 
   build:
-    needs: [version, tests]
+    needs: [version, tests, live]
     if: needs.version.outputs.new == 'true'
     strategy:
       matrix:

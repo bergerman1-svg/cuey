@@ -1,0 +1,19 @@
+name: Live connection check
+# the phone remote and screen sharing on the published site, through the real services, every morning (see tests/live_connect.py)
+on:
+  schedule: [{ cron: '23 3 * * *' }]
+  workflow_dispatch:
+  push:
+    branches: [music-mode, next]
+    paths: ['tests/live_connect.py', '.github/workflows/live-check.yml', 'app/cuey.html', 'docs/r/**', 'docs/s/**']
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: M=${{ github.event_name == 'push' && 'repo' || 'live' }}; python tests/live_connect.py $M || (sleep 60 && python tests/live_connect.py $M)
