@@ -340,6 +340,37 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
 .hero .src{color:#c4c4ce;text-shadow:0 1px 14px #000,0 0 4px #000}
 @media (max-width:720px){section{padding:52px 0}.hall{height:760px;top:-90px}.hall video{object-position:50% 30%}.cine{aspect-ratio:4/3;border-radius:20px;margin-bottom:38px}}
 @media (prefers-reduced-motion:reduce){.hall video{display:none}.hall{background:url(../hall.jpg) 50% 40%/cover}}
+
+/* ---- v4 (2026-12-28): clean. One idea per screen, lime only for GO and the main button ---- */
+.wrap{max-width:1080px}
+section{padding:clamp(64px,9vw,120px) 0}
+section>h2{text-align:center;font-size:clamp(30px,4.6vw,52px)!important;max-width:820px;margin:0 auto 14px}
+section h2.rv:after{display:none!important}
+section>.lead{text-align:center;margin:0 auto 44px;font-size:19px;max-width:620px}
+.hall{opacity:.62}
+.hero h1.msg{margin-top:46px}
+.hero .pitch{max-width:640px;font-size:clamp(18px,2vw,22px);margin-bottom:32px}
+.hero .pitch b{animation:none;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.hero .who{display:none}
+.btn.big{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;box-shadow:none}
+.wlink{background:none;border:0;color:#d2d2da;font:500 16px/1 inherit;font-family:inherit;font-size:16px;cursor:pointer;padding:14px 10px;display:inline-flex;gap:9px;align-items:center}.wlink:hover{color:#fff}.wlink i{width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:9px;padding-inline-start:2px;direction:ltr}
+.cine{box-shadow:none;margin-bottom:clamp(56px,8vw,96px)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,64px);margin-top:56px;scroll-margin-top:120px}
+.three h3{margin:0 0 8px;font-size:22px}.three p{margin:0;color:var(--mut);font-size:17px;line-height:1.6}.three span{display:block;font:600 14px 'JetBrains Mono',monospace;color:#5d5d69;margin-bottom:14px}
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:34px auto 30px}
+.tabs button{font:inherit;font-size:16px;font-weight:600;color:var(--mut);background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;transition:background .2s,color .2s}.tabs button:hover{color:#fff}.tabs button[aria-selected=true]{background:#24242b;color:#fff}.tabs button:focus-visible{outline:2px solid var(--go)}
+.tp[hidden]{display:none}.tp video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;background:#0d0d11}
+.tp div{text-align:center;max-width:620px;margin:28px auto 0}.tp h3{margin:0 0 6px;font-size:26px}.tp p{margin:0;color:var(--mut);font-size:18px}
+.car .tag i{animation:none}
+.quotes,.quotes:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,52px)}
+.quote{background:none;border:0;padding:0}.quote:before{display:none}.quote .av{background:#222229;color:#cfcfd8}
+.edu{background:none;border:1px solid var(--line)}.edu a{color:var(--txt);text-decoration:underline;text-underline-offset:4px}
+.plan.hl{background:#17171c;border-color:#45454f;box-shadow:none}.plan .tag{background:#34343d;color:#fff}.plan li:before{color:#8d8d9b}
+.bill button em{background:none;color:inherit;opacity:.75;padding:0}
+.faq{max-width:760px;margin:36px auto 0}.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;font-size:18.5px;font-weight:600;padding:20px 2px;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';color:var(--mut);font-weight:400;font-size:24px;line-height:1.1}.faq details[open] summary:after{content:'–'}.faq p{margin:0 0 22px;color:var(--mut);font-size:17px;max-width:660px}
+.vmod{position:fixed;inset:0;z-index:70;background:rgba(5,5,7,.88);display:grid;place-items:center;padding:20px}.vmod[hidden]{display:none}.vmod .video{width:min(1100px,100%);max-width:none;margin:0}.vmod .video.tall{width:auto;height:min(82vh,760px);max-width:100%}.vmod .vx{position:absolute;top:14px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;background:#24242b;color:#fff;font-size:22px;cursor:pointer}
+#download{text-align:center}#download .monly{text-align:start}#gallery .free{text-align:center}.three{text-align:center}.quote .who{justify-content:flex-start;margin-top:0}.bill button.on{background:#34343d;color:#fff}.howto{margin-inline:auto}.pnote{text-align:center}details.cmp{text-align:center}details.cmp .ptable{text-align:start}
+@media (max-width:760px){.three,.quotes,.quotes:has(>:nth-child(3):last-child){grid-template-columns:1fr;gap:34px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{font-size:15.5px;padding:11px 10px}.tp video{border-radius:16px}.hero h1.msg{margin-top:24px}section>.lead{margin-bottom:30px}}
 </style>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
 </head>
@@ -357,92 +388,41 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
 
   <header class="hero">
     <div class="hall" aria-hidden="true"><video src="../hall.mp4" poster="../hall.jpg" autoplay muted loop playsinline></video></div>
-    <p class="qs ask">מארגנים אירוע, כנס או מופע?</p>
     <h1 class="msg">פשוט זורקים פנימה את כל השקופיות והסרטונים ו..<b>GO!</b></h1>
-    <p class="pitch"><b>קיואי</b> — האפליקציה להפעלת התוכן באירוע בראש שקט</p>
+    <p class="pitch"><b>קיואי</b> מפעילה את כל התוכן באירוע. סרטונים, שקופיות ומוזיקה, בכפתור אחד.</p>
     <div class="cta">
       <button class="btn big" id="start">נסו בחינם ←</button>
+      <button type="button" class="wlink" id="wOpen"><i>▶</i>צפו בסרטון של דקה</button>
     </div>
-    <p class="src">עיצבתם שקופיות <span class="nw">ב-<bdi>Canva</bdi>?</span> ערכתם סרטונים <span class="nw">ב-<bdi>CapCut</bdi>?</span> לינק <span class="nw">לסרטון <bdi>YouTube</bdi></span> ועוד…<strong>הכל נכנס <span class="nw">ל-<bdi>Cuey</bdi>,</span> ותוך דקות האירוע מוכן!</strong></p>
 
-    <div class="who">
-      <span class="chip">טקסים בבית הספר</span><span class="chip">הרצאות</span><span class="chip">חתונות ואירועים משפחתיים</span><span class="chip">כנסים</span><span class="chip">אירועי זיכרון</span><span class="chip">אולמות קטנים</span>
-    </div>
+    <div class="who"></div>
   </header>
 
   <section id="why">
     <button type="button" class="cine" aria-label="לוחצים GO והאולם נדלק"><video src="../go.mp4" poster="../go.jpg" muted playsinline preload="metadata"></video></button>
     <h2>להפעיל תוכן באירוע מעולם לא היה פשוט יותר.</h2>
-    <p class="lead">המצגת נסגרת… לא מוצאים את הסרטון… כולם רואים את שולחן העבודה שלך… וכל העיניים עליך.<br>זה ממש לא חייב להיות ככה. <bdi>Cuey</bdi> — האפליקציה להפעלת התוכן באירוע. הכל בפנים, <span class="nw">ו… <strong>GO</strong>.</span></p>
-    <div class="grid">
-      <div class="card"><div class="ic">▶</div><h3>כפתור אחד. GO.</h3><p>רווח, Enter או הכפתור הירוק הגדול. הקיו הבא עולה. אין על מה לחשוב.</p></div>
-      <div class="card"><div class="ic">◐</div><h3>נראה מקצועי</h3><p>קאט נקי או דיזולב רך בין כל קיו. לופ לסרטון. שקופית שמחכה. Black בלחיצה.</p></div>
-      <div class="card"><div class="ic">⧉</div><h3>רואים לפני שהקהל רואה</h3><p>PROGRAM מראה בדיוק מה שעל מסכי האירוע. NEXT מראה מה הבא. בלי הפתעות. התוכנית השתנתה? לוחצים TAKE, בוחרים קיו, והוא עולה הבא.</p></div>
-      <div class="card"><div class="ic">✈</div><h3>עובד בלי אינטרנט</h3><p>הקבצים נשארים במחשב שלכם. בלי העלאות, בלי חשבון, בלי Wi-Fi באולם.</p></div>
-      <div class="card"><div class="ic">♫</div><h3>סאונד, טקסט, חיתוך</h3><p>מוזיקה מתחת לשקופית. שקופית טקסט עם שם הדובר. חיתוך סרטון עם IN/OUT — בלי תוכנת עריכה.</p></div>
-      <div class="card"><div class="ic">🔗</div><h3>מדביקים לינק מיוטיוב. GO.</h3><p>מעתיקים לינק מיוטיוב או Vimeo ולוחצים Ctrl+V ב-Cuey — וזה קיו. Cuey בודק כל לינק לפני האירוע (צריך אינטרנט באולם).</p></div>
-      <div class="card"><div class="ic">⇩</div><h3>הגעתם עם PDF או פאוורפוינט?</h3><p>גוררים PDF (קנווה מייצאת בלחיצה) וכל עמוד הופך לשקופית. גוררים פאוורפוינט ל-Cuey למחשב עם Studio — וכל שקופית הופכת לקיו, כולל הסרטונים. אפשר לגרור גם תיקייה שלמה.</p></div>
-      <div class="card"><div class="ic">0</div><h3>מתחילים בחינם</h3><p>כל מה שצריך כדי להריץ אירוע — נסו בחינם, בלי הגבלה על כמות הקיוז. בפינת המסך יש <bdi>"Powered by Cuey"</bdi> קטן — מסירים אותו עם Studio — ₪19 לחודש, מבטלים מתי שרוצים.</p></div>
-    </div>
+    <div class="three" id="how"><div><span>1</span><h3>זורקים הכל פנימה</h3><p>סרטונים, תמונות, מוזיקה, PDF ופאוורפוינט. הכל מסתדר ברשימה אחת.</p></div><div><span>2</span><h3>רואים מה הבא</h3><p>על המחשב רואים מה על המסך עכשיו ומה עולה אחריו. בלי הפתעות מול הקהל.</p></div><div><span>3</span><h3>לוחצים GO</h3><p>הבא בתור עולה במעבר חלק. אין על מה לחשוב.</p></div></div>
   </section>
 
-
-  <section id="ai">
-    <div class="aiband">
-      <div><span class="aitag">AI Builder · Beta</span><h2>כותבים משפט. נותנים לקסם לקרות.</h2><p class="lead" style="margin-bottom:0">מתארים את הרגע במילים שלכם — "שקופית פתיחה לערב העובדים, עם הלוגו שלנו" — ו-AI Builder מביים שקופית מונפשת על וידאו אמיתי: כניסה מרשימה, ואז תנועה עדינה שממשיכה עד ה-<b>GO</b> הבא.</p><ul><li>מעלים לוגו, תמונה או תוכנייה — והשקופית לוקחת מהם צבעים, צורות וסגנון</li><li>כותבים קונספט ("מסביב לעולם") — והוא נכנס לעיצוב, לא רק לטקסט</li><li>עברית או אנגלית — לפי מה שכתבתם</li><li>הכול נשאר עריך: משנים טקסט וזה מתעדכן מיד, או מבקשים שינוי במילים ("רקע כחול")</li></ul></div>
-      <video class="aiv" src="../ai-he.mp4?v=3" poster="../ai-he.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-  </section>
-
-  <section id="share">
-    <div class="shareband">
-      <div><h2>לינק אחד. כל מסך.</h2><p class="lead" style="margin-bottom:0">לוחצים <b>שתף מסך</b> ב-Cuey — בתוכנה למחשב או בדפדפן — ו-Cuey נותן לינק. פותחים אותו בכל מכשיר עם אינטרנט — אייפד, טלפון, דפדפן של טלוויזיה חכמה או מחשב אחר — והוא מציג בדיוק את מה שמוצג ב-PROGRAM, בזמן אמת ועם סאונד.</p><ul><li>בלי כבלים למסכי האירוע — המסך יכול להיות בצד השני של האולם או בעיר אחרת</li><li>כמה מסכים יכולים לפתוח את אותו לינק בבת אחת</li><li>ואתם ממשיכים להריץ את האירוע מהמחשב שלכם</li></ul></div>
-      <div class="devs" aria-hidden="true"><video class="scr" src="../screens.mp4" poster="../screens-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-    </div>
-  </section>
-
-  <section id="remote">
-    <div class="rmband">
-      <div><span class="rmtag">Cuey Remote · חדש</span><h2>השלט בכיס שלך.</h2><p class="lead" style="margin-bottom:0">לוחצים <b>📱 שלט</b> ב-Cuey, סורקים את הקוד עם המצלמה של הטלפון — והטלפון הופך לשלט של ההופעה. בלי אפליקציה ובלי הורדה.</p><ul><li><b>GO</b>, אחורה, הקפאה ומסך שחור — בלחיצה אחת</li><li>רואים מה באוויר ומה הבא, וכמה זמן נשאר לסרטון</li><li>זזים חופשי באולם — המחשב נשאר בעמדה</li><li>בחינם, עד 3 טלפונים להופעה</li></ul></div>
-      <video class="rmv" src="../remote-he.mp4?v=1" poster="../remote-he.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-  </section>
-
-  <section id="widgets">
-    <div class="rmband">
-      <div><span class="rmtag">ווידג׳טים · חדש</span><h2>ווידג׳טים: לחיצה אחת והם על המסך.</h2><p class="lead" style="margin-bottom:0">טיימר לפאנל, שם הדובר, הלוגו שלכם בפינה — ווידג׳טים יושבים על מסך האירוע מעל מה שמתנגן, ונשארים עד שמורידים אותם.</p><ul><li><b>טיימר</b> — סופר לאחור או קדימה; גוררים אותו לאן שרוצים</li><li><b>שם הדובר</b>, <b>לוגו</b> ו<b>קוד QR</b> — עולים ויורדים בלחיצה, בפייד רך</li><li><b>טיקר</b> ו<b>מסגרת מותג</b> — הצבעים והמילים של האירוע סביב כל קיו</li><li>מפעילים אותם מחלון קטן וצף, בזמן שהאירוע רץ</li><li>הטיימר בחינם; השאר מגיעים עם Studio</li></ul></div>
-      <video class="rmv" src="../widgets-he.mp4?v=1" poster="../widgets-he.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
+  <section id="features">
+    <h2>ויש עוד הרבה בפנים.</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="t-ai" aria-controls="ai" aria-selected="true">AI Builder</button><button type="button" role="tab" id="t-share" aria-controls="share" aria-selected="false">שיתוף מסך</button><button type="button" role="tab" id="t-remote" aria-controls="remote" aria-selected="false">שלט בטלפון</button><button type="button" role="tab" id="t-widgets" aria-controls="widgets" aria-selected="false">ווידג׳טים</button></div>
+    <div class="tp" role="tabpanel" id="ai" aria-labelledby="t-ai"><video src="../ai-he.mp4?v=3" poster="../ai-he.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>כותבים משפט, מקבלים שקופית.</h3><p>מתארים את הרגע במילים, וה-AI בונה שקופית מונפשת על וידאו אמיתי.</p></div></div>
+    <div class="tp" role="tabpanel" id="share" aria-labelledby="t-share" hidden><video src="../screens.mp4" poster="../screens-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>לינק אחד. כל מסך.</h3><p>שולחים לינק, וכל מכשיר עם אינטרנט מציג את מה שעל מסך האירוע, בזמן אמת ועם סאונד.</p></div></div>
+    <div class="tp" role="tabpanel" id="remote" aria-labelledby="t-remote" hidden><video src="../remote-he.mp4?v=1" poster="../remote-he.jpg?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>השלט בכיס שלך.</h3><p>סורקים קוד, והטלפון הופך לשלט. בלי להוריד אפליקציה.</p></div></div>
+    <div class="tp" role="tabpanel" id="widgets" aria-labelledby="t-widgets" hidden><video src="../widgets-he.mp4?v=1" poster="../widgets-he.jpg?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>לחיצה אחת, וזה על המסך.</h3><p>טיימר, שם הדובר, לוגו או QR, מעל כל מה שמתנגן.</p></div></div>
   </section>
 
   <section id="gallery">
     <h2>Cuey באירועים אמיתיים</h2>
-    <p class="lead">לא הדמיה — אירועים אמיתיים: פתיחות כנסים על מסכי LED, פלייבקים ליד קונסולת הסאונד. לפטופ אחד, GO אחד.</p>
+    <p class="lead">לא הדמיה. אירועים אמיתיים.</p>
     <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="תמונות מאירועים אמיתיים"><div class="stage"><span class="tag"><i></i>LIVE · אירוע אמיתי</span><figure class="on" data-cap="פתיחת כנס · 3 מסכי LED · ה-PROGRAM בלפטופ של המפעיל מראה בדיוק מה שהאולם רואה"><img src="../gallery/event-01.jpg" alt="Cuey מריץ פתיחת כנס על שלושה מסכים" loading="eager"></figure><figure data-cap="אירוע מוזיקה על במה גדולה · Cuey על Windows · מה שרואים ב-PROGRAM הוא מה שעל מסך הבמה"><img src="../gallery/event-06.jpg" alt="Cuey מריץ את מסך הבמה באירוע מוזיקה" loading="lazy"></figure><figure data-cap="שתי מערכות Cuey באותו אירוע · אחת מריצה את הסאונד, השנייה את הווידאו"><img src="../gallery/event-07.jpg" alt="שתי מערכות Cuey: סאונד ווידאו" loading="lazy"></figure><figure data-cap="ערב פרידה · המפעילה הורידה את Cuey עשר דקות לפני האירוע, והריצה ערב שלם · שני מסכים, GO אחד"><img src="../gallery/event-05.jpg" alt="Cuey בלפטופ מריץ ערב פרידה על שני מסכים" loading="lazy"></figure><figure data-cap="עמדת השליטה · Cuey בלפטופ ליד קונסולת התאורה — המסך בקצה האולם מראה את אותו קיו"><img src="../gallery/event-02.jpg" alt="Cuey בעמדת השליטה ליד קונסולת התאורה" loading="lazy"></figure><figure data-cap="כנס מקצועי · Cuey על Windows · הפלט LIVE על מסכי האולם, לופ בכניסה, שמות הדוברים מחכים ל-GO (תוכן הלקוח טושטש)"><img src="../gallery/event-03.jpg" alt="Cuey על Windows בכנס מקצועי" loading="lazy"></figure><figure data-cap="פלייבקים באירוע חי · Cuey מריץ את המוזיקה ליד קונסולת הסאונד — קיו אחרי קיו, GO אחד"><img src="../gallery/event-04.jpg" alt="Cuey מריץ פלייבקים ליד קונסולת הסאונד" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ אחורה</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
     <p class="free">הרצתם אירוע עם Cuey? שלחו תמונה ונוסיף אותה כאן.</p>
   </section>
   <section id="love">
-    <h2>מה אומרים מי שכבר הריצו</h2>
-    <p class="lead">מורים, מפיקים, בעלי סטודיו ואנשי הפקה — כולם מריצים עם GO אחד.</p>
-    <div class="quotes"><figure class="quote"><blockquote>"שנים שאני מנהלת מופעים של הסטודיו, כל שנה מסתבכת עם VLC והסרטונים. בעזרת Cuey הכנתי ב-10 דקות את המופע, הייתי רגועה והכול תקתק."</blockquote><figcaption class="who"><span class="av">ס</span><div><b>סיוון</b><span>בעלת סטודיו למחול</span></div></figcaption></figure><figure class="quote"><blockquote>"בעבר הייתי מזמינה VJ לכל אירוע ומשלמת אלפי שקלים. היום אני מכינה את רצף האירוע ב-Cuey, מחברת את המחשב ו-GO. גם חיסכון וגם ביטחון."</blockquote><figcaption class="who"><span class="av">א</span><div><b>איימי</b><span>מנהלת משאבי אנוש</span></div></figcaption></figure><figure class="quote"><blockquote>"אני אחראית על מסיבות סוף השנה. לפני כל מסיבה הייתי בלחץ שאפתח את הסרטונים בזמן ושלא ייסגר לי ה-PowerPoint. עם Cuey אני מרגישה כמו מקצוענית!"</blockquote><figcaption class="who"><span class="av">י</span><div><b>יעל</b><span>מורה בבית ספר</span></div></figcaption></figure><figure class="quote"><blockquote>"כל אירוע היו מביאים לי תמונות וסרטונים להקרין בלופ, והייתי צריך לפתוח כל מיני תוכנות. היום אני זורק הכול ל-Cuey, עושה לופ וזהו — הכול רץ!"</blockquote><figcaption class="who"><span class="av">ד</span><div><b>דניאל</b><span>תאורן באולם אירועים</span></div></figcaption></figure></div>
+    <h2>מה אומרים מי שכבר הריצו</h2><div style="height:36px"></div>
+    <div class="quotes"><figure class="quote"><blockquote>"שנים שאני מנהלת מופעים של הסטודיו, כל שנה מסתבכת עם VLC והסרטונים. בעזרת Cuey הכנתי ב-10 דקות את המופע, הייתי רגועה והכול תקתק."</blockquote><figcaption class="who"><span class="av">ס</span><div><b>סיוון</b><span>בעלת סטודיו למחול</span></div></figcaption></figure><figure class="quote"><blockquote>"בעבר הייתי מזמינה VJ לכל אירוע ומשלמת אלפי שקלים. היום אני מכינה את רצף האירוע ב-Cuey, מחברת את המחשב ו-GO. גם חיסכון וגם ביטחון."</blockquote><figcaption class="who"><span class="av">א</span><div><b>איימי</b><span>מנהלת משאבי אנוש</span></div></figcaption></figure><figure class="quote"><blockquote>"כל אירוע היו מביאים לי תמונות וסרטונים להקרין בלופ, והייתי צריך לפתוח כל מיני תוכנות. היום אני זורק הכול ל-Cuey, עושה לופ וזהו — הכול רץ!"</blockquote><figcaption class="who"><span class="av">ד</span><div><b>דניאל</b><span>תאורן באולם אירועים</span></div></figcaption></figure></div>
   </section>
-  <div class="watch" style="padding:8px 16px 40px">
-    <div class="video" id="vid">
-      <video id="demo" playsinline preload="none"></video>
-      <div class="play" id="play"><b>▶</b><span>צפו בסרטון — דקה אחת</span></div>
-    </div>
-  </div>
-  <section id="how">
-    <h2>איך זה עובד</h2>
-    <p class="lead">שלושה שלבים. חמש דקות לפני האירוע מספיקות.</p>
-    <div class="steps">
-      <div class="step"><h3>גוררים את הקבצים</h3><p>סרטונים, תמונות, מוזיקה, PDF ופאוורפוינט — או תיקייה שלמה. מייצאים מ-Canva או מ-CapCut, גוררים ל-Cuey, מסדרים בגרירה.</p></div>
-      <div class="step"><h3>מחברים את המסך</h3><p>מחברים את מסך האירוע — מסך לד או טלוויזיה. Cuey פותח עליהם את חלון הפלט, מסך מלא, לבד.</p></div>
-      <div class="step"><h3>לוחצים GO</h3><p><kbd>רווח</kbd> מתקדם. <kbd>B</kbd> שחור. <kbd>→</kbd> אחורה. זה כל מה שצריך לדעת.</p></div>
-    </div>
-  </section>
-
-
   <section id="pricing">
     <h2>תוכניות ומחירים</h2>
     <p class="lead">מריצים אירוע שלם בחינם. משדרגים רק כשרוצים — ומבטלים מתי שרוצים.</p>
@@ -455,6 +435,10 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
     <div class="edu"><span class="ei">🎓</span><p><b>סטודנטים, מורים ובתי ספר</b> יכולים לבקש 30% הנחה על Studio ו-Pro, עם אישור על מעמד אקדמי.</p><a href="mailto:support@cuey.live?subject=%D7%94%D7%A0%D7%97%D7%AA%20%D7%97%D7%99%D7%A0%D7%95%D7%9A%20%E2%80%94%20Cuey">פנייה לתמיכה</a></div>
     <details class="cmp"><summary>השוואה מלאה בין התוכניות</summary><table class="ptable"><thead><tr><th></th><th>חינם<small>₪0</small></th><th class="hl">Studio<small>₪19 לחודש</small></th><th>Pro<small>₪59 לחודש</small></th></tr></thead><tbody><tr class="grp"><td colspan="4">להריץ אירוע שלם — בחינם</td></tr><tr><td>רשימת קיוז בלי הגבלה — סרטונים, תמונות, מוזיקה, PDF ופאוורפוינט</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>GO, קאט ודיזולב, לופ, חיתוך, מוזיקה מתחת לשקופיות</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>יצירת קיו — טקסט על צבע או על תמונה / סרטון שלכם</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>ווידג׳ט טיימר — ספירה לאחור או קדימה מעל כל קיו</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>עובד בלי אינטרנט · מק, ווינדוס ודפדפן</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>שיתוף מסך לטאבלט או לטלוויזיה (חשבון חינמי)</td><td><span class="n" style="font-size:.85em">מסך 1</span></td><td class="hl"><span class="n" style="font-size:.85em">בלי הגבלה</span></td><td><span class="n" style="font-size:.85em">בלי הגבלה</span></td></tr><tr class="grp"><td colspan="4">Studio — המסך שלכם, לא שלנו</td></tr><tr><td>בלי <bdi>“Powered by Cuey”</bdi> על מסך האירוע</td><td><span class="n">—</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>YouTube ו-Vimeo על מסך האירוע</td><td><span class="n" style="font-size:.85em">תצוגה</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>ווידג׳טים על מסך האירוע — שם הדובר, לוגו, קוד QR, טיקר, מסגרת מותג</td><td><span class="n" style="font-size:.85em">תצוגה</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>ספריית רקעים — תמונות ולופים נושמים</td><td><span class="n" style="font-size:.85em">תצוגה</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Slide show — רץ ומתגלגל לבד</td><td><span class="n" style="font-size:.85em">תצוגה</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>ייצוא MP4 — כל ההופעה כסרטון אחד</td><td><span class="n">—</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>פאוורפוינט ← קיו לכל שקופית (בתוכנה למחשב)</td><td>רק הסרטונים</td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr class="grp"><td colspan="4">Pro</td></tr><tr><td>AI Builder — ממשפט לשקופית מונפשת על וידאו אמיתי</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="y" style="font-size:.85em">עד 100 בחודש</span></td></tr><tr><td>הוספה מ-Canva — העיצובים שלכם ישר ל-Cuey</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="n" style="font-size:.85em">בקרוב</span></td></tr><tr><td>עובדים יחד על הופעה</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="n" style="font-size:.85em">בקרוב</span></td></tr></tbody></table></details>
     <p class="pnote"><b>בזמן הבטא Studio פתוח בחינם, ו-AI Builder פתוח לכולם</b> — רק מתחברים בתוך Cuey. מנוי מתבטל בלחיצה מתוך החשבון, ולא נעצר באמצע אירוע. המחירים כוללים מע"מ.</p>
+  </section>
+  <section id="faq">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq"><details><summary>זה עובד בלי אינטרנט?</summary><p>כן. הקבצים נשארים במחשב שלכם: בלי העלאות, בלי חשבון, בלי Wi-Fi באולם. רק לינקים מיוטיוב, שיתוף מסך, שלט ו-AI Builder צריכים אינטרנט.</p></details><details><summary>עיצבתי ב-Canva או ערכתי ב-CapCut. איך מכניסים את זה?</summary><p>מייצאים מהן קובץ (PDF או סרטון) וגוררים ל-Cuey. בקובץ PDF כל עמוד הופך לשקופית.</p></details><details><summary>ומצגת פאוורפוינט?</summary><p>גוררים אותה ל-Cuey למחשב עם Studio, וכל שקופית הופכת לקיו, כולל הסרטונים. אפשר לגרור גם תיקייה שלמה.</p></details><details><summary>אפשר להריץ סרטון מיוטיוב?</summary><p>כן. מעתיקים לינק מיוטיוב או Vimeo ולוחצים Ctrl+V ב-Cuey. Cuey בודק כל לינק לפני האירוע. צריך אינטרנט באולם.</p></details><details><summary>אפשר להוסיף מוזיקה, טקסט או לחתוך סרטון?</summary><p>כן. מוזיקה מתחת לשקופית, שקופית טקסט עם שם הדובר, וחיתוך סרטון עם IN/OUT, בלי תוכנת עריכה.</p></details><details><summary>איך מחברים את מסך האירוע?</summary><p>מחברים מסך לד, מקרן או טלוויזיה למחשב, ו-Cuey פותח עליהם את מסך האירוע במסך מלא. אפשר גם בלי כבל, עם לינק לשיתוף מסך.</p></details><details><summary>מה כלול בחינם?</summary><p>כל מה שצריך כדי להריץ אירוע, בלי הגבלה על כמות הקיוז. בפינת המסך יש "Powered by Cuey" קטן, ומסירים אותו עם Studio. מבטלים מתי שרוצים.</p></details></div>
   </section>
   <section id="download">
     <h2>Cuey למחשב</h2>
@@ -473,6 +457,11 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
     <div class="legal"><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <bdi class="em">privacy@cuey.live</bdi></div>
   </footer>
 </div>
+
+<div class="vmod" id="vMod" hidden role="dialog" aria-modal="true" aria-label="צפו בסרטון של דקה"><button type="button" class="vx" id="vX" aria-label="סגירה">✕</button><div class="video" id="vid">
+      <video id="demo" playsinline preload="none"></video>
+      <div class="play" id="play"><b>▶</b><span>צפו בסרטון — דקה אחת</span></div>
+    </div></div>
 
 <!-- mobile: Let's start -->
 <div class="scrim" id="scrim"></div>
@@ -646,5 +635,13 @@ function cueyMailForm(a,he,fallback,done){
 </script>
 <script src="../motion.js?v=4" defer></script>
 <script>(function(){var c=document.querySelector('.cine');if(!c)return;var v=c.querySelector('video'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;function play(){try{v.currentTime=0;var p=v.play();if(p)p.catch(function(){})}catch(e){}}c.addEventListener('click',play);if(rm||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.55});io.observe(c)})()</script>
+<script>(function(){var $=function(i){return document.getElementById(i)},m=$('vMod'),v=$('demo');
+function close(){m.hidden=true;v.pause();$('wOpen').focus()}$('wOpen').onclick=function(){m.hidden=false;$('vX').focus();$('play').click()};$('vX').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+var tb=[].slice.call(document.querySelectorAll('.tabs button')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false;
+function run(){document.querySelectorAll('.tp video').forEach(function(x){var on=seen&&!rm&&!x.closest('.tp').hidden;if(on){var p=x.play();if(p)p.catch(function(){})}else x.pause()})}
+function pick(id,f){if(!tb.some(function(b){return b.getAttribute('aria-controls')===id}))return;tb.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});run()}
+tb.forEach(function(b,i){b.onclick=function(){pick(b.getAttribute('aria-controls'))};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();if(document.documentElement.dir==='rtl')d=-d;pick(tb[(i+d+tb.length)%tb.length].getAttribute('aria-controls'),true)}});
+var o=new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()},{threshold:.15});o.observe($('features'));
+function hash(){var h=location.hash.slice(1);if(/^(ai|share|remote|widgets)$/.test(h)){pick(h);$('features').scrollIntoView()}}addEventListener('hashchange',hash);hash()})()</script>
 </body>
 </html>
