@@ -1,0 +1,12 @@
+name: diag
+on: { push: { branches: [diag-remote] } }
+permissions: { contents: read }
+jobs:
+  d:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python tests/live_connect.py live || true
