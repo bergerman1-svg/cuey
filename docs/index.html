@@ -93,7 +93,7 @@ kbd{font-family:'JetBrains Mono',monospace;font-size:13px;background:#1C1C23;bor
 .car .stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 70px -40px #000}
 .car figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .car figure.on{opacity:1;pointer-events:auto}
-.car img{display:block;width:100%;height:100%;object-fit:cover}
+.car img,.car video{display:block;width:100%;height:100%;object-fit:cover}
 .car .tag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;display:flex;align-items:center;font-family:inherit;font-size:11px;font-weight:500;line-height:1;letter-spacing:.02em;padding:5px 9px 5px 8px;border-radius:999px;border:0;color:rgba(242,242,245,.82);background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .car .tag i{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:#ff3b30;margin-inline-end:6px;animation:carlive 1.6s infinite}
 @keyframes carlive{50%{opacity:.25}}
@@ -384,6 +384,12 @@ header.hero{min-height:calc(100svh - 110px);box-sizing:border-box;padding:0 0 9s
 media (orientation:portrait){.hall{background-image:url(open-v.jpg)}.hall.end{background-image:url(open-v-end.jpg)}}
 media (max-width:720px){.hall{top:-90px;height:calc(100svh + 30px)}header.hero{min-height:calc(100svh - 90px)}}
 media (prefers-reduced-motion:reduce){.hall{background:url(open-h-end.jpg) 50% 50%/cover}}
+/* ---- v6 (2026-12-28): the hall keeps breathing after the film; titles grow a little as they come into view ---- */
+.hall .loop{position:absolute;inset:0;opacity:0;transition:opacity .5s}.hall.end .loop{display:block}.hall .loop.on{opacity:1}
+.hall video{scale:calc(1 + var(--hs,0)*.07);transform-origin:50% 60%}
+.hero h1.msg,.hero .pitch,.hero .cta{opacity:calc(1 - var(--hs,0)*1.1)}
+section>h2,.tp h3{scale:var(--gs,1);will-change:scale}
+@media (prefers-reduced-motion:reduce){.hall .loop{display:none}section>h2,.tp h3{scale:none}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('op'),setTimeout(function(){window.cueyOpen||document.documentElement.classList.remove('op')},7000)</script>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
@@ -429,7 +435,7 @@ media (prefers-reduced-motion:reduce){.hall{background:url(open-h-end.jpg) 50% 5
   <section id="gallery">
     <h2>Cuey at real events</h2>
     <p class="lead">Not a mockup. Real events.</p>
-    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Music event on a big stage · Cuey on Windows · what you see in PROGRAM is what is on the stage screen"><img src="gallery/event-06.jpg" alt="Cuey running the stage screen at a music event" loading="lazy"></figure><figure data-cap="Two Cuey systems at one event · one runs the sound, the other runs the video"><img src="gallery/event-07.jpg" alt="Two Cuey systems: sound and video" loading="lazy"></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO (client content blurred)"><img src="gallery/event-03.jpg" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
+    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Music event on a big stage · Cuey on Windows · what you see in PROGRAM is what is on the stage screen"><img src="gallery/event-06.jpg" alt="Cuey running the stage screen at a music event" loading="lazy"></figure><figure data-cap="Two Cuey systems at one event · one runs the sound, the other runs the video"><video src="gallery/event-07.mp4?v=2" poster="gallery/event-07.jpg?v=3" aria-label="Two Cuey systems: sound and video" muted loop playsinline preload="none"></video></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO"><img src="gallery/event-03.jpg?v=2" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
     <p class="free">Ran an event with Cuey? Send a photo and we'll add it here.</p>
   </section>
   <section id="love">
@@ -458,7 +464,7 @@ media (prefers-reduced-motion:reduce){.hall{background:url(open-h-end.jpg) 50% 5
     <p class="lead">Download Cuey to your computer today — your event runs from it on its own, even without internet. Free, for Mac and Windows.</p>
     <div class="monly mbox"><p><b>Cuey runs on the computer that connects to the screen</b> — Mac, Windows or any computer browser. The phone app is coming soon to the stores. Send yourself the link to Cuey for desktop:</p><div class="pcta"><a class="btn" data-wa href="#"><svg class="wai" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Send me the link on WhatsApp</a><a class="btn sec" data-mail href="#">✉ Email me the link</a></div><p class="sfoot2">📱 Cuey app — coming soon to the App Store and Google Play</p></div>
     <div class="dl dl1">
-      <a class="btn big" id="dlMain" href="https://github.com/bergerman1-svg/cuey/releases/latest/download/Cuey-mac-arm64.dmg" download>⬇ Download Cuey for desktop <small id="dlOs">Mac</small></a>
+      <a class="btn big" id="dlMain" href="https://github.com/bergerman1-svg/cuey/releases/latest/download/Cuey-mac-arm64.dmg" download>⬇ Download Cuey for desktop <small id="dlOs">Mac · Windows</small></a>
       <a class="btn sec" href="app/?lang=en">▶ Or try it now in the browser <small>no install</small></a>
     </div>
     <button type="button" class="howto" id="howInst"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>How do I install it? Show me</button>
@@ -531,12 +537,12 @@ media (prefers-reduced-motion:reduce){.hall{background:url(open-h-end.jpg) 50% 5
   const isMac=/Mac/i.test(ua)&&!isIOS;
   // one download button: pick the right file for this computer
   (async()=>{const b=document.getElementById('dlMain'),os=document.getElementById('dlOs');if(!b)return;
-    if(/Win/i.test(ua)){b.href=document.getElementById('dlWin').href;os.textContent='Windows';return}
+    if(/Win/i.test(ua)){b.href=document.getElementById('dlWin').href;os.textContent='Mac · Windows';return}
     if(isMac){let intel=false;try{const h=navigator.userAgentData&&await navigator.userAgentData.getHighEntropyValues(['architecture']);if(h&&h.architecture)intel=h.architecture==='x86';else{const g=document.createElement('canvas').getContext('webgl'),d=g&&g.getExtension('WEBGL_debug_renderer_info'),r=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):'';intel=/Intel/i.test(r)&&!/Apple/i.test(r)}}catch(e){}
       /* Safari doesn't tell the chip: the universal Mac file works on every Mac */
       const known=!!(navigator.userAgentData&&navigator.userAgentData.platform);
-      if(!known){b.href='https://github.com/bergerman1-svg/cuey/releases/latest/download/Cuey-mac-universal.dmg';os.textContent='Mac';return}
-      b.href=document.getElementById(intel?'dlIntel':'dlArm').href;os.textContent=intel?'Mac · Intel':'Mac · Apple Silicon';return}
+      if(!known){b.href='https://github.com/bergerman1-svg/cuey/releases/latest/download/Cuey-mac-universal.dmg';os.textContent='Mac · Windows';return}
+      b.href=document.getElementById(intel?'dlIntel':'dlArm').href;os.textContent='Mac · Windows';return}
     /* Linux, ChromeOS and anything else: no desktop app — open Cuey in the browser instead of downloading a Mac file */
     b.removeAttribute('download');b.href='app/?lang=en';b.textContent='▶ Open Cuey in the browser';b.title='No desktop app for this computer — Cuey opens in the browser'})();
 })();
@@ -669,6 +675,31 @@ function cueyMailForm(a,he,fallback,done){
   var n=0,w=setInterval(function(){if(done)return clearInterval(w);if(v.currentTime===last&&!document.hidden){if(++n>=4){clearInterval(w);still()}}else n=0;last=v.currentTime},500);
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(e){addEventListener(e,show,{passive:true,once:true})});
 })();
+</script>
+<script>
+/* breathing: 1. a quiet 8 s loop of the hall that starts exactly where the film ends (loaded only then, stops when it is out of view)
+   2. titles grow from 88% to full size on their way up the screen; the hall comes slightly closer and the words fade as the page moves on */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var hall=document.querySelector('.hall'),film=hall&&hall.querySelector('video'),save=navigator.connection&&navigator.connection.saveData,L=null;
+  function loop(){if(L||save||!hall)return;L=document.createElement('video');L.className='loop';L.muted=true;L.loop=true;L.playsInline=true;L.setAttribute('playsinline','');L.preload='auto';
+    L.src='open-loop-'+(matchMedia('(orientation:portrait)').matches?'v':'h')+'.mp4';hall.appendChild(L)}
+  function go(){loop();if(!L)return;L.play().then(function(){L.classList.add('on')}).catch(function(){})}
+  if(film&&!hall.classList.contains('end')){film.addEventListener('playing',function(){setTimeout(loop,900)},{once:true});film.addEventListener('ended',go)}else go();
+  if('IntersectionObserver' in window&&hall)new IntersectionObserver(function(e){if(!L||!L.classList.contains('on'))return;if(e[0].isIntersecting)L.play().catch(function(){});else L.pause()}).observe(hall);
+  var T=[].slice.call(document.querySelectorAll('section>h2,.tp h3')),q=0;
+  function draw(){q=0;var H=innerHeight;T.forEach(function(h){var r=h.getBoundingClientRect();if(!r.height||r.top>H*1.2||r.bottom<-80)return;var k=Math.max(0,Math.min(1,(H-r.top)/(H*.5)));k=1-Math.pow(1-k,2);h.style.setProperty('--gs',(.88+.12*k).toFixed(4))});
+    if(hall){var s=Math.max(0,Math.min(1,scrollY/(H*.8)));document.documentElement.style.setProperty('--hs',s.toFixed(3))}}
+  function ask(){if(!q)q=requestAnimationFrame(draw)}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+})();
+</script>
+<script>
+/* gallery: the clip of the two computers plays only while it is the picture on show and in view */
+(function(){var c=document.getElementById('car'),v=c&&c.querySelector('figure video');if(!v)return;var fig=v.parentNode,seen=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(){if(seen&&!rm&&fig.classList.contains('on')){if(v.paused){try{v.currentTime=0}catch(e){}v.play().catch(function(){})}}else v.pause()}
+  new MutationObserver(go).observe(fig,{attributes:true,attributeFilter:['class']});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;go()},{threshold:.3}).observe(c);else{seen=true;go()}})();
 </script>
 <script src="motion.js?v=5" defer></script>
 <script>(function(){var $=function(i){return document.getElementById(i)},m=$('vMod'),v=$('demo');
