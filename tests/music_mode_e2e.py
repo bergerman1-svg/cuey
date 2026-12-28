@@ -70,12 +70,19 @@ async def main():
             ok(L + 'a song shows black on the screen, not a picture', await pg.evaluate("[...document.querySelectorAll('#nowStage .ly img')].some(i=>i.src===BLACK_PNG)"))
             r = await pg.evaluate("[...document.querySelectorAll('#list .fdb')].filter(b=>b.offsetParent).length"); ok(L + 'one fade button only: the rows have none here', r == 0, r)
             await pg.evaluate("items[2].fo=1"); await pg.click('#mmFade'); await pg.wait_for_timeout(500); a1 = await pg.evaluate("slideAudio.volume"); await pg.wait_for_timeout(900); a2 = await pg.evaluate("slideAudio.volume")
-            ok(L + 'FADE NOW takes the playing song down, in the time set on its row', .02 < a1 < .95 and a2 < .01, [a1, a2]); await pg.evaluate("items[2].fo=undefined")
+            ok(L + 'FADE NOW takes the playing song down, in the time set on its row', .02 < a1 < .95 and a2 < .01, [a1, a2]); ok(L + 'the button then says that the sound is down', await pg.evaluate("$('#mmFade').classList.contains('down')&&$('#mmFade').textContent===t('mm_down')")); await pg.evaluate("items[2].fo=undefined")
             # OUT on the cue that plays
             await pg.evaluate("items[2].out=0;items[2].in=0;show(2)"); await pg.wait_for_timeout(300); await pg.evaluate("slideAudio.currentTime=6"); await pg.wait_for_timeout(200); await drag(2, 'out', .1); await pg.wait_for_timeout(100)
             r = await pg.evaluate("[items[2].out>slideAudio.currentTime,slideAudio.paused,cur]"); ok(L + 'dragging OUT behind the playing point does not cut the song off', r == [True, False, 2], r)
             await pg.evaluate("items[2].out=0;mmSync(items[2])"); q = await pg.evaluate("(()=>{const x=document.querySelectorAll('#list .item')[2].querySelector('.mmx').getBoundingClientRect();return [x.left+x.width*.75,x.top+25]})()")
-            await pg.mouse.click(*q); await pg.wait_for_timeout(150); r = await pg.evaluate("[cur,slideAudio.currentTime]"); ok(L + 'a click on the picture of the playing cue jumps there', r[0] == 2 and 8.5 < r[1] < 10, r)
+            t0 = await pg.evaluate("slideAudio.currentTime"); await pg.mouse.click(*q); await pg.wait_for_timeout(500); r = await pg.evaluate("[cur,slideAudio.currentTime]"); ok(L + 'one click on the picture of the playing song does not throw it anywhere', r[0] == 2 and 0 <= r[1] - t0 < 1.5, [t0, r])
+            await pg.mouse.dblclick(*q); await pg.wait_for_timeout(150); r = await pg.evaluate("[cur,slideAudio.currentTime]"); ok(L + 'a double click jumps there', r[0] == 2 and 8.5 < r[1] < 10, r)
+            # what the blind tester found, 28.12
+            for sel in ('.mmf', '.ctl'):
+                q2 = await pg.evaluate("(s=>{const d=document.querySelectorAll('#list .item')[1],a=d.querySelector(s).getBoundingClientRect(),b=d.getBoundingClientRect();return [a.left+a.width*.6,b.bottom-3]})('" + sel + "')"); await pg.mouse.click(*q2); await pg.wait_for_timeout(350); ok(L + 'a miss under the controls (' + sel + ') of another row starts nothing', await pg.evaluate("cur") == 2)
+            r = await pg.evaluate("(()=>{const it=items[1],s=[it.in,it.out,it.fi,it.fo];it.in=0;it.out=0;const D=mmDur(it);mmType(it,'in',String(D+60));const a=it.in;it.in=5;mmType(it,'out','2');const b=it.out;mmType(it,'in','3');const c=it.in;[it.in,it.out,it.fi,it.fo]=s;mmSync(it);return [a,b,c]})()"); ok(L + 'IN after the end / OUT before IN are refused, a good value is taken', r == [0, 0, 3], r)
+            r = await pg.evaluate("[envLen({fi:10,fo:10},6),envLen({fi:2,fo:3},20),envLen({},9)]"); ok(L + 'fades longer than the cue are shortened to fit', r == [[3, 3], [2, 3], [0, 0]], r)
+            r = await pg.evaluate("(()=>{const n=$('#nudge');n.hidden=false;const a=n.getBoundingClientRect(),b=document.querySelector('section').getBoundingClientRect();n.hidden=true;return a.bottom<=b.top+1})()"); ok(L + 'the account message never covers the show buttons', r)
             # leaving a field by pressing GO
             await pg.click(f(3, 'fo')); await pg.keyboard.type('1'); await pg.click('#go'); await pg.wait_for_timeout(500); r = await pg.evaluate("[cur,items[3].fo]"); ok(L + 'typing and then pressing GO: the value is kept and GO works on the first press', r == [3, 1], r)
             # typing survives a redraw
