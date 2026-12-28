@@ -3511,7 +3511,7 @@ function show(i,force){fadeReset();
   armed=it.type==='video'&&it.standby&&!it.bad&&!autoMode&&!it.grp;setGoLabel();
   if(it.web&&it.bad&&!['blocked','gone'].includes(it.web.err)){it.bad=false;delete it.web.err} // online hiccup: try again
   if(it.bad){pvStage.clear();outStage&&outStage.clear();stopSlideAudio();render();if(it.grp&&groups[it.grp]&&!exporting){clearTimeout(holdTimer);holdTimer=setTimeout(()=>{if(items[cur]===it)advance()},1500)}return}
-  const onEnded=()=>{if(items[cur]!==it)return;cueDone=true;if(autoMode||it.grp||it.onEnd==='next')advance();else if(it.onEnd==='black')setBlack(true,true)};
+  const onEnded=()=>{if(items[cur]!==it)return;cueDone=true;if(fadeStop&&fadeTo<1&&it.type==='audio'){fadeReset();reVol();tlUpdate();return} /* the song ran out in the middle of a Music mode fade out: silence was asked for, so the next one waits for GO */if(autoMode||it.grp||it.onEnd==='next')advance();else if(it.onEnd==='black')setBlack(true,true)};
   if(it.type==='audio'){clearTimeout(holdTimer);holdTimer=null;holdInfo=null;const blackIt={...it,type:'image',scale:'fit'};if(outStage){outWin.document.getElementById('msg').style.display='none';outStage.show(blackIt,BLACK_PNG,force,null,null)}pvStage.show(blackIt,BLACK_PNG,force,null,null);
     slideTail(sndFadeT(it));slideAudio.src=it.url;slideAudio.loop=!!it.loop&&!exporting&&!(it.in>0||it.out>0);slideAudio.volume=it.vol*vm();slideAudio.currentTime=it.in||0;slideAudio.onended=()=>{if(items[cur]===it&&!slideAudio.loop)onEnded()};
     slideAudio.ontimeupdate=()=>{if(items[cur]!==it||!(it.out>0)||slideAudio.paused)return;if(slideAudio.currentTime>=it.out){if(it.loop&&!exporting){slideAudio.currentTime=it.in||0}else{slideAudio.pause();onEnded()}}};slideAudio.play().catch(()=>{});
