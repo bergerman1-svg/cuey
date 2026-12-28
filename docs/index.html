@@ -339,6 +339,37 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
 .hero .src{color:#c4c4ce;text-shadow:0 1px 14px #000,0 0 4px #000}
 @media (max-width:720px){section{padding:52px 0}.hall{height:760px;top:-90px}.hall video{object-position:50% 30%}.cine{aspect-ratio:4/3;border-radius:20px;margin-bottom:38px}}
 @media (prefers-reduced-motion:reduce){.hall video{display:none}.hall{background:url(hall.jpg) 50% 40%/cover}}
+
+/* ---- v4 (2026-12-28): clean. One idea per screen, lime only for GO and the main button ---- */
+.wrap{max-width:1080px}
+section{padding:clamp(64px,9vw,120px) 0}
+section>h2{text-align:center;font-size:clamp(30px,4.6vw,52px)!important;max-width:820px;margin:0 auto 14px}
+section h2.rv:after{display:none!important}
+section>.lead{text-align:center;margin:0 auto 44px;font-size:19px;max-width:620px}
+.hall{opacity:.62}
+.hero h1.msg{margin-top:46px}
+.hero .pitch{max-width:640px;font-size:clamp(18px,2vw,22px);margin-bottom:32px}
+.hero .pitch b{animation:none;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.hero .who{display:none}
+.btn.big{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;box-shadow:none}
+.wlink{background:none;border:0;color:#d2d2da;font:500 16px/1 inherit;font-family:inherit;font-size:16px;cursor:pointer;padding:14px 10px;display:inline-flex;gap:9px;align-items:center}.wlink:hover{color:#fff}.wlink i{width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:9px;padding-inline-start:2px;direction:ltr}
+.cine{box-shadow:none;margin-bottom:clamp(56px,8vw,96px)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,64px);margin-top:56px;scroll-margin-top:120px}
+.three h3{margin:0 0 8px;font-size:22px}.three p{margin:0;color:var(--mut);font-size:17px;line-height:1.6}.three span{display:block;font:600 14px 'JetBrains Mono',monospace;color:#5d5d69;margin-bottom:14px}
+.tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:34px auto 30px}
+.tabs button{font:inherit;font-size:16px;font-weight:600;color:var(--mut);background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;transition:background .2s,color .2s}.tabs button:hover{color:#fff}.tabs button[aria-selected=true]{background:#24242b;color:#fff}.tabs button:focus-visible{outline:2px solid var(--go)}
+.tp[hidden]{display:none}.tp video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;background:#0d0d11}
+.tp div{text-align:center;max-width:620px;margin:28px auto 0}.tp h3{margin:0 0 6px;font-size:26px}.tp p{margin:0;color:var(--mut);font-size:18px}
+.car .tag i{animation:none}
+.quotes,.quotes:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,52px)}
+.quote{background:none;border:0;padding:0}.quote:before{display:none}.quote .av{background:#222229;color:#cfcfd8}
+.edu{background:none;border:1px solid var(--line)}.edu a{color:var(--txt);text-decoration:underline;text-underline-offset:4px}
+.plan.hl{background:#17171c;border-color:#45454f;box-shadow:none}.plan .tag{background:#34343d;color:#fff}.plan li:before{color:#8d8d9b}
+.bill button em{background:none;color:inherit;opacity:.75;padding:0}
+.faq{max-width:760px;margin:36px auto 0}.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;font-size:18.5px;font-weight:600;padding:20px 2px;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';color:var(--mut);font-weight:400;font-size:24px;line-height:1.1}.faq details[open] summary:after{content:'–'}.faq p{margin:0 0 22px;color:var(--mut);font-size:17px;max-width:660px}
+.vmod{position:fixed;inset:0;z-index:70;background:rgba(5,5,7,.88);display:grid;place-items:center;padding:20px}.vmod[hidden]{display:none}.vmod .video{width:min(1100px,100%);max-width:none;margin:0}.vmod .video.tall{width:auto;height:min(82vh,760px);max-width:100%}.vmod .vx{position:absolute;top:14px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;background:#24242b;color:#fff;font-size:22px;cursor:pointer}
+#download{text-align:center}#download .monly{text-align:start}#gallery .free{text-align:center}.three{text-align:center}.quote .who{justify-content:flex-start;margin-top:0}.bill button.on{background:#34343d;color:#fff}.howto{margin-inline:auto}.pnote{text-align:center}details.cmp{text-align:center}details.cmp .ptable{text-align:start}
+@media (max-width:760px){.three,.quotes,.quotes:has(>:nth-child(3):last-child){grid-template-columns:1fr;gap:34px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{font-size:15.5px;padding:11px 10px}.tp video{border-radius:16px}.hero h1.msg{margin-top:24px}section>.lead{margin-bottom:30px}}
 </style>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
 </head>
@@ -356,92 +387,41 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
 
   <header class="hero">
     <div class="hall" aria-hidden="true"><video src="hall.mp4" poster="hall.jpg" autoplay muted loop playsinline></video></div>
-    <p class="qs ask">Running an event, a conference or a show?</p>
     <h1 class="msg">Just drop in all your slides and videos… and <b>GO!</b></h1>
-    <p class="pitch"><b>Cuey.</b> The app that runs your event’s screen — with peace of mind.</p>
+    <p class="pitch"><b>Cuey</b> runs everything on your event’s screen. Videos, slides and music, with one button.</p>
     <div class="cta">
       <button class="btn big" id="start">Try it free →</button>
+      <button type="button" class="wlink" id="wOpen"><i>▶</i>Watch the 1-minute video</button>
     </div>
-    <p class="src">Designed slides in <bdi>Canva</bdi>? Edited videos in <bdi>CapCut</bdi>? A <bdi>YouTube</bdi> link and more…<strong>It all goes into <bdi>Cuey</bdi> — and your event is ready in minutes!</strong></p>
 
-    <div class="who">
-      <span class="chip">School ceremonies</span><span class="chip">Lectures &amp; talks</span><span class="chip">Weddings &amp; family events</span><span class="chip">Conferences</span><span class="chip">Memorials</span><span class="chip">Small venues</span>
-    </div>
+    <div class="who"></div>
   </header>
 
   <section id="why">
     <button type="button" class="cine" aria-label="Press GO and the hall lights up"><video src="go.mp4" poster="go.jpg" muted playsinline preload="metadata"></video></button>
     <h2>Running your event's content has never been easier.</h2>
-    <p class="lead">The presentation closes… you can't find the video… everyone's looking at your desktop… and all eyes are on you.<br>It really doesn't have to be this way. Cuey — the app for running your event's content. Everything's inside, <span class="nw">and… <strong>GO</strong>.</span></p>
-    <div class="grid">
-      <div class="card"><div class="ic">▶</div><h3>One button. GO.</h3><p>Space, Enter, or the big green button. The next cue plays. Nothing else to think about.</p></div>
-      <div class="card"><div class="ic">◐</div><h3>Looks professional</h3><p>Clean cuts or smooth dissolves between every cue. Loop a video. Hold a slide. Fade to black.</p></div>
-      <div class="card"><div class="ic">⧉</div><h3>See it before the room does</h3><p>PROGRAM shows exactly what's on the event screens. NEXT shows what's coming. No surprises. Plan changed? Press TAKE, click any cue, and it plays next.</p></div>
-      <div class="card"><div class="ic">✈</div><h3>Works without internet</h3><p>Your files stay on your computer. No uploads, no account, no Wi-Fi needed in the hall.</p></div>
-      <div class="card"><div class="ic">♫</div><h3>Audio, text, trims</h3><p>Put music under a still. Add a text slide with the speaker's name. Trim a video with IN/OUT — no editor needed.</p></div>
-      <div class="card"><div class="ic">🔗</div><h3>Paste a YouTube link. GO.</h3><p>Copy a YouTube or Vimeo link, press Ctrl+V in Cuey — it's a cue. Cuey checks every link before the event (needs internet in the hall).</p></div>
-      <div class="card"><div class="ic">⇩</div><h3>Came with a PDF or PowerPoint?</h3><p>Drop a PDF (Canva exports one in a click) and every page becomes a slide. Drop a PowerPoint into Cuey for desktop with Studio and every slide becomes a cue — videos included. You can even drop a whole folder.</p></div>
-      <div class="card"><div class="ic">0</div><h3>Start free</h3><p>Everything you need to run a show — try it free, no limits on cues. A small "Powered by Cuey" sits in the corner of the screen — remove it with Studio — $5 a month, cancel any time.</p></div>
-    </div>
+    <div class="three" id="how"><div><span>1</span><h3>Drop it all in</h3><p>Videos, pictures, music, PDF and PowerPoint. All in one list.</p></div><div><span>2</span><h3>See what’s next</h3><p>Your computer shows what is on the screen now and what comes after it. No surprises in front of the room.</p></div><div><span>3</span><h3>Press GO</h3><p>The next one comes up, smoothly. Nothing else to think about.</p></div></div>
   </section>
 
-
-  <section id="ai">
-    <div class="aiband">
-      <div><span class="aitag">AI Builder · Beta</span><h2>Write one sentence. Let the magic happen.</h2><p class="lead" style="margin-bottom:0">Describe the moment in your own words — “an opening slide for our team evening, with our logo” — and AI Builder directs an animated slide over real footage: a striking entrance, then gentle motion that keeps going until your next <b>GO</b>.</p><ul><li>Add a logo, a photo or your programme — the slide takes its colours, shapes and style from it</li><li>Name a concept (“around the world”) — it shows in the design, not only in the words</li><li>Hebrew or English — whichever you write in</li><li>Everything stays editable: change the text and it updates instantly, or ask for a change in words (“a blue background”)</li></ul></div>
-      <video class="aiv" src="ai-en.mp4?v=3" poster="ai-en.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-  </section>
-
-  <section id="share">
-    <div class="shareband">
-      <div><h2>One link. Any screen.</h2><p class="lead" style="margin-bottom:0">Press <b>Share screen</b> in Cuey — on the computer or in the browser — and Cuey gives you a link. Open it on any device with internet — an iPad, a phone, a smart-TV browser or another computer — and it shows exactly what PROGRAM shows, live, with sound.</p><ul><li>No cables to the event screens — the screen can be across the room or across town</li><li>Several screens can open the same link at once</li><li>You keep running the show from your own computer</li></ul></div>
-      <div class="devs" aria-hidden="true"><video class="scr" src="screens.mp4" poster="screens-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-    </div>
-  </section>
-
-  <section id="remote">
-    <div class="rmband">
-      <div><span class="rmtag">Cuey Remote · New</span><h2>The remote is in your pocket.</h2><p class="lead" style="margin-bottom:0">Press <b>📱 Remote</b> in Cuey and scan the code with your phone's camera — your phone becomes the show's remote. No app, no download.</p><ul><li><b>GO</b>, Back, Freeze and Black — one tap each</li><li>See what's live and what's next, and how long the video has left</li><li>Walk the room freely — the computer stays at the desk</li><li>Free, up to 3 phones per show</li></ul></div>
-      <video class="rmv" src="remote-en.mp4?v=1" poster="remote-en.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
-  </section>
-
-  <section id="widgets">
-    <div class="rmband">
-      <div><span class="rmtag">Widgets · New</span><h2>Widgets: one click and they're on screen.</h2><p class="lead" style="margin-bottom:0">A timer for the panel, the speaker's name, your logo in the corner — widgets sit on the event screen over whatever is playing, and stay until you take them off.</p><ul><li><b>Timer</b> — counts down or up; drag it wherever you want it</li><li><b>Speaker name</b>, <b>logo</b> and <b>QR code</b> — on and off in one click, with a soft fade</li><li><b>Ticker</b> and <b>brand frame</b> — your event's colours and words around every cue</li><li>Run them from a small floating panel, while the show goes on</li><li>The timer is free; the others come with Studio</li></ul></div>
-      <video class="rmv" src="widgets-en.mp4?v=1" poster="widgets-en.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    </div>
+  <section id="features">
+    <h2>And there’s more inside.</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="t-ai" aria-controls="ai" aria-selected="true">AI Builder</button><button type="button" role="tab" id="t-share" aria-controls="share" aria-selected="false">Share screen</button><button type="button" role="tab" id="t-remote" aria-controls="remote" aria-selected="false">Phone remote</button><button type="button" role="tab" id="t-widgets" aria-controls="widgets" aria-selected="false">Widgets</button></div>
+    <div class="tp" role="tabpanel" id="ai" aria-labelledby="t-ai"><video src="ai-en.mp4?v=3" poster="ai-en.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>Write a sentence, get a slide.</h3><p>Describe the moment in your own words, and AI builds an animated slide over real footage.</p></div></div>
+    <div class="tp" role="tabpanel" id="share" aria-labelledby="t-share" hidden><video src="screens.mp4" poster="screens-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>One link. Any screen.</h3><p>Send a link, and any device with internet shows what is on the event screen, live and with sound.</p></div></div>
+    <div class="tp" role="tabpanel" id="remote" aria-labelledby="t-remote" hidden><video src="remote-en.mp4?v=1" poster="remote-en.jpg?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>The remote is in your pocket.</h3><p>Scan a code and your phone becomes the remote. No app to download.</p></div></div>
+    <div class="tp" role="tabpanel" id="widgets" aria-labelledby="t-widgets" hidden><video src="widgets-en.mp4?v=1" poster="widgets-en.jpg?v=1" muted loop playsinline preload="none" aria-hidden="true"></video><div><h3>One click and it’s on screen.</h3><p>A timer, the speaker’s name, a logo or a QR code, over whatever is playing.</p></div></div>
   </section>
 
   <section id="gallery">
     <h2>Cuey at real events</h2>
-    <p class="lead">Not a mockup — real events: conference openings on LED screens, playback next to the sound console. One laptop, one GO.</p>
-    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Music event on a big stage · Cuey on Windows · what you see in PROGRAM is what is on the stage screen (client logo blurred)"><img src="gallery/event-06.jpg" alt="Cuey running the stage screen at a music event" loading="lazy"></figure><figure data-cap="Two Cuey systems at one event · one runs the sound, the other runs the video"><img src="gallery/event-07.jpg" alt="Two Cuey systems: sound and video" loading="lazy"></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO (client content blurred)"><img src="gallery/event-03.jpg" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
+    <p class="lead">Not a mockup. Real events.</p>
+    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Music event on a big stage · Cuey on Windows · what you see in PROGRAM is what is on the stage screen"><img src="gallery/event-06.jpg" alt="Cuey running the stage screen at a music event" loading="lazy"></figure><figure data-cap="Two Cuey systems at one event · one runs the sound, the other runs the video"><img src="gallery/event-07.jpg" alt="Two Cuey systems: sound and video" loading="lazy"></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO (client content blurred)"><img src="gallery/event-03.jpg" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
     <p class="free">Ran an event with Cuey? Send a photo and we'll add it here.</p>
   </section>
   <section id="love">
-    <h2>From people who already ran a show</h2>
-    <p class="lead">Teachers, producers, studio owners and crew — all running shows with one GO.</p>
-    <div class="quotes"><figure class="quote"><blockquote>"For years I've run my studio's shows, and every year I struggled with VLC and the videos. With Cuey I built the whole show in 10 minutes — I was calm and everything just clicked."</blockquote><figcaption class="who"><span class="av">S</span><div><b>Sivan</b><span>Dance studio owner</span></div></figcaption></figure><figure class="quote"><blockquote>"I used to book a VJ for every event and pay thousands. Now I build the event's running order in Cuey, plug in the laptop and hit GO. It saves money and gives me peace of mind."</blockquote><figcaption class="who"><span class="av">A</span><div><b>Amy</b><span>HR manager</span></div></figcaption></figure><figure class="quote"><blockquote>"I'm in charge of the end-of-year parties. Before each one I used to stress about opening the videos on time and PowerPoint crashing on me. With Cuey I feel like a pro!"</blockquote><figcaption class="who"><span class="av">Y</span><div><b>Yael</b><span>School teacher</span></div></figcaption></figure><figure class="quote"><blockquote>"At every event people would bring me photos and videos to loop on screen, and I had to open all kinds of programs. Now I drop everything into Cuey, set it to loop, and that's it — it just runs!"</blockquote><figcaption class="who"><span class="av">D</span><div><b>Daniel</b><span>Lighting tech at an event venue</span></div></figcaption></figure></div>
+    <h2>From people who already ran a show</h2><div style="height:36px"></div>
+    <div class="quotes"><figure class="quote"><blockquote>"For years I've run my studio's shows, and every year I struggled with VLC and the videos. With Cuey I built the whole show in 10 minutes — I was calm and everything just clicked."</blockquote><figcaption class="who"><span class="av">S</span><div><b>Sivan</b><span>Dance studio owner</span></div></figcaption></figure><figure class="quote"><blockquote>"I used to book a VJ for every event and pay thousands. Now I build the event's running order in Cuey, plug in the laptop and hit GO. It saves money and gives me peace of mind."</blockquote><figcaption class="who"><span class="av">A</span><div><b>Amy</b><span>HR manager</span></div></figcaption></figure><figure class="quote"><blockquote>"At every event people would bring me photos and videos to loop on screen, and I had to open all kinds of programs. Now I drop everything into Cuey, set it to loop, and that's it — it just runs!"</blockquote><figcaption class="who"><span class="av">D</span><div><b>Daniel</b><span>Lighting tech at an event venue</span></div></figcaption></figure></div>
   </section>
-  <div class="watch" style="padding:8px 16px 40px">
-    <div class="video" id="vid">
-      <video id="demo" playsinline preload="none"></video>
-      <div class="play" id="play"><b>▶</b><span>Watch the 1-minute video</span></div>
-    </div>
-  </div>
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="lead">Three steps. Five minutes before the event is enough.</p>
-    <div class="steps">
-      <div class="step"><h3>Drop your files in</h3><p>Videos, pictures, music, PDF and PowerPoint — or a whole folder. Export from Canva or CapCut, drag into Cuey, reorder by dragging.</p></div>
-      <div class="step"><h3>Plug in the screen</h3><p>Connect the event screen — an LED wall or a TV. Cuey opens the Output window on it, full screen, by itself.</p></div>
-      <div class="step"><h3>Press GO</h3><p><kbd>Space</kbd> advances. <kbd>B</kbd> is black. <kbd>←</kbd> goes back. That's all anyone needs to know.</p></div>
-    </div>
-  </section>
-
-
   <section id="pricing">
     <h2>Plans and prices</h2>
     <p class="lead">Run a whole event for free. Upgrade only when you want — and cancel any time.</p>
@@ -454,6 +434,10 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
     <div class="edu"><span class="ei">🎓</span><p><b>Students, teachers and schools</b> can ask for 30% off Studio and Pro, with proof of academic status.</p><a href="mailto:support@cuey.live?subject=Education%20discount%20%E2%80%94%20Cuey">Contact support</a></div>
     <details class="cmp"><summary>Full comparison of the plans</summary><table class="ptable"><thead><tr><th></th><th>Free<small>$0</small></th><th class="hl">Studio<small>$5 / month</small></th><th>Pro<small>$16 / month</small></th></tr></thead><tbody><tr class="grp"><td colspan="4">Run a whole event — free</td></tr><tr><td>Unlimited cue list — videos, pictures, music, PDF &amp; PowerPoint</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>GO, cut &amp; dissolve, loop, trims, music under slides</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Create cue — text on a colour or your own picture / video</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Timer widget — a countdown or stopwatch over any cue</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Works offline · Mac, Windows &amp; browser</td><td><span class="y">✓</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Share screen to a tablet or TV (free account)</td><td><span class="n" style="font-size:.85em">1 screen</span></td><td class="hl"><span class="n" style="font-size:.85em">Unlimited</span></td><td><span class="n" style="font-size:.85em">Unlimited</span></td></tr><tr class="grp"><td colspan="4">Studio — your screen, not ours</td></tr><tr><td>No “Powered by Cuey” on the event screen</td><td><span class="n">—</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>YouTube &amp; Vimeo on the event screen</td><td><span class="n" style="font-size:.85em">Preview</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Widgets on the event screen — speaker name, logo, QR code, ticker, brand frame</td><td><span class="n" style="font-size:.85em">Preview</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Free backgrounds library — photos &amp; moving loops</td><td><span class="n" style="font-size:.85em">Preview</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Slide show — runs and loops by itself</td><td><span class="n" style="font-size:.85em">Preview</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>Export MP4 — the whole show as one video</td><td><span class="n">—</span></td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr><td>PowerPoint → a cue for every slide (Cuey for desktop)</td><td>Videos only</td><td class="hl"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr><tr class="grp"><td colspan="4">Pro</td></tr><tr><td>AI Builder — from one sentence to an animated slide over real footage</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="y" style="font-size:.85em">up to 100 a month</span></td></tr><tr><td>Add from Canva — your designs straight into Cuey</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="n" style="font-size:.85em">soon</span></td></tr><tr><td>Work on a show together</td><td><span class="n">—</span></td><td class="hl"><span class="n">—</span></td><td><span class="n" style="font-size:.85em">soon</span></td></tr></tbody></table></details>
     <p class="pnote"><b>During the beta Studio is free and AI Builder is open to everyone</b> — just sign in inside Cuey. Cancel any time from your account; a plan never stops in the middle of an event. Prices in USD; VAT added where required.</p>
+  </section>
+  <section id="faq">
+    <h2>Questions people ask</h2>
+    <div class="faq"><details><summary>Does it work without internet?</summary><p>Yes. Your files stay on your computer: no uploads, no account, no Wi-Fi needed in the hall. Only YouTube links, screen sharing, the remote and AI Builder need internet.</p></details><details><summary>I design in Canva or edit in CapCut. How do I bring it in?</summary><p>Export a file (PDF or video) and drag it into Cuey. In a PDF, every page becomes a slide.</p></details><details><summary>And a PowerPoint?</summary><p>Drop it into Cuey for desktop with Studio and every slide becomes a cue, videos included. You can drop a whole folder too.</p></details><details><summary>Can I play a YouTube video?</summary><p>Yes. Copy a YouTube or Vimeo link and press Ctrl+V in Cuey. Cuey checks every link before the event. It needs internet in the hall.</p></details><details><summary>Can I add music or text, or trim a video?</summary><p>Yes. Music under a slide, a text slide with the speaker’s name, and trimming with IN/OUT, no editor needed.</p></details><details><summary>How do I connect the event screen?</summary><p>Plug an LED wall, a projector or a TV into the computer, and Cuey opens the event screen on it, full screen. It also works without a cable, with a screen-sharing link.</p></details><details><summary>What is free?</summary><p>Everything you need to run an event, with no limit on cues. A small "Powered by Cuey" sits in the corner of the screen, and Studio removes it. Cancel any time.</p></details></div>
   </section>
   <section id="download">
     <h2>Cuey for desktop</h2>
@@ -472,6 +456,11 @@ section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!
     <div class="legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <bdi class="em">privacy@cuey.live</bdi></div>
   </footer>
 </div>
+
+<div class="vmod" id="vMod" hidden role="dialog" aria-modal="true" aria-label="Watch the 1-minute video"><button type="button" class="vx" id="vX" aria-label="Close">✕</button><div class="video" id="vid">
+      <video id="demo" playsinline preload="none"></video>
+      <div class="play" id="play"><b>▶</b><span>Watch the 1-minute video</span></div>
+    </div></div>
 
 <!-- mobile: Let's start -->
 <div class="scrim" id="scrim"></div>
@@ -647,5 +636,13 @@ function cueyMailForm(a,he,fallback,done){
 </script>
 <script src="motion.js?v=4" defer></script>
 <script>(function(){var c=document.querySelector('.cine');if(!c)return;var v=c.querySelector('video'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;function play(){try{v.currentTime=0;var p=v.play();if(p)p.catch(function(){})}catch(e){}}c.addEventListener('click',play);if(rm||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.55});io.observe(c)})()</script>
+<script>(function(){var $=function(i){return document.getElementById(i)},m=$('vMod'),v=$('demo');
+function close(){m.hidden=true;v.pause();$('wOpen').focus()}$('wOpen').onclick=function(){m.hidden=false;$('vX').focus();$('play').click()};$('vX').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+var tb=[].slice.call(document.querySelectorAll('.tabs button')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false;
+function run(){document.querySelectorAll('.tp video').forEach(function(x){var on=seen&&!rm&&!x.closest('.tp').hidden;if(on){var p=x.play();if(p)p.catch(function(){})}else x.pause()})}
+function pick(id,f){if(!tb.some(function(b){return b.getAttribute('aria-controls')===id}))return;tb.forEach(function(b){var on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;if(on&&f)b.focus()});run()}
+tb.forEach(function(b,i){b.onclick=function(){pick(b.getAttribute('aria-controls'))};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();if(document.documentElement.dir==='rtl')d=-d;pick(tb[(i+d+tb.length)%tb.length].getAttribute('aria-controls'),true)}});
+var o=new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()},{threshold:.15});o.observe($('features'));
+function hash(){var h=location.hash.slice(1);if(/^(ai|share|remote|widgets)$/.test(h)){pick(h);$('features').scrollIntoView()}}addEventListener('hashchange',hash);hash()})()</script>
 </body>
 </html>
