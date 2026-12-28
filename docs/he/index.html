@@ -386,7 +386,7 @@ header.hero{min-height:calc(100svh - 110px);box-sizing:border-box;padding:0 0 9s
 ../media (max-width:720px){.hall{top:-90px;height:calc(100svh + 30px)}header.hero{min-height:calc(100svh - 90px)}}
 ../media (prefers-reduced-motion:reduce){.hall{background:url(../open-h-end.jpg) 50% 50%/cover}}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('op'),setTimeout(function(){document.documentElement.classList.remove('op')},7000)</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('op'),setTimeout(function(){window.cueyOpen||document.documentElement.classList.remove('op')},7000)</script>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
 </head>
 <body>
@@ -651,13 +651,18 @@ function cueyMailForm(a,he,fallback,done){
 <script>
 /* opening: the film plays once; the words come up when the hall is lit. If it can't play, they come up anyway */
 (function(){
-  var r=document.documentElement,hall=document.querySelector('.hall'),v=hall&&hall.querySelector('video'),done=0,last=-1,LIT=2.35;
+  var r=document.documentElement,hall=document.querySelector('.hall'),v=hall&&hall.querySelector('video'),done=0,last=-1,LIT=2.35;window.cueyOpen=1;
   function show(){if(done)return;done=1;r.classList.remove('op');if(window.cueyWords)cueyWords()}
   function still(){hall.classList.add('end');show()}
   if(!r.classList.contains('op')||!v){if(hall)hall.classList.add('end');show();return}
-  var p=v.play();if(p)p.catch(still);
+  var p=document.hidden?0:v.play();if(p)p.catch(function(e){if(!document.hidden)still()});
   v.lastElementChild.addEventListener('error',still); /* only the last source: a source whose media does not match also reports an error */
-  v.addEventListener('ended',show);
+  v.addEventListener('ended',function(){show();setTimeout(rest,60)});
+  /* when the film is over the picture of the lit hall takes its place: a finished video can turn black in a tab that was left for a while */
+  var im=new Image();im.src='../open-'+(matchMedia('(orientation:portrait)').matches?'v':'h')+'-end.jpg';
+  function rest(){(im.decode?im.decode():Promise.resolve()).then(function(){hall.classList.add('end')},function(){})}
+  /* opened in a tab behind another one: the film waits and starts when the visitor gets here */
+  if(document.hidden){v.autoplay=false;v.pause();document.addEventListener('visibilitychange',function go(){if(document.hidden)return;document.removeEventListener('visibilitychange',go);if(done)return;try{v.currentTime=0}catch(e){}n=0;v.play().catch(still)})}
   v.addEventListener('timeupdate',function(){if(v.currentTime>=LIT)show()});
   /* a slow line: never wait on a dark page */
   var n=0,w=setInterval(function(){if(done)return clearInterval(w);if(v.currentTime===last&&!document.hidden){if(++n>=4){clearInterval(w);still()}}else n=0;last=v.currentTime},500);
