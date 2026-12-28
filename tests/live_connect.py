@@ -45,6 +45,18 @@ async def main():
         s = await B.new_page(); await s.goto(f'{SITE}/s/?c={sc}')
         ok('screen sharing connects and the picture arrives', await until(s, "rtcOn&&document.getElementById('rtc').videoWidth>0", 30), await s.evaluate("document.getElementById('msg').textContent"))
         ok('no page errors', not errs, errs[:3])
+        # the other outside services Cuey leans on: do they still answer Cuey's own pages?
+        async def web(n, url, good=lambda st: st == 200):
+            st = await app.evaluate("u=>fetch(u).then(r=>r.status).catch(e=>String(e))", url); ok(n, good(st), st)
+        await web('YouTube / Vimeo names and pictures (noembed)', 'https://noembed.com/embed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DaqzKNRtPd0s'.replace('zK', 'z-K'))
+        await web('fonts', 'https://fonts.googleapis.com/css2?family=Heebo:wght@400')
+        await web('update check (GitHub)', 'https://api.github.com/repos/bergerman1-svg/cuey/releases/latest', lambda st: st in (200, 403, 429))  # 403 / 429 = GitHub's hourly limit on this machine, not a fault
+        for f in ('ai-director', 'build-event', 'build-scene', 'canva', 'pixabay', 'send-link'):  # only asks "may I?" (OPTIONS): starts nothing, costs nothing
+            r = await A.request.fetch(f'https://lgemvnntlgasxhrpsdww.supabase.co/functions/v1/{f}', method='OPTIONS', headers={'Origin': 'https://cuey.live', 'Access-Control-Request-Method': 'POST'})
+            ok(f'our server: {f}', r.status < 300, r.status)
+        for f in ('Cuey-mac-arm64.dmg', 'Cuey-mac-x64.dmg', 'Cuey-mac-universal.dmg', 'Cuey-windows.exe'):
+            r = await A.request.fetch(f'https://github.com/bergerman1-svg/cuey/releases/latest/download/{f}', method='HEAD', max_redirects=5)
+            ok(f'download: {f}', r.status == 200, r.status)
         await app.evaluate('stopShare();stopRemote()'); await app.wait_for_timeout(500)
         print(f'\n{sum(res)}/{len(res)} passed ({MODE})', flush=True); await b.close()
     sys.exit(0 if all(res) else 1)
