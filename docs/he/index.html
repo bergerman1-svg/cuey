@@ -315,6 +315,31 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
 .inst video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid var(--line)}
 .inst ol{margin:16px 0 8px;padding-inline-start:22px;line-height:1.6;font-size:16px}.inst ol li{margin-bottom:6px}.inst ol b{color:var(--go)}
 .inst .ifb{font-size:13px;color:var(--mut,#999);margin:8px 0 16px}.inst .ifb code{white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:#0006;padding:2px 6px;border-radius:5px;user-select:all}
+
+/* ---- v3 (2026-12-28): the page opens inside a hall; the GO moment; features side by side ---- */
+.wrap{max-width:1160px}
+#cmBeams{display:none}
+header.hero:before{display:none}
+.hall{position:absolute;top:-110px;left:50%;width:100vw;height:min(100vh,940px);min-height:680px;transform:translateX(-50%);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hall video{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hall:after{content:'';position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 36%,rgba(10,10,12,.62),transparent 75%)}
+.hero h1.msg{font-size:clamp(34px,6.2vw,76px);text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.pitch{color:#d2d2da}
+section{padding:72px 0}
+section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!important;line-height:1.1;letter-spacing:-1px}
+.cine{display:block;position:relative;width:100%;padding:0;margin:0 0 56px;border:0;background:#050507;border-radius:26px;overflow:hidden;cursor:pointer;aspect-ratio:1600/750;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 50px 120px -50px rgba(200,255,0,.35);-webkit-tap-highlight-color:transparent}
+.cine video{display:block;width:100%;height:100%;object-fit:cover}
+.cine:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+#ai .aiband,#remote .rmband,#widgets .rmband,#share .shareband{border-radius:26px;margin:0;padding:clamp(24px,4vw,48px);background:radial-gradient(90% 130% at 0% 0%,rgba(200,255,0,.075),transparent 55%),#101014}
+#ai .aiband{background:radial-gradient(90% 130% at 0% 0%,rgba(80,220,230,.12),transparent 55%),#101014}
+#remote .rmband,#widgets .rmband{background:radial-gradient(90% 130% at 100% 0%,rgba(255,117,31,.10),transparent 55%),#101014}
+#ai,#share,#remote,#widgets{padding:14px 0}
+@media (min-width:940px){#ai .aiband,#remote .rmband,#widgets .rmband,#share .shareband{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px}#share .shareband>:first-child,#widgets .rmband>:first-child{order:2}#share .shareband,#widgets .rmband{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}}
+.car{max-width:none}.car .stage{border-radius:26px}
+@media (min-width:1100px){#why .grid{grid-template-columns:repeat(4,1fr)}#why .grid>.card:last-child:nth-child(3n+2){grid-column:auto}}
+.hero .src{color:#c4c4ce;text-shadow:0 1px 14px #000,0 0 4px #000}
+@media (max-width:720px){section{padding:52px 0}.hall{height:760px;top:-90px}.hall video{object-position:50% 30%}.cine{aspect-ratio:4/3;border-radius:20px;margin-bottom:38px}}
+@media (prefers-reduced-motion:reduce){.hall video{display:none}.hall{background:url(../hall.jpg) 50% 40%/cover}}
 </style>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
 </head>
@@ -331,6 +356,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   </nav>
 
   <header class="hero">
+    <div class="hall" aria-hidden="true"><video src="../hall.mp4" poster="../hall.jpg" autoplay muted loop playsinline></video></div>
     <p class="qs ask">מארגנים אירוע, כנס או מופע?</p>
     <h1 class="msg">פשוט זורקים פנימה את כל השקופיות והסרטונים ו..<b>GO!</b></h1>
     <p class="pitch"><b>קיואי</b> — האפליקציה להפעלת התוכן באירוע בראש שקט</p>
@@ -345,6 +371,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   </header>
 
   <section id="why">
+    <button type="button" class="cine" aria-label="לוחצים GO והאולם נדלק"><video src="../go.mp4" poster="../go.jpg" muted playsinline preload="metadata"></video></button>
     <h2>להפעיל תוכן באירוע מעולם לא היה פשוט יותר.</h2>
     <p class="lead">המצגת נסגרת… לא מוצאים את הסרטון… כולם רואים את שולחן העבודה שלך… וכל העיניים עליך.<br>זה ממש לא חייב להיות ככה. <bdi>Cuey</bdi> — האפליקציה להפעלת התוכן באירוע. הכל בפנים, <span class="nw">ו… <strong>GO</strong>.</span></p>
     <div class="grid">
@@ -391,7 +418,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   <section id="gallery">
     <h2>Cuey באירועים אמיתיים</h2>
     <p class="lead">לא הדמיה — אירועים אמיתיים: פתיחות כנסים על מסכי LED, פלייבקים ליד קונסולת הסאונד. לפטופ אחד, GO אחד.</p>
-    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="תמונות מאירועים אמיתיים"><div class="stage"><span class="tag"><i></i>LIVE · אירוע אמיתי</span><figure class="on" data-cap="פתיחת כנס · 3 מסכי LED · ה-PROGRAM בלפטופ של המפעיל מראה בדיוק מה שהאולם רואה"><img src="../gallery/event-01.jpg" alt="Cuey מריץ פתיחת כנס על שלושה מסכים" loading="eager"></figure><figure data-cap="ערב פרידה · המפעילה הורידה את Cuey עשר דקות לפני האירוע, והריצה ערב שלם · שני מסכים, GO אחד"><img src="../gallery/event-05.jpg" alt="Cuey בלפטופ מריץ ערב פרידה על שני מסכים" loading="lazy"></figure><figure data-cap="עמדת השליטה · Cuey בלפטופ ליד קונסולת התאורה — המסך בקצה האולם מראה את אותו קיו"><img src="../gallery/event-02.jpg" alt="Cuey בעמדת השליטה ליד קונסולת התאורה" loading="lazy"></figure><figure data-cap="כנס מקצועי · Cuey על Windows · הפלט LIVE על מסכי האולם, לופ בכניסה, שמות הדוברים מחכים ל-GO (תוכן הלקוח טושטש)"><img src="../gallery/event-03.jpg" alt="Cuey על Windows בכנס מקצועי" loading="lazy"></figure><figure data-cap="פלייבקים באירוע חי · Cuey מריץ את המוזיקה ליד קונסולת הסאונד — קיו אחרי קיו, GO אחד"><img src="../gallery/event-04.jpg" alt="Cuey מריץ פלייבקים ליד קונסולת הסאונד" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ אחורה</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
+    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="תמונות מאירועים אמיתיים"><div class="stage"><span class="tag"><i></i>LIVE · אירוע אמיתי</span><figure class="on" data-cap="פתיחת כנס · 3 מסכי LED · ה-PROGRAM בלפטופ של המפעיל מראה בדיוק מה שהאולם רואה"><img src="../gallery/event-01.jpg" alt="Cuey מריץ פתיחת כנס על שלושה מסכים" loading="eager"></figure><figure data-cap="אירוע מוזיקה על במה גדולה · Cuey על Windows · מה שרואים ב-PROGRAM הוא מה שעל מסך הבמה (לוגו הלקוח טושטש)"><img src="../gallery/event-06.jpg" alt="Cuey מריץ את מסך הבמה באירוע מוזיקה" loading="lazy"></figure><figure data-cap="שתי מערכות Cuey באותו אירוע · אחת מריצה את הסאונד, השנייה את הווידאו"><img src="../gallery/event-07.jpg" alt="שתי מערכות Cuey: סאונד ווידאו" loading="lazy"></figure><figure data-cap="ערב פרידה · המפעילה הורידה את Cuey עשר דקות לפני האירוע, והריצה ערב שלם · שני מסכים, GO אחד"><img src="../gallery/event-05.jpg" alt="Cuey בלפטופ מריץ ערב פרידה על שני מסכים" loading="lazy"></figure><figure data-cap="עמדת השליטה · Cuey בלפטופ ליד קונסולת התאורה — המסך בקצה האולם מראה את אותו קיו"><img src="../gallery/event-02.jpg" alt="Cuey בעמדת השליטה ליד קונסולת התאורה" loading="lazy"></figure><figure data-cap="כנס מקצועי · Cuey על Windows · הפלט LIVE על מסכי האולם, לופ בכניסה, שמות הדוברים מחכים ל-GO (תוכן הלקוח טושטש)"><img src="../gallery/event-03.jpg" alt="Cuey על Windows בכנס מקצועי" loading="lazy"></figure><figure data-cap="פלייבקים באירוע חי · Cuey מריץ את המוזיקה ליד קונסולת הסאונד — קיו אחרי קיו, GO אחד"><img src="../gallery/event-04.jpg" alt="Cuey מריץ פלייבקים ליד קונסולת הסאונד" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ אחורה</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
     <p class="free">הרצתם אירוע עם Cuey? שלחו תמונה ונוסיף אותה כאן.</p>
   </section>
   <section id="love">
@@ -618,5 +645,6 @@ function cueyMailForm(a,he,fallback,done){
 })();
 </script>
 <script src="../motion.js?v=4" defer></script>
+<script>(function(){var c=document.querySelector('.cine');if(!c)return;var v=c.querySelector('video'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;function play(){try{v.currentTime=0;var p=v.play();if(p)p.catch(function(){})}catch(e){}}c.addEventListener('click',play);if(rm||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.55});io.observe(c)})()</script>
 </body>
 </html>

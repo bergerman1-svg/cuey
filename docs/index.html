@@ -314,6 +314,31 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
 .inst video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid var(--line)}
 .inst ol{margin:16px 0 8px;padding-inline-start:22px;line-height:1.6;font-size:16px}.inst ol li{margin-bottom:6px}.inst ol b{color:var(--go)}
 .inst .ifb{font-size:13px;color:var(--mut,#999);margin:8px 0 16px}.inst .ifb code{white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:#0006;padding:2px 6px;border-radius:5px;user-select:all}
+
+/* ---- v3 (2026-12-28): the page opens inside a hall; the GO moment; features side by side ---- */
+.wrap{max-width:1160px}
+#cmBeams{display:none}
+header.hero:before{display:none}
+.hall{position:absolute;top:-110px;left:50%;width:100vw;height:min(100vh,940px);min-height:680px;transform:translateX(-50%);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hall video{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hall:after{content:'';position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 36%,rgba(10,10,12,.62),transparent 75%)}
+.hero h1.msg{font-size:clamp(34px,6.2vw,76px);text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.pitch{color:#d2d2da}
+section{padding:72px 0}
+section>h2,.aiband h2,.rmband h2,.shareband h2{font-size:clamp(29px,4.2vw,46px)!important;line-height:1.1;letter-spacing:-1px}
+.cine{display:block;position:relative;width:100%;padding:0;margin:0 0 56px;border:0;background:#050507;border-radius:26px;overflow:hidden;cursor:pointer;aspect-ratio:1600/750;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 50px 120px -50px rgba(200,255,0,.35);-webkit-tap-highlight-color:transparent}
+.cine video{display:block;width:100%;height:100%;object-fit:cover}
+.cine:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+#ai .aiband,#remote .rmband,#widgets .rmband,#share .shareband{border-radius:26px;margin:0;padding:clamp(24px,4vw,48px);background:radial-gradient(90% 130% at 0% 0%,rgba(200,255,0,.075),transparent 55%),#101014}
+#ai .aiband{background:radial-gradient(90% 130% at 0% 0%,rgba(80,220,230,.12),transparent 55%),#101014}
+#remote .rmband,#widgets .rmband{background:radial-gradient(90% 130% at 100% 0%,rgba(255,117,31,.10),transparent 55%),#101014}
+#ai,#share,#remote,#widgets{padding:14px 0}
+@media (min-width:940px){#ai .aiband,#remote .rmband,#widgets .rmband,#share .shareband{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px}#share .shareband>:first-child,#widgets .rmband>:first-child{order:2}#share .shareband,#widgets .rmband{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}}
+.car{max-width:none}.car .stage{border-radius:26px}
+@media (min-width:1100px){#why .grid{grid-template-columns:repeat(4,1fr)}#why .grid>.card:last-child:nth-child(3n+2){grid-column:auto}}
+.hero .src{color:#c4c4ce;text-shadow:0 1px 14px #000,0 0 4px #000}
+@media (max-width:720px){section{padding:52px 0}.hall{height:760px;top:-90px}.hall video{object-position:50% 30%}.cine{aspect-ratio:4/3;border-radius:20px;margin-bottom:38px}}
+@media (prefers-reduced-motion:reduce){.hall video{display:none}.hall{background:url(hall.jpg) 50% 40%/cover}}
 </style>
 <script>(function(){var u=navigator.userAgent;if(/Android|iPhone|iPad|iPod/i.test(u)||(navigator.maxTouchPoints>1&&innerWidth<900))document.documentElement.classList.add("m")})()</script>
 </head>
@@ -330,6 +355,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   </nav>
 
   <header class="hero">
+    <div class="hall" aria-hidden="true"><video src="hall.mp4" poster="hall.jpg" autoplay muted loop playsinline></video></div>
     <p class="qs ask">Running an event, a conference or a show?</p>
     <h1 class="msg">Just drop in all your slides and videos… and <b>GO!</b></h1>
     <p class="pitch"><b>Cuey.</b> The app that runs your event’s screen — with peace of mind.</p>
@@ -344,6 +370,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   </header>
 
   <section id="why">
+    <button type="button" class="cine" aria-label="Press GO and the hall lights up"><video src="go.mp4" poster="go.jpg" muted playsinline preload="metadata"></video></button>
     <h2>Running your event's content has never been easier.</h2>
     <p class="lead">The presentation closes… you can't find the video… everyone's looking at your desktop… and all eyes are on you.<br>It really doesn't have to be this way. Cuey — the app for running your event's content. Everything's inside, <span class="nw">and… <strong>GO</strong>.</span></p>
     <div class="grid">
@@ -390,7 +417,7 @@ footer .legal .em{margin:0 10px;white-space:nowrap}
   <section id="gallery">
     <h2>Cuey at real events</h2>
     <p class="lead">Not a mockup — real events: conference openings on LED screens, playback next to the sound console. One laptop, one GO.</p>
-    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO (client content blurred)"><img src="gallery/event-03.jpg" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
+    <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from real events"><div class="stage"><span class="tag"><i></i>LIVE · real event</span><figure class="on" data-cap="Conference opening · 3 LED screens · PROGRAM on the operator laptop shows exactly what the hall sees"><img src="gallery/event-01.jpg" alt="Cuey running a three-screen conference opening" loading="eager"></figure><figure data-cap="Music event on a big stage · Cuey on Windows · what you see in PROGRAM is what is on the stage screen (client logo blurred)"><img src="gallery/event-06.jpg" alt="Cuey running the stage screen at a music event" loading="lazy"></figure><figure data-cap="Two Cuey systems at one event · one runs the sound, the other runs the video"><img src="gallery/event-07.jpg" alt="Two Cuey systems: sound and video" loading="lazy"></figure><figure data-cap="Farewell evening · The operator downloaded Cuey ten minutes before the event and ran the whole evening · two screens, one GO"><img src="gallery/event-05.jpg" alt="Cuey on a laptop running a farewell evening on two screens" loading="lazy"></figure><figure data-cap="Control position · Cuey on the laptop next to the lighting console — the screen at the back shows the same cue"><img src="gallery/event-02.jpg" alt="Cuey at the control position next to a lighting console" loading="lazy"></figure><figure data-cap="Professional conference · Cuey on Windows · Output LIVE on the hall screens, a walk-in loop, speaker names waiting for GO (client content blurred)"><img src="gallery/event-03.jpg" alt="Cuey on Windows at a professional conference" loading="lazy"></figure><figure data-cap="Live-event playback · Cuey runs the music cues next to the sound console — cue after cue, one GO"><img src="gallery/event-04.jpg" alt="Cuey running playback next to the sound console" loading="lazy"></figure></div><p class="cap" aria-live="polite"></p><div class="bar"><button type="button" class="bk">◀ Back</button><button type="button" class="go">GO ▶</button><span class="n"></span></div><div class="dots"></div></div>
     <p class="free">Ran an event with Cuey? Send a photo and we'll add it here.</p>
   </section>
   <section id="love">
@@ -619,5 +646,6 @@ function cueyMailForm(a,he,fallback,done){
 })();
 </script>
 <script src="motion.js?v=4" defer></script>
+<script>(function(){var c=document.querySelector('.cine');if(!c)return;var v=c.querySelector('video'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;function play(){try{v.currentTime=0;var p=v.play();if(p)p.catch(function(){})}catch(e){}}c.addEventListener('click',play);if(rm||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.55});io.observe(c)})()</script>
 </body>
 </html>
