@@ -107,8 +107,8 @@ button:disabled{opacity:.35}
 (function(){
 const q=new URLSearchParams(location.search);
 let saved={};try{saved=JSON.parse(localStorage.getItem('cuey.remote')||'{}')||{}}catch(e){}
-const T={he:{live:'PROGRAM',next:'NEXT',back:'אחורה',freeze:'הקפאה',resume:'המשך',black:'מסך שחור',go:'GO',play:'הפעל',look:'מתחבר ל־Cuey…',tip:'השאירו את Cuey פתוח במחשב. בפעם הראשונה: לוחצים שם על 📱 שלט וסורקים את הקוד.',long:'עוד לא מתחבר? ב־Cuey במחשב לוחצים על 📱 שלט. אם זה לא עוזר: מעדכנים את Cuey לגרסה האחרונה, ובודקים שיש אינטרנט בטלפון ובמחשב.',on:'מחובר',off:'מתחבר…',lost:'מתחבר מחדש… הכפתורים ממשיכים לעבוד',end:'השלט נותק מהמחשב. כדי לחבר שוב, לחצו ב־Cuey על 📱 שלט וסרקו את הקוד החדש.',full:'כבר מחוברים 3 טלפונים להופעה הזו.',nocode:'עוד אין שלט מחובר. ב־Cuey במחשב לוחצים על 📱 שלט וסורקים את הקוד.',none:'אין עוד קיואים',empty:'—',slow:'השלט עובד דרך האינטרנט — לחיצות עלולות להגיע לאט יותר',blk:'מסך שחור',frz:'הקפאה',inst:'התקינו את השלט בטלפון',instGo:'התקנה',instHow:'איך?',instDone:'השלט הותקן — הוא במסך הבית',instSam:'לוחצים על ☰ למטה ← "הוסף דף אל" ← "מסך הבית"',instIos:'לוחצים על כפתור השיתוף ⬆︎ למטה ← "הוסף למסך הבית"'},
-         en:{live:'PROGRAM',next:'NEXT',back:'BACK',freeze:'FREEZE',resume:'PLAY',black:'BLACK',go:'GO',play:'PLAY',look:'Connecting to Cuey…',tip:'Keep Cuey open on the computer. First time: press 📱 Remote there and scan the code.',long:'Still not connecting? In Cuey on the computer press 📱 Remote. If that does not help: update Cuey to the latest version, and check the internet on the phone and on the computer.',on:'Connected',off:'Connecting…',lost:'Reconnecting… the buttons still work',end:'The remote was disconnected on the computer. To connect again, press 📱 Remote in Cuey and scan the new code.',full:'3 phones are already connected to this show.',nocode:'No remote connected yet. In Cuey on the computer, press 📱 Remote and scan the code.',none:'No more cues',empty:'—',slow:'The remote is going through the internet — presses may arrive a bit slower',blk:'BLACK',frz:'FREEZE',inst:'Install the remote on your phone',instGo:'Install',instHow:'How?',instDone:'Installed — it is on your home screen',instSam:'Tap ☰ at the bottom → “Add page to” → “Home screen”',instIos:'Tap Share ⬆︎ at the bottom → “Add to Home Screen”'}};
+const T={he:{live:'PROGRAM',next:'NEXT',back:'אחורה',freeze:'הקפאה',resume:'המשך',black:'מסך שחור',go:'GO',play:'הפעל',look:'מתחבר ל־Cuey…',tip:'השאירו את Cuey פתוח במחשב. בפעם הראשונה: לוחצים שם על 📱 שלט וסורקים את הקוד.',long:'עוד לא מתחבר? ב־Cuey במחשב לוחצים על 📱 שלט. אם זה לא עוזר: מעדכנים את Cuey לגרסה האחרונה, ובודקים שיש אינטרנט בטלפון ובמחשב.',on:'מחובר',off:'מתחבר…',lost:'אין קשר עם המחשב. מתחבר מחדש…',nack:'הלחיצה לא הגיעה למחשב',noline:'אין חיבור לשרת של Cuey. בדקו את האינטרנט בטלפון.',end:'השלט נותק מהמחשב. כדי לחבר שוב, לחצו ב־Cuey על 📱 שלט וסרקו את הקוד החדש.',full:'כבר מחוברים 3 טלפונים להופעה הזו.',nocode:'עוד אין שלט מחובר. ב־Cuey במחשב לוחצים על 📱 שלט וסורקים את הקוד.',none:'אין עוד קיואים',empty:'—',slow:'השלט עובד דרך האינטרנט — לחיצות עלולות להגיע לאט יותר',blk:'מסך שחור',frz:'הקפאה',inst:'התקינו את השלט בטלפון',instGo:'התקנה',instHow:'איך?',instDone:'השלט הותקן — הוא במסך הבית',instSam:'לוחצים על ☰ למטה ← "הוסף דף אל" ← "מסך הבית"',instIos:'לוחצים על כפתור השיתוף ⬆︎ למטה ← "הוסף למסך הבית"'},
+         en:{live:'PROGRAM',next:'NEXT',back:'BACK',freeze:'FREEZE',resume:'PLAY',black:'BLACK',go:'GO',play:'PLAY',look:'Connecting to Cuey…',tip:'Keep Cuey open on the computer. First time: press 📱 Remote there and scan the code.',long:'Still not connecting? In Cuey on the computer press 📱 Remote. If that does not help: update Cuey to the latest version, and check the internet on the phone and on the computer.',on:'Connected',off:'Connecting…',lost:'No contact with the computer. Reconnecting…',nack:'The press did not reach the computer',noline:'No connection to the Cuey server. Check the internet on this phone.',end:'The remote was disconnected on the computer. To connect again, press 📱 Remote in Cuey and scan the new code.',full:'3 phones are already connected to this show.',nocode:'No remote connected yet. In Cuey on the computer, press 📱 Remote and scan the code.',none:'No more cues',empty:'—',slow:'The remote is going through the internet — presses may arrive a bit slower',blk:'BLACK',frz:'FREEZE',inst:'Install the remote on your phone',instGo:'Install',instHow:'How?',instDone:'Installed — it is on your home screen',instSam:'Tap ☰ at the bottom → “Add page to” → “Home screen”',instIos:'Tap Share ⬆︎ at the bottom → “Add to Home Screen”'}};
 let HE=((q.get('l')||saved.l||'')||(navigator.language||'')).toLowerCase().startsWith('he'),S=T[HE?'he':'en'];
 function applyLang(){S=T[HE?'he':'en'];document.documentElement.lang=HE?'he':'en';document.body.dir=HE?'rtl':'ltr';document.querySelectorAll('[data-s]').forEach(e=>{e.textContent=S[e.dataset.s]});
   const c=document.getElementById('conn');if(c)document.getElementById('connT').textContent=c.classList.contains('ok')?S.on:S.off;document.getElementById('lostT').textContent=S.lost;document.getElementById('instT').textContent=S.inst;document.getElementById('instGo').textContent=S.instGo}
@@ -149,13 +149,16 @@ const dcOpen=()=>!!(dc&&dc.readyState==='open');
 let everOk=false;
 function setConn(ok){$('conn').classList.toggle('ok',ok);$('connT').textContent=ok?S.on:S.off;if(ok)everOk=true;$('wait').classList.toggle('off',ok||(everOk&&!ended));document.body.classList.toggle('lost',!ok&&everOk&&!ended);if(ok)instShow()}
 function toast(s,ms){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||1800)}
+/* the line can look open while nobody is there (Cuey was closed, the computer fell asleep): Cuey speaks twice a second, so 6 s of silence = no contact */
+let heard=0;function gone(){const p=pc;pc=null;dc=null;try{p&&p.close()}catch(e){}setConn(false);$('msg').textContent=S.lost;setTimeout(hello,1200)}
+setInterval(()=>{if(dcOpen()&&!ended&&Date.now()-heard>6000)gone()},1000);
 function hello(){if(dcOpen()||ended)return;helloN=Math.random().toString(36).slice(2,12);post({t:'hello',id:myId,n:helloN})}
 function waitIce(p){return new Promise(r=>{if(p.iceGatheringState==='complete')return r();const f=()=>{if(p.iceGatheringState==='complete'){p.removeEventListener('icegatheringstatechange',f);r()}};p.addEventListener('icegatheringstatechange',f);setTimeout(r,2500)})}
 async function onOffer(m){
   if(m.n!==undefined&&m.n!==helloN)return; if(dcOpen())return;
   if(pc){try{pc.close()}catch(e){}}
   pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});const me=pc;
-  pc.ondatachannel=e=>{dc=e.channel;dc.onopen=()=>{setConn(true);if(navigator.vibrate)navigator.vibrate(20)};dc.onclose=()=>{if(pc===me){setConn(false);$('msg').textContent=S.lost;setTimeout(hello,1200)}};dc.onmessage=ev=>{let x;try{x=JSON.parse(ev.data)}catch(er){return}onMsg(x)}};
+  pc.ondatachannel=e=>{dc=e.channel;dc.onopen=()=>{heard=Date.now();setConn(true);if(navigator.vibrate)navigator.vibrate(20)};dc.onclose=()=>{if(pc===me){setConn(false);$('msg').textContent=S.lost;setTimeout(hello,1200)}};dc.onmessage=ev=>{heard=Date.now();let x;try{x=JSON.parse(ev.data)}catch(er){return}onMsg(x)}};
   pc.onconnectionstatechange=()=>{if(pc!==me)return;if(['failed','disconnected','closed'].includes(me.connectionState)&&!dcOpen()){setConn(false);$('msg').textContent=S.lost;setTimeout(hello,1500)}};
   await pc.setRemoteDescription({type:'offer',sdp:m.sdp});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
   post({t:'answer',id:myId,sdp:pc.localDescription.sdp});
@@ -164,10 +167,12 @@ function connect(){line=relay(topic,m=>{
     if(m.t==='here')hello();
     else if(m.t==='offer'&&m.to===myId)onOffer(m);
     else if(m.t==='full'&&m.to===myId){ended=true;$('msg').textContent=S.full;$('tip').textContent=''}
-    else if(m.t==='bye'&&m.host){if(m.end){ended=true;setConn(false);$('wait').classList.remove('off');document.body.classList.remove('lost');$('msg').textContent=S.end;$('tip').textContent='';try{pc&&pc.close()}catch(x){}}else{setConn(false);$('msg').textContent=S.lost}}},
-  up=>{if(up)hello()})}
+    else if(m.t==='ack'&&m.to===myId)acked(m.s);
+    else if(m.t==='bye'&&m.host){if(m.end)over();else gone()}},
+  up=>{if(up){if($('tip').textContent===S.noline)$('tip').textContent=S.tip;hello()}else if(!dcOpen()&&!ended&&line.bad())$('tip').textContent=S.noline})}
+function over(){ended=true;setConn(false);$('wait').classList.remove('off');document.body.classList.remove('lost');$('msg').textContent=S.end;$('tip').textContent='';try{pc&&pc.close()}catch(x){}}
 // keep asking until Cuey answers (Cuey may open the Remote window after the phone scanned)
-let asked=0;const t0=Date.now();helloT=setInterval(()=>{if(dcOpen()||ended)return;if(Date.now()-t0>20000&&!everOk)$('tip').textContent=S.long;if(++asked<36||asked%6===0)hello()},5000); /* after 3 minutes: every 30 s */
+let asked=0;const t0=Date.now();helloT=setInterval(()=>{if(dcOpen()||ended)return;if(Date.now()-t0>20000&&!everOk)$('tip').textContent=line&&line.bad()?S.noline:S.long;if(++asked<36||asked%6===0)hello()},5000); /* after 3 minutes: every 30 s */
 connect();
 // ---- state from Cuey
 let tm=null,tmRx=0;
@@ -182,14 +187,19 @@ function onMsg(m){
     $('go').classList.toggle('armed',!!m.armed);$('goT').textContent=m.armed?S.play:S.go;
     $('back').disabled=!(m.i>0);$('go').disabled=!m.n;
   } else if(m.t==='tm'){tm=m.d?m:null;tmRx=performance.now();drawTm()}
-  else if(m.t==='bye'){setConn(false);$('msg').textContent=S.lost}
+  else if(m.t==='ack')acked(m.s);
+  else if(m.t==='bye'){if(m.end)over();else gone()}
 }
 function drawTm(){const el=$('tm');if(!tm){el.hidden=true;return}el.hidden=false;const at=Math.min(tm.d,tm.at+(tm.p?(performance.now()-tmRx)/1000:0));
   $('tpos').textContent=fmt(at);$('trem').textContent='-'+fmt(tm.d-at);$('tbar').style.width=(100*at/tm.d).toFixed(1)+'%';el.classList.toggle('end',tm.d-at<10)}
 setInterval(drawTm,250);
 // ---- buttons: act on touch-down for zero delay; one press = one command
-function send(c){seq++;const o={t:'cmd',c,s:seq};if(navigator.vibrate)navigator.vibrate(c==='go'?35:20);
+/* every press waits for Cuey's answer; no answer in 2.5 s = say so. A press is never kept for later: a GO that arrives ten seconds late is worse than none */
+const waitAck={};function acked(n){if(waitAck[n]){clearTimeout(waitAck[n]);delete waitAck[n]}}
+function send(c){if(ended)return;seq++;const n=seq,o={t:'cmd',c,s:n};if(navigator.vibrate)navigator.vibrate(c==='go'?35:20);
+  waitAck[n]=setTimeout(()=>{delete waitAck[n];toast(S.nack,3500);if(dcOpen()&&Date.now()-heard>2400)gone()},2500);
   if(dcOpen()){try{dc.send(JSON.stringify(o));return}catch(e){}}
+  if(!line||!line.up()){acked(n);toast(S.nack,3500);return}
   o.id=myId;post(o);if(!slowShown){slowShown=true;toast(S.slow,3000)}}
 /* one touch = one command. A tap fires pointerdown AND (on some phones, e.g. Samsung) a click with detail 0 —
    that click used to send the command a second time: GO jumped two cues, BLACK/FREEZE switched on and straight off.

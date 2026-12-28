@@ -140,9 +140,23 @@ async def main():
             if await p3.evaluate("document.getElementById('conn').classList.contains('ok')"): late = True; break
         ok('phone first, Remote pressed later: connected within 3.5 s', late); await p3.close()
         await app.evaluate("stopRemote()")
+        # Cuey is closed (or its computer sleeps): the phone says so, and a press that arrives nowhere is reported
+        ap2 = await ctx.new_page(); await ap2.goto(APP + 'he'); await ap2.set_input_files('#fileIn', [os.path.join(FIX, 'red.png')]); await ap2.wait_for_timeout(900); await ap2.click('#rmBtn'); await ap2.wait_for_timeout(500); c4 = await ap2.evaluate('rmCode')
+        p4 = await ctx.new_page(); await p4.goto(PHONE + '?c=' + c4 + '&l=he'); OKC = "document.getElementById('conn').classList.contains('ok')"
+        async def till(pg_, js, n):
+            for _ in range(n):
+                if await pg_.evaluate(js): return True
+                await pg_.wait_for_timeout(250)
+            return False
+        con4 = await till(p4, OKC, 40); await ap2.evaluate("window.__s=rmSend;rmSend=()=>{};window.__c=rmCmd;rmCmd=()=>{}")  # frozen computer: the line is open, nobody speaks
+        ok('silent computer: the phone stops saying "connected" within 8 s', con4 and await till(p4, '!(' + OKC + ')', 34)); await ap2.evaluate("rmSend=__s;rmCmd=__c")
+        ok('…and connects again by itself when it is back', await till(p4, OKC, 60))
+        await ap2.close(run_before_unload=False); ok('Cuey closed: the phone says there is no contact, within 8 s', await till(p4, "!(" + OKC + ")&&document.getElementById('msg').textContent.includes('אין קשר עם המחשב')", 34))
+        await p4.dispatch_event('#go', 'pointerdown'); ok('…a press then says it did not arrive', await till(p4, "document.getElementById('toast').classList.contains('on')&&document.getElementById('toast').textContent.includes('לא הגיעה')", 20)); await p4.close()
         # no way to the server: Cuey says so instead of waiting for a phone for ever
         relay.refuse = True; await app.evaluate("$('#rmDlg').hidden=true"); await app.click('#rmBtn'); await app.wait_for_timeout(5600)
         ok('server not reachable: Cuey says so', 'אין חיבור לשרת' in await app.evaluate("$('#rmStat').textContent"), await app.evaluate("$('#rmStat').textContent"))
+        p5 = await ctx.new_page(); await p5.goto(PHONE + '?c=ABCDEFGH2345&l=he'); ok('…and so does the phone', await till(p5, "document.getElementById('tip').textContent.includes('אין חיבור לשרת')", 40)); await p5.close()
         relay.refuse = False; back = False
         for _ in range(48):
             await app.wait_for_timeout(250)

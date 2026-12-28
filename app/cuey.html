@@ -482,7 +482,7 @@ body.mm #pvNow .cd{top:6px;inset-inline-end:6px;min-width:52px;height:52px;font-
 body.mm .bar{height:96px}
 body.mm #mmFade{display:block}body.mm #list .item .fdb{display:none}
 body.mm #blk:not(.on){display:none} /* the event screen is black under a song anyway (Avi 29.12); if black was already on, the button stays so it can be lifted */
-body.mm #mmFade.down{border-color:#FF751F;color:#FF9A5C}body.mm #nudge{bottom:196px}body.mm .item:not(.grpc):not(.mmav) .ctl .tags{-webkit-mask-image:none;mask-image:none;overflow:visible}body.mm .item:not(.grpc){cursor:default}body.mm .item:not(.grpc) .th,body.mm .item:not(.grpc) .name,body.mm .item:not(.grpc) .mml{cursor:pointer}
+body.mm #mmFade.off{opacity:.4}body.mm #mmFade.down{border-color:#FF751F;color:#FF9A5C}body.mm #nudge{bottom:196px}body.mm .item:not(.grpc):not(.mmav) .ctl .tags{-webkit-mask-image:none;mask-image:none;overflow:visible}body.mm .item:not(.grpc){cursor:default}body.mm .item:not(.grpc) .th,body.mm .item:not(.grpc) .name,body.mm .item:not(.grpc) .mml{cursor:pointer}
 body.mm .tl .rem{font-size:25px;font-weight:700;min-width:104px}
 body.mm .item:not(.grpc){grid-template-columns:26px 84px 190px minmax(180px,1fr) auto 152px;grid-template-rows:auto auto;gap:0 12px;padding:7px 12px 7px 9px;align-items:center;margin-bottom:6px}
 body.mm .item:not(.grpc):hover{transform:none}
@@ -1064,8 +1064,8 @@ const L={
   k_take:'Take — בחירת הקיו הבא (Esc מבטל)',k_go:'GO',k_back:'אחורה',k_black:'מסך שחור',k_freeze:'הקפאה',k_first:'קיו ראשון',k_nudge:'∓10 ש׳',k_auto:'Slide show',k_io:'כניסה / יציאה',k_save:'שמור',k_saveas:'שמור בשם',k_open:'פתח',k_dbl:'מסך האירוע = מסך מלא',
   c_clear:'לנקות את כל הרשימה?',lg_agree:'בהתחברות אתם מסכימים ל{t} ול{p}.',lg_terms:'תנאי השימוש',lg_priv:'מדיניות הפרטיות',untitled:'הופעה ללא שם',unsaved:'יש שינויים שלא נשמרו',a_nothing:'אין עדיין מה לשמור.',a_notshow:'זה לא קובץ הופעה של Cuey.',a_pick:'בחר בבקשה את קבצי המדיה האלה:',a_popup:'הדפדפן חסם את חלון מסך האירוע. אפשרו חלונות קופצים לדף הזה ונסו שוב.',a_closeout:'סגרו קודם את מסך האירוע — הייצוא משתמש במוניטור PROGRAM.',a_norec:'הדפדפן הזה לא יודע להקליט וידאו. השתמש בכרום.',c_export:'הייצוא מריץ את כל הרשימה פעם אחת מקיו 1 בזמן אמת (שקופיות {s} ש׳ + כל הסרטונים) ומקליט את מה שמוניטור ה-PROGRAM מראה, כולל סאונד.\n\nהשאר את החלון פתוח וגלוי עד הסיום.\n\nלהתחיל?',f_saved:'נשמר',f_opened:'ההופעה נפתחה',f_openedmiss:'ההופעה נפתחה — חלק מהקבצים חסרים (באדום)',f_exported:'יוצא',a_nothingexp:'אין עדיין מה לייצא.'}
 };
-Object.assign(L.en,{mm_btn:'♪ Music mode',mm_tip:'Wide rows with the sound of every cue: trim, fade in, fade out. The same list — switch back any time',mm_tip_on:'Back to the regular view',mm_fade:'FADE OUT',mm_in:'IN',mm_out:'OUT',mm_fi:'Fade in',mm_fo:'Fade out',mm_slide:'Slide',mm_web:'Online video',mm_wait:'Reading the sound…',mm_none:'No sound picture for this file',mm_drag:'Drag the edges to trim',mm_seek:'Double-click to jump · drag the edges to trim',mm_range:'IN has to be before OUT, inside the {d} of this file',mm_fade_tip:'Fade out: the song goes down and stops. Press again (Fade in): it goes on from the same point and comes up. Time: Fade in / Fade out on the row, 3 s if none',mm_down:'FADE IN',tg_fi:'↗ {s}s',tg_fo:'↘ {s}s',del_live_s:'This song is playing right now.\nRemove it? The music will stop.',mm_live:'OUT cannot move before the point that is playing'});
-Object.assign(L.he,{mm_btn:'♪ Music mode',mm_tip:'שורות רחבות עם הסאונד של כל קיו: חיתוך, פייד אין, פייד אאוט. אותה רשימה בדיוק — אפשר לחזור בכל רגע',mm_tip_on:'חזרה למצב הרגיל',mm_fade:'פייד אאוט',mm_in:'IN',mm_out:'OUT',mm_fi:'פייד אין',mm_fo:'פייד אאוט',mm_slide:'שקופית',mm_web:'סרטון אונליין',mm_wait:'קורא את הסאונד…',mm_none:'אין תמונת סאונד לקובץ הזה',mm_drag:'גוררים את הקצוות כדי לחתוך',mm_seek:'לחיצה כפולה = קפיצה לנקודה · גוררים את הקצוות כדי לחתוך',mm_range:'IN חייב להיות לפני OUT, בתוך {d} של הקובץ',mm_fade_tip:'פייד אאוט: השיר יורד ונעצר. לחיצה נוספת (פייד אין): הוא ממשיך מאותה נקודה ועולה. הזמן: פייד אין / פייד אאוט בשורה, 3 שניות אם אין',mm_down:'פייד אין',tg_fi:'↗ {s}ש׳',tg_fo:'↘ {s}ש׳',del_live_s:'השיר הזה מתנגן עכשיו.\nלהסיר אותו? המוזיקה תיפסק.',mm_live:'אי אפשר להזיז את OUT לפני הנקודה שמתנגנת'});
+Object.assign(L.en,{mm_btn:'♪ Music mode',mm_tip:'Wide rows with the sound of every cue: trim, fade in, fade out. The same list — switch back any time',mm_tip_on:'Back to the regular view',mm_fade:'FADE OUT',mm_in:'IN',mm_out:'OUT',mm_fi:'Fade in',mm_fo:'Fade out',mm_slide:'Slide',mm_web:'Online video',mm_wait:'Reading the sound…',mm_none:'No sound picture for this file',mm_drag:'Drag the edges to trim',mm_seek:'Double-click to jump · drag the edges to trim',mm_range:'IN has to be before OUT, inside the {d} of this file',mm_fade_tip:'Fade out: the song goes down and stops. Press again (Fade in): it goes on from the same point and comes up. On a video only the sound moves. Time: Fade in / Fade out on the row, 3 s if none',mm_down:'FADE IN',tg_fi:'↗ {s}s',tg_fo:'↘ {s}s',del_live_s:'This song is playing right now.\nRemove it? The music will stop.',mm_live:'OUT cannot move before the point that is playing'});
+Object.assign(L.he,{mm_btn:'♪ Music mode',mm_tip:'שורות רחבות עם הסאונד של כל קיו: חיתוך, פייד אין, פייד אאוט. אותה רשימה בדיוק — אפשר לחזור בכל רגע',mm_tip_on:'חזרה למצב הרגיל',mm_fade:'פייד אאוט',mm_in:'IN',mm_out:'OUT',mm_fi:'פייד אין',mm_fo:'פייד אאוט',mm_slide:'שקופית',mm_web:'סרטון אונליין',mm_wait:'קורא את הסאונד…',mm_none:'אין תמונת סאונד לקובץ הזה',mm_drag:'גוררים את הקצוות כדי לחתוך',mm_seek:'לחיצה כפולה = קפיצה לנקודה · גוררים את הקצוות כדי לחתוך',mm_range:'IN חייב להיות לפני OUT, בתוך {d} של הקובץ',mm_fade_tip:'פייד אאוט: השיר יורד ונעצר. לחיצה נוספת (פייד אין): הוא ממשיך מאותה נקודה ועולה. בסרטון רק הקול יורד ועולה. הזמן: פייד אין / פייד אאוט בשורה, 3 שניות אם אין',mm_down:'פייד אין',tg_fi:'↗ {s}ש׳',tg_fo:'↘ {s}ש׳',del_live_s:'השיר הזה מתנגן עכשיו.\nלהסיר אותו? המוזיקה תיפסק.',mm_live:'אי אפשר להזיז את OUT לפני הנקודה שמתנגנת'});
 let lang='en';try{lang=localStorage.getItem('cuey.lang')||((navigator.language||'').startsWith('he')?'he':'en')}catch(e){}
 try{const ql=new URLSearchParams(location.search).get('lang');if(ql==='he'||ql==='en'){lang=ql;try{localStorage.setItem('cuey.lang',ql)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 const t=(k,v)=>{let x=(L[lang]&&L[lang][k])??L.en[k]??k;if(v)for(const q in v)x=x.replace('{'+q+'}',v[q]);return x};
@@ -1082,15 +1082,18 @@ let master=1;try{const m=parseFloat(localStorage.getItem('cuey.master'));if(m>=0
    GO / a new cue always starts at full level. A smooth (squared) curve, like a fader on a desk. */
 let fadeK=1,fadeTo=1,fadeT0=0,fadeK0=1,fadeMs=3000,fadeTimer=0;
 /* envK: the fade in / fade out that a cue does by itself at its IN and OUT (Music mode ▸ Fade in / Fade out). 1 for every cue that has none */
-let envK=1;
+let envK=1,envCut=0; /* envCut: FADE IN was pressed inside the song's own fade-out tail — the tail gets shorter, so the song is really heard again */
 /* fades that together are longer than the cue are shortened to fit, so the sound always gets to full level */
 function envLen(it,len){let i=it.fi||0,o=it.fo||0;if(len>0&&i+o>len){const q=len/(i+o);i*=q;o*=q}return[i,o]}
-function envCalc(){const it=items[cur];if(!it||it.grp||it.loop||it.web||!(it.fi>0||it.fo>0)||!avOf(it))return 1;const m=tlSource();if(!m||!isFinite(m.duration)||!m.duration)return it.fi>0?0:1;const a=it.in||0,b=it.out>0?Math.min(it.out,m.duration):m.duration,p=m.currentTime;const [fi,fo]=envLen(it,b-a);let k=1;if(fi>0&&p>=a-.05)k=Math.min(k,(p-a)/fi);if(fo>0)k=Math.min(k,(b-p)/fo);k=Math.max(0,Math.min(1,k));return k*k}
+function envCalc(){const it=items[cur];if(!it||it.grp||it.loop||it.web||!(it.fi>0||it.fo>0)||!avOf(it))return 1;const m=tlSource();if(!m||!isFinite(m.duration)||!m.duration)return it.fi>0?0:1;const a=it.in||0,b=it.out>0?Math.min(it.out,m.duration):m.duration,p=m.currentTime;let [fi,fo]=envLen(it,b-a);if(envCut)fo=Math.min(fo,envCut);let k=1;if(fi>0&&p>=a-.05)k=Math.min(k,(p-a)/fi);if(fo>0)k=Math.min(k,(b-p)/fo);k=Math.max(0,Math.min(1,k));return k*k}
 function envTick(){const k=envCalc();if(k!==envK&&(Math.abs(k-envK)>.004||k===0||k===1)){envK=k;reVol()}}
 setInterval(()=>{try{envTick()}catch(e){}},30);
 function vm(){return master*fadeK*fadeK*envK}
 function reVol(){if(grpAon)grpA.volume=grpVol(grpAon);const it=items[cur];if(it){pvStage.vol(it.vol);outStage&&outStage.vol(it.vol);if(slideAudio.src)slideAudio.volume=(it.type==='audio'?it.vol:(it.avol==null?1:it.avol))*vm()}}
-function fadeUI(){const L=document.querySelectorAll('.item [data-k=fade]');L.forEach(b=>{if(!b.classList.contains('idle'))b.style.setProperty('--fk',fadeK.toFixed(3))});const f=$('#mmFade'),dn=fadeTo<1;if(f&&f.classList.contains('down')!==dn){f.classList.toggle('down',dn);f.textContent=t(dn?'mm_down':'mm_fade')}}
+function fadeUI(){const L=document.querySelectorAll('.item [data-k=fade]');L.forEach(b=>{if(!b.classList.contains('idle'))b.style.setProperty('--fk',fadeK.toFixed(3))});const f=$('#mmFade'),can=fadeCan(),dn=fadeTo<1||(can&&fadeByHand());if(f){f.classList.toggle('off',!can);if(f.classList.contains('down')!==dn){f.classList.toggle('down',dn);f.textContent=t(dn?'mm_down':'mm_fade')}}}
+function fadeCan(){const it=items[cur];return !!(it&&(avOf(it)||it.audio||grpAon)&&!cueDone&&!armed)}
+function fadeByHand(){return frozen&&!fadeHeld} /* stopped with PLAY / FREEZE: the button says FADE IN, because that is what a press does */
+setInterval(()=>{if(mm)fadeUI()},200);
 function fadeStep(){const v=Math.min(1,(performance.now()-fadeT0)/fadeMs);fadeK=fadeK0+(fadeTo-fadeK0)*v;reVol();fadeUI();if(v<1)fadeTimer=setTimeout(fadeStep,30);else{fadeTimer=0;if(fadeStop&&fadeTo<1)fadeHold()}}
 /* fade OUT only (Avi): one press takes the sound down; the next GO starts the next cue at full level */
 function fadeOut(){if(fadeTo<1)return;fadeToggle()}
@@ -1099,10 +1102,14 @@ function fadeToggle(sec){const it=items[cur];fadeTo=fadeTo<1?1:0;fadeK0=fadeK;fa
    A press in the middle turns it round from the level it is at. A song that is stopped does not end, so "next by itself" waits too. On a video only the sound moves, the picture goes on */
 let fadeStop=false,fadeHeld=false;
 function fadeHold(){const it=items[cur];if(!it||grpAon||!slideAudio.src||slideAudio.paused)return;if(it.type==='audio'){fadeHeld=true;playPause(false,true)}else if(it.audio){fadeHeld=true;slideAudio.pause();tlUpdate()}}
-function fadeInOut(){const it=items[cur];if(!it||!(avOf(it)||it.audio||grpAon)||cueDone){flash(t('fade_idle'));return}
-  const up=fadeTo<1,was=it.type==='audio'&&slideAudio.src&&slideAudio.paused&&!fadeHeld;if(was&&!up){fadeK=fadeTo=0;reVol();fadeUI();fadeStop=true;fadeHeld=true;fadeInOut();return} /* paused by hand: the button brings it back with a fade */
-  fadeStop=!up;if(up&&fadeHeld){fadeHeld=false;if(it.type==='audio')playPause(true);else slideAudio.play().catch(()=>{})}
-  fadeToggle(up?it.fi:0)}
+function fadeInOut(){const it=items[cur];if(!fadeCan()){flash(t('fade_idle'));return}
+  if(fadeTo>=1&&fadeByHand()){clearTimeout(fadeTimer);fadeTimer=0;fadeK=fadeTo=0;reVol()} /* stopped by hand: the button brings it back with a fade */
+  const up=fadeTo<1;fadeStop=!up;let sec=up?it.fi:0;
+  if(up){const m=tlSource(),b=m&&isFinite(m.duration)?(it.out>0?Math.min(it.out,m.duration):m.duration):0,left=b-(m?m.currentTime:0);
+    if(b&&avOf(it)&&!it.loop){sec=sec||it.fadeT||it.fo||3;if(left<(it.fo||0)+sec){envCut=Math.max(.2,left*.35);sec=Math.max(.5,Math.min(sec,left*.35))}}
+    fadeResume()}
+  fadeToggle(sec)}
+function fadeResume(){fadeHeld=false;if(frozen)playPause(true);else if(slideAudio.src&&slideAudio.paused)slideAudio.play().catch(()=>{})}
 function fadeReset(){fadeStop=fadeHeld=false;clearTimeout(fadeTimer);fadeTimer=0;fadeK=fadeK0=fadeTo=1;fadeUI()}
 let selDismiss=0,fx={},prevIds=null,prevGrps=null;
 let lastBk=null,grpNum=()=>'',groups={},gid=0,sel=new Set(),selAnchor=null,haltGrp=null,grpFresh=null; /* grpFresh: a slide show made while one of its slides was already on the screen — the next GO starts it */
@@ -1340,7 +1347,7 @@ function render0(){
         else if(k==='onEnd'){it.onEnd=el.value;if(i===cur)armHold(it)}
         else if(k==='vol'){fillRange(el);it.vol=el.value/100;el.title='Volume '+el.value+'%';if(i===cur){pvStage.vol(it.vol);outStage&&outStage.vol(it.vol);if(it.type==='audio')slideAudio.volume=it.vol*vm()}return}
         else if(k==='avol'){fillRange(el);it.avol=el.value/100;el.title='Audio volume '+el.value+'%';if(i===cur)slideAudio.volume=it.avol*vm();return}
-        else if(k==='fade'){if(i===cur)fadeOut();else flash(t('fade_idle'));return}
+        else if(k==='fade'){if(i===cur&&fadeStop&&fadeTo<1)fadeInOut();else if(i===cur)fadeOut();else flash(t('fade_idle'));return}
         else if(k==='aud'){pickAudio(it);return}
         else if(k==='noaud'){it.audio=null;if(i===cur)stopSlideAudio()}
         else if(k==='up'&&i>0){moveItem(i,i-1);return}
@@ -1936,7 +1943,7 @@ function rmUpdate(){const n=rmCount(),st=$('#rmStat');if(st){st.textContent=n?(n
 function rmCmd(c){ // the same as pressing the button on this computer
   if(c==='go')$('#go').click();else if(c==='back')$('#back').click();else if(c==='freeze')$('#frz').click();else if(c==='black')$('#blk').click();
   setTimeout(()=>rmState(true),60)}
-function rmGot(id,m){if(!m||m.t!=='cmd'||typeof m.c!=='string')return;const k=id+':'+m.s;if(rmSeen[k])return;rmSeen[k]=1;rmCmd(m.c);rmSend({t:'ack',s:m.s},id)}
+function rmGot(id,m){if(!m||m.t!=='cmd'||typeof m.c!=='string')return;const k=id+':'+m.s;if(rmSeen[k])return;rmSeen[k]=1;rmCmd(m.c);const a={t:'ack',s:m.s},d=rmDCs[id];if(d&&d.readyState==='open')rmSend(a,id);else rmPost({...a,to:id})}
 function rmSend(o,only){const s=JSON.stringify(o);for(const [id,d] of Object.entries(rmDCs)){if((!only||only===id)&&d.readyState==='open'){try{d.send(s)}catch(e){}}}}
 function rmThumb(it){if(!it||!it.thumb)return '';if(rmThumbs[it.id]&&rmThumbs[it.id].src===it.thumb)return rmThumbs[it.id].v;
   let v='';try{const im=new Image();im.src=it.thumb;const c=document.createElement('canvas');const w=320,h=180;c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,w,h);
@@ -1974,7 +1981,7 @@ function openRemote(){track1('remote-open');
   const u=RM_SITE+rmCode+'&l='+(lang==='he'?'he':'en'); /* the phone speaks the same language as Cuey here */$('#rmLink').textContent=u;
   try{const q=qrcode(0,'M');q.addData(u);q.make();$('#rmQr').innerHTML=q.createSvgTag({cellSize:5,margin:3,scalable:true})}catch(e){$('#rmQr').innerHTML=''}
   $('#rmDlg').hidden=false;rmUpdate()}
-function stopRemote(){if(!rmOn)return;rmSend({t:'bye'});rmOn=false;
+function stopRemote(){if(!rmOn)return;rmSend({t:'bye',end:1});rmOn=false;
   Object.values(rmPCs).forEach(p=>{try{p.close()}catch(e){}});rmPCs={};rmDCs={};
   rmPost({t:'bye',host:1,end:1});if(rmWs){rmWs.close();rmWs=null}rmCode=null;try{localStorage.removeItem('cuey.rm')}catch(e){}$('#rmDlg').hidden=true;rmUpdate()}
 function stopShare(){
@@ -3507,7 +3514,7 @@ function show(i,force){fadeReset();
   if(i<0||i>=items.length)return;
   const it=items[i];
   takeSetAt=0;if(takeId===it.id)takeId=null;if(takeRet&&!(it.id===takeRet.at||(takeRet.grp&&it.grp===takeRet.grp)))takeRet=null;
-  cur=i;envK=(it.fi>0&&!it.grp&&!it.loop&&!it.web&&avOf(it))?0:1;haltGrp=null;grpFresh=null;frozen=false;cueDone=false;setFrz();grpMusic(it,sndFadeT(it));
+  cur=i;envCut=0;envK=(it.fi>0&&!it.grp&&!it.loop&&!it.web&&avOf(it))?0:1;haltGrp=null;grpFresh=null;frozen=false;cueDone=false;setFrz();grpMusic(it,sndFadeT(it));
   armed=it.type==='video'&&it.standby&&!it.bad&&!autoMode&&!it.grp;setGoLabel();
   if(it.web&&it.bad&&!['blocked','gone'].includes(it.web.err)){it.bad=false;delete it.web.err} // online hiccup: try again
   if(it.bad){pvStage.clear();outStage&&outStage.clear();stopSlideAudio();render();if(it.grp&&groups[it.grp]&&!exporting){clearTimeout(holdTimer);holdTimer=setTimeout(()=>{if(items[cur]===it)advance()},1500)}return}
@@ -3721,7 +3728,7 @@ function setFrz(){const b=$('#frz');b.classList.toggle('on',frozen);b.textConten
 function playPause(forcePlay,forcePause){const it=items[cur];if(armed||!it)return;if(!forcePause&&replayable()){show(cur,true);return}let m=tlSource();
   /* a Create cue on a moving background (text over a breathing loop) has no timeline, but FREEZE still stops / restarts its loop */
   if(!m&&it.text&&it.type==='video')m={paused:frozen};
-  if(!m)return;const isPaused=m.synthetic?!!(holdInfo&&holdInfo.paused):m.paused;const pause=forcePause?true:forcePlay?false:!isPaused;if(!pause&&fadeHeld){fadeReset();reVol()} /* PLAY after a Music mode fade: back at full level, never silent */frozen=pause;
+  if(!m)return;const isPaused=m.synthetic?!!(holdInfo&&holdInfo.paused):m.paused;const pause=forcePause?true:forcePlay?false:!isPaused;if(!pause&&fadeHeld){fadeHeld=fadeStop=false;setTimeout(()=>{if(fadeTo<1)fadeToggle(.8)},0)} /* PLAY after a Music mode fade: comes back in under a second, no jump and never silent */frozen=pause;
   if(!m.synthetic||it.audio){pvStage.freeze(pause);outStage&&outStage.freeze(pause)}
   holdPause(pause);
   if(slideAudio.src){pause?slideAudio.pause():slideAudio.play().catch(()=>{})}if(grpAon){pause?grpA.pause():grpA.play().catch(()=>{})}setFrz();tlUpdate();renderPreview()}
@@ -3783,7 +3790,7 @@ if(window.cueyNative&&cueyNative.pendingShow){if(cueyNative.onOpenShow)cueyNativ
 if(window.cueyNative){cueyNative.onMenu(cmd=>{({open:openShow,save:()=>saveShow(),saveas:saveShowAs,export:()=>$('#expBtn2').click(),output:()=>$('#openOut').click(),share:()=>$('#shareBtn').click(),black:()=>setBlack(!blackOn),up:()=>cueMove(-1),down:()=>cueMove(1),dup:cueDup,del:cueDel,selall:selAll,clear:()=>$('#clearAll').click(),slideshow:()=>$('#mSS').click(),keys:openKeys,tour:()=>cuTour(true),support:()=>openSupport(),about:openAbout,closeout:()=>askCloseOut(),remote:()=>openRemote(),'add-pc':()=>pickFiles(),'add-link':()=>openLinkDlg(),'add-pdf':()=>$('#docIn').click(),'add-card':()=>$('#addText').click(),'add-music':()=>fmOpen('list'),'add-ai':()=>openBuild(),savepack:savePack,savequit:async()=>{await saveShow();if(!isDirty()){window.__cueyClosing=true;cueyNative.closeNow&&cueyNative.closeNow()}}})[cmd]?.();const rm=/^recent:(\d+)$/.exec(cmd);if(rm)getRecent().then(r=>{const x=r[+rm[1]];if(x)openRecentItem(x)})});document.body.classList.add('native-'+cueyNative.platform);getRecent().then(pushRecentMenu).catch(()=>{});try{cueyNative.setLang&&cueyNative.setLang(lang)}catch(e){}}
 // closing with unsaved changes: the browser asks "Leave?"; the desktop app asks Save / Don't save / Cancel (main.js)
 window.addEventListener('beforeunload',e=>{if(isDirty()&&!window.__cueyClosing){e.preventDefault();e.returnValue=''}});
-window.addEventListener('pagehide',()=>{if(outWin&&!outWin.closed)outWin.close()});
+window.addEventListener('pagehide',()=>{if(rmOn){rmSend({t:'bye'});rmPost({t:'bye',host:1})}if(outWin&&!outWin.closed)outWin.close()});
 function setLang(l){lang=l;try{localStorage.setItem('cuey.lang',lang)}catch(e){}try{window.cueyNative&&cueyNative.setLang&&cueyNative.setLang(l)}catch(e){}applyLang();try{if(!$('#updBar').hidden)updShow()}catch(e){}} /* the update notice follows the language too */
 applyLang();
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator&&!window.cueyNative){navigator.serviceWorker.register('sw.js').catch(()=>{})}
