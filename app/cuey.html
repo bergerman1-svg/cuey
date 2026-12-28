@@ -480,9 +480,9 @@ body.mm #pvNext{display:none}
 body.mm #pvNow .lbl{top:6px;inset-inline-start:7px;font-size:8.5px;padding:2px 7px}body.mm #pvNow .nm{display:none}body.mm #pvNow .empty{font-size:13px;padding:8px}
 body.mm #pvNow .cd{top:6px;inset-inline-end:6px;min-width:52px;height:52px;font-size:32px;line-height:48px;border-radius:10px}body.mm #pvNow .cd small{font-size:7px;letter-spacing:1px;margin-top:-8px}
 body.mm .bar{height:96px}
-body.mm #mmFade{display:block}
+body.mm #mmFade{display:block}body.mm #list .item .fdb{display:none}
 body.mm .tl .rem{font-size:25px;font-weight:700;min-width:104px}
-body.mm .item:not(.grpc){grid-template-columns:26px 84px 190px minmax(180px,1fr) auto 200px;grid-template-rows:auto auto;gap:0 12px;padding:7px 12px 7px 9px;align-items:center;margin-bottom:6px}
+body.mm .item:not(.grpc){grid-template-columns:26px 84px 190px minmax(180px,1fr) auto 152px;grid-template-rows:auto auto;gap:0 12px;padding:7px 12px 7px 9px;align-items:center;margin-bottom:6px}
 body.mm .item:not(.grpc):hover{transform:none}
 body.mm .item:not(.grpc) .n{align-self:center;padding-top:0}
 body.mm .item:not(.grpc) .th{width:84px;height:47px}
@@ -490,7 +490,7 @@ body.mm .item:not(.grpc) .name{grid-column:3;grid-row:1;align-self:end;font-size
 body.mm .item:not(.grpc) .ctl{grid-column:4/-1;grid-row:1/3}
 body.mm .item.mmav:not(.grpc) .ctl{grid-column:6;justify-content:flex-start}
 body.mm .item.mmav .ctl .tags,body.mm .item.mmav .ctl>.spacer{display:none}
-.mml{display:none}body.mm .item .mml{display:block;grid-column:3;grid-row:2;align-self:start;font:500 11.5px var(--mono);color:var(--mut);padding-top:3px;white-space:nowrap}
+.mml{display:none}body.he.mm .item:not(.grpc) .mml,body.he.mm .item:not(.grpc) .name{text-align:right}body.mm .item .mml{display:block;grid-column:3;grid-row:2;align-self:start;font:500 11.5px var(--mono);color:var(--mut);padding-top:3px;white-space:nowrap}
 .mmx{grid-column:4;grid-row:1/3;position:relative;height:50px;direction:ltr;border-radius:7px;background:#0C0C10;border:1px solid var(--line);cursor:default;min-width:0;touch-action:none}
 .mmx canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;display:block}
 .mmx .mmh{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:3px;background:var(--go);cursor:ew-resize;z-index:2;transform:translateX(-2px)}.mmx .mmh:after{content:'';position:absolute;top:0;bottom:0;left:-8px;width:20px}.mmx .mmh:hover,.mmx .mmh.on{box-shadow:0 0 0 2px rgba(200,255,0,.35)}
@@ -501,7 +501,7 @@ body.mm .item.mmav .ctl .tags,body.mm .item.mmav .ctl>.spacer{display:none}
 .mmf label{display:grid;gap:3px;justify-items:center;font-size:10.5px;color:var(--mut);white-space:nowrap}
 .mmf input{width:62px;height:26px;text-align:center;direction:ltr;font:600 12px var(--mono);color:var(--txt);background:#0E0E12;border:1px solid var(--line2);border-radius:7px;padding:0 3px;user-select:text;-webkit-user-select:text}.mmf input:focus{outline:none;border-color:var(--go);box-shadow:0 0 0 3px var(--go-glow)}
 .mmf .fd input{width:46px;color:#FF9A5C}
-@media(max-width:1180px){body.mm .item:not(.grpc){grid-template-columns:26px 64px 120px minmax(120px,1fr) auto 186px;gap:0 8px}body.mm .item:not(.grpc) .th{width:64px;height:36px}.mmf{gap:4px}.mmf input{width:60px;font-size:11.5px}.mmf .fd input{width:36px}body.mm .item .fdb{padding:0 7px;margin-inline-start:2px}body.mm .prev{width:220px}body.mm .item .ctl .vl{display:none}}
+@media(max-width:1180px){body.mm .item:not(.grpc){grid-template-columns:26px 64px 120px minmax(120px,1fr) auto 142px;gap:0 8px}body.mm .item:not(.grpc) .th{width:64px;height:36px}.mmf{gap:4px}.mmf input{width:60px;font-size:11.5px}.mmf .fd input{width:36px}body.mm .prev{width:220px}body.mm .item .ctl .vl{display:none}}
 
 /* GO bar */
 .bar{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;height:104px;flex:none}
@@ -801,7 +801,7 @@ requestAnimationFrame(fr);setTimeout(function(){done=1;s.remove()},4000)})()</sc
     <div class="bar">
       <div class="side"><button id="take" title="Take: then click the cue that should play next (T)">TAKE</button><button id="back" data-t="back" title="Go back one cue">◀ BACK</button></div>
       <button class="gobtn" id="go">GO ▶</button>
-      <div class="side"><button id="mmFade" type="button" data-t="mm_fade">FADE OUT</button><button class="frz" id="frz" data-t="freeze">FREEZE</button><button class="blk" id="blk" data-t="black">BLACK</button><div class="mvol" title="Master volume — every sound in the show"><span class="mv-l">MASTER</span><div class="mvbar" id="mvol" role="slider" aria-label="Master volume" tabindex="0"><i id="mvFill"></i></div><span class="mv-v" id="mvolV">100</span></div></div>
+      <div class="side"><button id="mmFade" type="button" data-t="mm_fade">FADE NOW</button><button class="frz" id="frz" data-t="freeze">FREEZE</button><button class="blk" id="blk" data-t="black">BLACK</button><div class="mvol" title="Master volume — every sound in the show"><span class="mv-l">MASTER</span><div class="mvbar" id="mvol" role="slider" aria-label="Master volume" tabindex="0"><i id="mvFill"></i></div><span class="mv-v" id="mvolV">100</span></div></div>
     </div>
   </section>
 </main>
@@ -1062,8 +1062,8 @@ const L={
   k_take:'Take — בחירת הקיו הבא (Esc מבטל)',k_go:'GO',k_back:'אחורה',k_black:'מסך שחור',k_freeze:'הקפאה',k_first:'קיו ראשון',k_nudge:'∓10 ש׳',k_auto:'Slide show',k_io:'כניסה / יציאה',k_save:'שמור',k_saveas:'שמור בשם',k_open:'פתח',k_dbl:'מסך האירוע = מסך מלא',
   c_clear:'לנקות את כל הרשימה?',lg_agree:'בהתחברות אתם מסכימים ל{t} ול{p}.',lg_terms:'תנאי השימוש',lg_priv:'מדיניות הפרטיות',untitled:'הופעה ללא שם',unsaved:'יש שינויים שלא נשמרו',a_nothing:'אין עדיין מה לשמור.',a_notshow:'זה לא קובץ הופעה של Cuey.',a_pick:'בחר בבקשה את קבצי המדיה האלה:',a_popup:'הדפדפן חסם את חלון מסך האירוע. אפשרו חלונות קופצים לדף הזה ונסו שוב.',a_closeout:'סגרו קודם את מסך האירוע — הייצוא משתמש במוניטור PROGRAM.',a_norec:'הדפדפן הזה לא יודע להקליט וידאו. השתמש בכרום.',c_export:'הייצוא מריץ את כל הרשימה פעם אחת מקיו 1 בזמן אמת (שקופיות {s} ש׳ + כל הסרטונים) ומקליט את מה שמוניטור ה-PROGRAM מראה, כולל סאונד.\n\nהשאר את החלון פתוח וגלוי עד הסיום.\n\nלהתחיל?',f_saved:'נשמר',f_opened:'ההופעה נפתחה',f_openedmiss:'ההופעה נפתחה — חלק מהקבצים חסרים (באדום)',f_exported:'יוצא',a_nothingexp:'אין עדיין מה לייצא.'}
 };
-Object.assign(L.en,{mm_btn:'♪ Music mode',mm_tip:'Wide rows with the sound of every cue: trim, fade in, fade out. The same list — switch back any time',mm_tip_on:'Back to the regular view',mm_fade:'FADE OUT',mm_in:'IN',mm_out:'OUT',mm_fi:'Fade in',mm_fo:'Fade out',mm_slide:'Slide',mm_web:'Online video',mm_wait:'Reading the sound…',mm_none:'No sound picture for this file',mm_drag:'Drag the edges to trim',mm_seek:'Click to jump · drag the edges to trim',mm_live:'OUT cannot move before the point that is playing'});
-Object.assign(L.he,{mm_btn:'♪ Music mode',mm_tip:'שורות רחבות עם הסאונד של כל קיו: חיתוך, פייד אין, פייד אאוט. אותה רשימה בדיוק — אפשר לחזור בכל רגע',mm_tip_on:'חזרה למצב הרגיל',mm_fade:'פייד אאוט',mm_in:'IN',mm_out:'OUT',mm_fi:'פייד אין',mm_fo:'פייד אאוט',mm_slide:'שקופית',mm_web:'סרטון אונליין',mm_wait:'קורא את הסאונד…',mm_none:'אין תמונת סאונד לקובץ הזה',mm_drag:'גוררים את הקצוות כדי לחתוך',mm_seek:'לחיצה = קפיצה לנקודה · גוררים את הקצוות כדי לחתוך',mm_live:'אי אפשר להזיז את OUT לפני הנקודה שמתנגנת'});
+Object.assign(L.en,{mm_btn:'♪ Music mode',mm_tip:'Wide rows with the sound of every cue: trim, fade in, fade out. The same list — switch back any time',mm_tip_on:'Back to the regular view',mm_fade:'FADE NOW',mm_in:'IN',mm_out:'OUT',mm_fi:'Fade in',mm_fo:'Fade out',mm_slide:'Slide',mm_web:'Online video',mm_wait:'Reading the sound…',mm_none:'No sound picture for this file',mm_drag:'Drag the edges to trim',mm_seek:'Click to jump · drag the edges to trim',mm_live:'OUT cannot move before the point that is playing'});
+Object.assign(L.he,{mm_btn:'♪ Music mode',mm_tip:'שורות רחבות עם הסאונד של כל קיו: חיתוך, פייד אין, פייד אאוט. אותה רשימה בדיוק — אפשר לחזור בכל רגע',mm_tip_on:'חזרה למצב הרגיל',mm_fade:'פייד עכשיו',mm_in:'IN',mm_out:'OUT',mm_fi:'פייד אין',mm_fo:'פייד אאוט',mm_slide:'שקופית',mm_web:'סרטון אונליין',mm_wait:'קורא את הסאונד…',mm_none:'אין תמונת סאונד לקובץ הזה',mm_drag:'גוררים את הקצוות כדי לחתוך',mm_seek:'לחיצה = קפיצה לנקודה · גוררים את הקצוות כדי לחתוך',mm_live:'אי אפשר להזיז את OUT לפני הנקודה שמתנגנת'});
 let lang='en';try{lang=localStorage.getItem('cuey.lang')||((navigator.language||'').startsWith('he')?'he':'en')}catch(e){}
 try{const ql=new URLSearchParams(location.search).get('lang');if(ql==='he'||ql==='en'){lang=ql;try{localStorage.setItem('cuey.lang',ql)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 const t=(k,v)=>{let x=(L[lang]&&L[lang][k])??L.en[k]??k;if(v)for(const q in v)x=x.replace('{'+q+'}',v[q]);return x};
@@ -1090,7 +1090,7 @@ function fadeUI(){const L=document.querySelectorAll('.item [data-k=fade]');L.for
 function fadeStep(){const v=Math.min(1,(performance.now()-fadeT0)/fadeMs);fadeK=fadeK0+(fadeTo-fadeK0)*v;reVol();fadeUI();if(v<1)fadeTimer=setTimeout(fadeStep,30);else fadeTimer=0}
 /* fade OUT only (Avi): one press takes the sound down; the next GO starts the next cue at full level */
 function fadeOut(){if(fadeTo<1)return;fadeToggle()}
-function fadeToggle(){const it=items[cur];fadeTo=fadeTo<1?1:0;fadeK0=fadeK;fadeT0=performance.now();fadeMs=Math.max(.5,Math.min(30,(it&&it.fadeT)||3))*1000*Math.abs(fadeTo-fadeK0);if(fadeMs<30)fadeMs=30;clearTimeout(fadeTimer);fadeStep();track(fadeTo?'fade-in':'fade-out')}
+function fadeToggle(){const it=items[cur];fadeTo=fadeTo<1?1:0;fadeK0=fadeK;fadeT0=performance.now();fadeMs=Math.max(.5,Math.min(30,(it&&(it.fadeT||it.fo))||3))*1000*Math.abs(fadeTo-fadeK0);if(fadeMs<30)fadeMs=30;clearTimeout(fadeTimer);fadeStep();track(fadeTo?'fade-in':'fade-out')}
 function fadeReset(){clearTimeout(fadeTimer);fadeTimer=0;fadeK=fadeK0=fadeTo=1;fadeUI()}
 let selDismiss=0,fx={},prevIds=null,prevGrps=null;
 let lastBk=null,grpNum=()=>'',groups={},gid=0,sel=new Set(),selAnchor=null,haltGrp=null,grpFresh=null; /* grpFresh: a slide show made while one of its slides was already on the screen — the next GO starts it */
@@ -1287,7 +1287,7 @@ function render0(){
         <span class="tags">${cueTags(it)}</span>
         <span class="spacer"></span>
         ${G?'':`<span class="qk">${avOf(it)&&!it.scene?`<button type="button" data-k="loop" class="qb${it.loop?' on':''}${it.loop&&i===cur?' live':''}" aria-pressed="${!!it.loop}" title="${esc(t('ic_loop'))}"><svg viewBox="0 -1.5 24 24" aria-hidden="true"><path d="M12 6h4.5a6 6 0 0 1 0 12h-9a6 6 0 0 1 0-12H8"/><path d="M10.5 3 13.5 6l-3 3"/></svg></button>`:''}<button type="button" data-k="auto" class="qb${it.onEnd==='next'&&!it.loop?' on':''}${it.onEnd==='next'&&!it.loop&&i===cur?' live':''}" aria-pressed="${it.onEnd==='next'&&!it.loop}" title="${esc(t(still(it)?'ic_auto_s':'ic_auto',{s:it.hold||5}))}"><svg viewBox="0.75 0.25 24 24" aria-hidden="true"><path d="M4 5h7.5a5.5 5.5 0 0 1 5.5 5.5V19"/><path d="M12.5 15 17 19.5 21.5 15"/></svg></button></span>`}
-        ${(it.type==='video'&&!it.text)||it.type==='audio'?`<span class="vl" title="${esc(t('ed_vol'))}">${it.type==='audio'?'♪':'🔊'}</span><input data-k="vol" type="range" min="0" max="100" value="${Math.round(it.vol*100)}" title="${esc(t('ed_vol'))} ${Math.round(it.vol*100)}%">`:it.audio?`<span class="vl" title="${esc(it.audio.name)}">♪</span><input data-k="avol" type="range" min="0" max="100" value="${Math.round(it.avol*100)}" title="${esc(it.audio.name)} ${Math.round(it.avol*100)}%">`:''}${it.type==='audio'?`<button type="button" data-k="fade" class="fdb${i===cur?'':' idle'}" style="--fk:${i===cur?fadeK.toFixed(3):1}" title="${esc(t('fade_tip',{s:it.fadeT||3}))}">${esc(t('fade'))}</button>`:''}
+        ${(it.type==='video'&&!it.text)||it.type==='audio'?`<span class="vl" title="${esc(t('ed_vol'))}">${it.type==='audio'?'♪':'🔊'}</span><input data-k="vol" type="range" min="0" max="100" value="${Math.round(it.vol*100)}" title="${esc(t('ed_vol'))} ${Math.round(it.vol*100)}%">`:it.audio?`<span class="vl" title="${esc(it.audio.name)}">♪</span><input data-k="avol" type="range" min="0" max="100" value="${Math.round(it.avol*100)}" title="${esc(it.audio.name)} ${Math.round(it.avol*100)}%">`:''}${it.type==='audio'?`<button type="button" data-k="fade" class="fdb${i===cur?'':' idle'}" style="--fk:${i===cur?fadeK.toFixed(3):1}" title="${esc(t('fade_tip',{s:it.fadeT||it.fo||3}))}">${esc(t('fade'))}</button>`:''}
       </div>`;
     d.onclick=e=>{if(e.target.closest('input,button,select,.vl,.n,.mmx,.mmf'))return;
       if(takeMode||takeGrace()){takeSet(i);return} // TAKE is on (or a cue was picked a moment ago): this click chooses the next cue, it does not put it live

@@ -68,6 +68,9 @@ async def main():
             await pg.wait_for_function("slideAudio.paused", timeout=6000); ok(L + 'the song stops at OUT and waits for GO', await pg.evaluate("cur===1&&slideAudio.currentTime>=15.4"))
             await pg.keyboard.press('Space'); await pg.wait_for_timeout(500); r = await pg.evaluate("[cur,slideAudio.volume,Math.abs(slideAudio.currentTime-items[2].in)<1.5]"); ok(L + 'GO: the next song starts at its IN, at full level', r[0] == 2 and r[1] > .98 and r[2], r)
             ok(L + 'a song shows black on the screen, not a picture', await pg.evaluate("[...document.querySelectorAll('#nowStage .ly img')].some(i=>i.src===BLACK_PNG)"))
+            r = await pg.evaluate("[...document.querySelectorAll('#list .fdb')].filter(b=>b.offsetParent).length"); ok(L + 'one fade button only: the rows have none here', r == 0, r)
+            await pg.evaluate("items[2].fo=1"); await pg.click('#mmFade'); await pg.wait_for_timeout(500); a1 = await pg.evaluate("slideAudio.volume"); await pg.wait_for_timeout(900); a2 = await pg.evaluate("slideAudio.volume")
+            ok(L + 'FADE NOW takes the playing song down, in the time set on its row', .02 < a1 < .95 and a2 < .01, [a1, a2]); await pg.evaluate("items[2].fo=undefined")
             # OUT on the cue that plays
             await pg.evaluate("items[2].out=0;items[2].in=0;show(2)"); await pg.wait_for_timeout(300); await pg.evaluate("slideAudio.currentTime=6"); await pg.wait_for_timeout(200); await drag(2, 'out', .1); await pg.wait_for_timeout(100)
             r = await pg.evaluate("[items[2].out>slideAudio.currentTime,slideAudio.paused,cur]"); ok(L + 'dragging OUT behind the playing point does not cut the song off', r == [True, False, 2], r)
@@ -94,7 +97,7 @@ async def main():
             r = await pg.evaluate("(async()=>{const d=showData0(),fs=items.map(i=>i.file);const c=d.cues.find(q=>q.fi);return [c.fi,c.fo,/fi:c\\.fi/.test([...document.scripts].map(s=>s.textContent).join(''))]})()"); ok(L + 'opening a show reads the fades back', r == [2, 5.5, True], r)
             # remembered
             await pg.reload(); await pg.wait_for_timeout(600); r = await pg.evaluate("[mm,document.body.classList.contains('mm'),items.length]"); ok(L + 'the chosen view is remembered next time', r[0] and r[1], r)
-            await pg.click('#mmBtn'); r = await pg.evaluate("[mm,localStorage.getItem('cuey.mm')]"); ok(L + '…and so is going back', r == [False, '0'], r)
+            await pg.click('#mmBtn'); ok(L + 'the regular view keeps its own fade button', await pg.evaluate("getComputedStyle($('#mmFade')).display==='none'")); r = await pg.evaluate("[mm,localStorage.getItem('cuey.mm')]"); ok(L + '…and so is going back', r == [False, '0'], r)
             await pg.set_viewport_size({'width': 1100, 'height': 700}); await pg.set_input_files('#fileIn', [os.path.join(TMP, 'dance1.wav')]); await pg.click('#mmBtn'); await pg.wait_for_timeout(700)
             r = await pg.evaluate("(()=>{const d=document.querySelector('#list .item'),c=d.querySelector('.ctl').getBoundingClientRect(),x=d.querySelector('.mmx').getBoundingClientRect(),m=$('#mvol').getBoundingClientRect();return [x.width>=110,[...d.querySelectorAll('.ctl button')].every(b=>b.getBoundingClientRect().right<=innerWidth-8),m.right<=innerWidth,d.scrollWidth<=d.clientWidth+1]})()"); ok(L + 'the smallest window: nothing runs off the edge', all(r), r)
             ok(L + 'no page errors', not errs, errs[:3]); await ctx.close()
