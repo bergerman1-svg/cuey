@@ -54,7 +54,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-latest
+          - os: macos-15-intel # macos-latest (arm64) has had no free machines since November 2026: jobs are dropped after 15 minutes. The installers are the same
             cmd: npm run dist:mac
           - os: windows-latest
             cmd: npm run dist:win
