@@ -118,9 +118,9 @@ async def main():
             c = [q for q in json.loads(d)['cues'] if q['file'].startswith('dance2')][0]; ok(L + 'a cue without fades is saved as before (older versions read the file)', 'fi' not in c and 'fo' not in c)
             r = await pg.evaluate("(()=>{const i=items.find(x=>x.fi);const c=cloneCue(i);return [c.fi,c.fo]})()"); ok(L + 'a copy of a cue keeps its fades', r == [2, 5.5], r)
             r = await pg.evaluate("(async()=>{const d=showData0(),fs=items.map(i=>i.file);const c=d.cues.find(q=>q.fi);return [c.fi,c.fo,/fi:c\\.fi/.test([...document.scripts].map(s=>s.textContent).join(''))]})()"); ok(L + 'opening a show reads the fades back', r == [2, 5.5, True], r)
-            # remembered
-            await pg.reload(); await pg.wait_for_timeout(600); r = await pg.evaluate("[mm,document.body.classList.contains('mm'),items.length]"); ok(L + 'the chosen view is remembered next time', r[0] and r[1], r)
-            await pg.click('#mmBtn'); ok(L + 'the regular view keeps its own fade button', await pg.evaluate("getComputedStyle($('#mmFade')).display==='none'")); r = await pg.evaluate("[mm,localStorage.getItem('cuey.mm')]"); ok(L + '…and so is going back', r == [False, '0'], r)
+            # always opens in the regular view, also for someone whose older version remembered Music mode
+            await pg.evaluate("localStorage.setItem('cuey.mm','1')"); await pg.reload(); await pg.wait_for_timeout(600); r = await pg.evaluate("[mm,document.body.classList.contains('mm'),$('#mmBtn').getAttribute('aria-pressed')]"); ok(L + 'opened again: the regular view', r == [False, False, 'false'], r)
+            ok(L + 'the regular view keeps its own fade button', await pg.evaluate("getComputedStyle($('#mmFade')).display==='none'"))
             await pg.set_viewport_size({'width': 1100, 'height': 700}); await pg.set_input_files('#fileIn', [os.path.join(TMP, 'dance1.wav')]); await pg.click('#mmBtn'); await pg.wait_for_timeout(700)
             r = await pg.evaluate("(()=>{const d=document.querySelector('#list .item'),c=d.querySelector('.ctl').getBoundingClientRect(),x=d.querySelector('.mmx').getBoundingClientRect(),m=$('#mvol').getBoundingClientRect();return [x.width>=110,[...d.querySelectorAll('.ctl button')].every(b=>b.getBoundingClientRect().right<=innerWidth-8),m.right<=innerWidth,d.scrollWidth<=d.clientWidth+1]})()"); ok(L + 'the smallest window: nothing runs off the edge', all(r), r)
             ok(L + 'no page errors', not errs, errs[:3]); await ctx.close()

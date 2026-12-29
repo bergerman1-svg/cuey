@@ -1378,7 +1378,7 @@ function render0(){
 /* ---------- Music mode ----------
    A second way to DRAW the one cue list, never a second list: render0() draws the same rows and mmRow() adds the sound tools to them.
    Switching only flips a class and redraws — nothing in items/groups/cur changes and nothing that plays is touched, so it is safe in the middle of a show. */
-let mm=false;try{mm=localStorage.getItem('cuey.mm')==='1'}catch(e){}
+let mm=false;try{localStorage.removeItem('cuey.mm')}catch(e){} /* Cuey always opens in the regular view (Avi 29.12); Music mode is a press away. The key is from 0.66.0–0.66.2, which remembered it */
 const mmC=new WeakMap(),mmQ=[];let mmBusy=false,mmDrag=null; /* what was read from each media file (length, sound picture, frames) — kept per file, so copies and redraws are instant */
 const mmT=v=>{if(!isFinite(v)||v<0)return'--:--';v=Math.round(v*10)/10;const d=Math.round(v*10)%10;return fmt(v+1e-6)+(d?'.'+d:'')};
 function mmParse(x){x=String(x).trim().replace(',','.');if(!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(x))return NaN;return x.split(':').reduce((a,b)=>a*60+parseFloat(b),0)}
@@ -1386,7 +1386,7 @@ function mmInfo(it){return (it.file&&mmC.get(it.file))||null}
 function mmDur(it){const e=mmInfo(it);if(e&&e.dur)return e.dur;if(items[cur]===it){const m=tlSource();if(m&&isFinite(m.duration)&&m.duration>0)return m.duration}return NaN}
 function mmCan(it){return avOf(it)&&!it.web&&!it.scene}
 function mmPaintUI(){document.body.classList.toggle('mm',mm);const b=$('#mmBtn');b.setAttribute('aria-pressed',mm);b.title=t(mm?'mm_tip_on':'mm_tip');const f=$('#mmFade');f.title=t('mm_fade_tip');f.textContent=t(f.classList.contains('down')?'mm_down':'mm_fade')}
-function mmSet(on){on=!!on;if(on===mm)return;mm=on;mmDrag=null;try{localStorage.setItem('cuey.mm',mm?'1':'0')}catch(e){}mmPaintUI();render();tlUpdate();
+function mmSet(on){on=!!on;if(on===mm)return;mm=on;mmDrag=null;mmPaintUI();render();tlUpdate();
   dispatchEvent(new Event('resize')); /* PROGRAM changed its size: widgets on it are placed again */
   const c=$('#list .cur');if(c)c.scrollIntoView({block:'nearest'});track(mm?'music-mode':'music-mode-off')}
 function mmRow(d,it,i){const nm=d.querySelector('.name'),l=document.createElement('div');l.className='mml';nm.after(l);
