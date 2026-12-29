@@ -397,6 +397,11 @@ section>h2,.tp h3{scale:var(--gs,1);will-change:scale}
 .tabs button{position:relative;overflow:hidden}.tabs button:after{content:'';position:absolute;bottom:0;inset-inline:0;height:2.5px;background:#f2f2f5;transform:scaleX(var(--p,0));transform-origin:left}html[dir=rtl] .tabs button:after{transform-origin:right}.tabs button[aria-selected=false]:after{display:none}
 .tabs .tpz{flex:none;width:38px;height:38px;padding:0;align-self:center;display:grid;place-items:center;border-radius:50%;font-size:12px;color:#8d8d9b}.tabs .tpz:after{display:none}
 .tp.in video,.tp.in>div{animation:tpin .55s cubic-bezier(.2,.8,.2,1) both}.tp.in>div{animation-delay:.08s}@keyframes tpin{from{opacity:0;transform:translateY(14px)}}
+/* ---- v8 (2026-12-29): Music mode has its own section ---- */
+#music{text-align:center}#music .lead{margin-bottom:22px}
+.uses{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 34px;padding:0;list-style:none}.uses li{font-size:16px;font-weight:600;padding:8px 18px;border-radius:999px;background:#1c1c22;color:#f2f2f5}
+#music video{display:block;width:100%;aspect-ratio:16/10;border-radius:22px;background:#0d0d11}#music .nt{margin:26px auto 0;font-size:20px;font-weight:600;max-width:620px}
+@media (max-width:760px){#music video{border-radius:14px}.uses li{font-size:15px;padding:7px 14px}#music .nt{font-size:18px}}
 .midcta{text-align:center;padding:clamp(40px,6vw,76px) 0!important}.midcta h2{margin-bottom:10px}.midcta p{color:var(--mut);font-size:19px;margin:0 auto 28px;max-width:560px}.midcta .btn.big{animation:none}
 @media (max-width:760px){.tabs .tpz{grid-column:1/-1;justify-self:center;width:44px;height:32px}.midcta .btn.big{width:100%}}
 @media (prefers-reduced-motion:reduce){.three.pop>div{opacity:1;transform:none}.tabs .tpz{display:none}}
@@ -431,6 +436,14 @@ section>h2,.tp h3{scale:var(--gs,1);will-change:scale}
   <section id="why">
     <h2>Running your event's content has never been easier.</h2>
     <div class="three" id="how"><div><span>1</span><h3>Drop it all in</h3><p>Videos, pictures, music, PDF and PowerPoint. All in one list.</p></div><div><span>2</span><h3>See what’s next</h3><p>Your computer shows what is on the screen now and what comes after it. No surprises in front of the room.</p></div><div><span>3</span><h3>Press GO</h3><p>The next one comes up, smoothly. Nothing else to think about.</p></div></div>
+  </section>
+
+  <section id="music">
+    <h2>Every backing track in the show. GO after GO.</h2>
+    <p class="lead">Music mode gives every song its own row: where it starts, where it ends, fades and loop. No editing software.</p>
+    <ul class="uses"><li>Dance recitals</li><li>Backing tracks</li><li>Theater</li><li>Award nights</li></ul>
+    <video src="music-en.mp4?v=1" poster="music-en.jpg?v=1" aria-label="Cuey’s Music mode running the songs of a dance recital" muted loop playsinline preload="none"></video>
+    <p class="nt">A winner walks up? Fade out, speech, fade in. One button.</p>
   </section>
 
   <section id="features">
@@ -755,5 +768,10 @@ function pick(id,f){if(!tb.some(function(b){return b.getAttribute('aria-controls
 tb.forEach(function(b,i){b.onclick=function(){pick(b.getAttribute('aria-controls'))};b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();if(document.documentElement.dir==='rtl')d=-d;pick(tb[(i+d+tb.length)%tb.length].getAttribute('aria-controls'),true)}});
 var o=new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()},{threshold:.15});o.observe($('features'));
 function hash(){var h=location.hash.slice(1);if(/^(ai|share|remote|widgets)$/.test(h)){pick(h);$('features').scrollIntoView()}}addEventListener('hashchange',hash);hash()})()</script>
+<script>
+/* the Music mode clip plays only while it is on screen */
+(function(){var v=document.querySelector('#music video');if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){})}else v.pause()},{threshold:.25}).observe(v)})();
+</script>
 </body>
 </html>
