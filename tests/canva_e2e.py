@@ -9,7 +9,8 @@ res = []
 def ok(n, c, extra=''):
     res.append(bool(c)); print(('PASS ' if c else 'FAIL ') + n + (('  -> ' + str(extra)[:300]) if extra and not c else ''))
 PNG = open(os.path.join(FIX, 'red.png'), 'rb').read()
-VID = open(os.path.join(FIX, 'v.webm'), 'rb').read()
+CF = os.path.join(ROOT, 'tests', 'fixtures')
+PAGES = ['still', 'enter', 'exit', 'breath', 'sound']  # the pages of the made-up design 'Opening slides'
 SESS = "saveSess({at:'tk',rt:'rt',exp:Date.now()+3600e3,email:'t@cuey.live',id:'u1'});freshSess&&freshSess();0"
 
 async def setup(b, lang, state):
@@ -29,18 +30,26 @@ async def setup(b, lang, state):
             state['connected'] = True; return await js({'ok': True})
         if a == 'list':
             if state.get('list401'): return await js({'error': 'not_connected'}, 401)
-            return await js({'items': [{'id': 'DAF1', 'title': 'Opening slides', 'pages': 2, 'thumb': 'https://document-export.canva.com/t1.png'}, {'id': 'DAF2', 'title': 'Promo clip', 'pages': 1, 'thumb': ''}, {'id': 'DAF3', 'title': '', 'pages': 8, 'thumb': ''}], 'continuation': None})
+            return await js({'items': [{'id': 'DAF1', 'title': 'Opening slides', 'pages': 5, 'thumb': 'https://document-export.canva.com/t1.png'}, {'id': 'DAF2', 'title': 'Promo clip', 'pages': 1, 'thumb': ''}, {'id': 'DAF3', 'title': '', 'pages': 8, 'thumb': ''}], 'continuation': None})
         if a == 'export':
             if body.get('design_id') == 'DAF2' and state.get('lic'): return await js({'job': {'id': 'J9', 'status': 'failed', 'error': {'code': 'license_required'}}})
-            state['kind'] = body.get('kind'); return await js({'job': {'id': 'J1', 'status': 'in_progress'}})
+            
+            if body.get('kind') == 'mp4':
+                pg_ = body.get('page'); state.setdefault('asked', []).append(pg_)
+                if pg_ == 2 and not state.get('busy1'): state['busy1'] = True; state['asked'].pop(); return await js({'error': 'too many'}, 429)
+                if state.get('novid') == pg_: return await js({'job': {'id': 'JX', 'status': 'failed', 'error': {'code': 'internal_failure'}}})
+                return await js({'job': {'id': f"V{pg_}", 'status': 'in_progress'}})
+            state['n'] = 1 if body.get('design_id') == 'DAF2' else 5; return await js({'job': {'id': 'J1', 'status': 'in_progress'}})
         if a == 'job':
-            if state['kind'] == 'mp4': return await js({'job': {'id': 'J1', 'status': 'success', 'urls': ['https://export-download.canva.com/v.mp4']}})
-            return await js({'job': {'id': 'J1', 'status': 'success', 'urls': ['https://export-download.canva.com/p1.png', 'https://export-download.canva.com/p2.png']}})
+            if body['id'][0] == 'V': return await js({'job': {'id': body['id'], 'status': 'success', 'urls': [f"https://export-download.canva.com/{PAGES[int(body['id'][1:]) - 1] if state['n'] > 1 else 'breath'}.mp4"]}})
+            return await js({'job': {'id': 'J1', 'status': 'success', 'urls': [f'https://export-download.canva.com/{x}.png' for x in (PAGES if state['n'] > 1 else ['breath'])]}})
         if a == 'thumb': state['thumbs'] = state.get('thumbs', 0) + 1; return await js({'url': 'https://document-export.canva.com/page1.jpg'})
         if a == 'disconnect': state['connected'] = False; return await js({'ok': True})
         return await js({'error': 'action'}, 400)
     await ctx.route(re.compile(r'.*/functions/v1/canva$'), fn)
-    await ctx.route(re.compile(r'^https://export-download\.canva\.com/.*'), lambda r: r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, body=VID if r.request.url.endswith('.mp4') else PNG, content_type='video/webm' if r.request.url.endswith('.mp4') else 'image/png'))
+    async def dl(r):
+        nm, ext = r.request.url.split('/')[-1].split('.'); await r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, body=open(os.path.join(CF, f"canva_{nm}.{'webm' if ext == 'mp4' else 'png'}"), 'rb').read(), content_type='video/webm' if ext == 'mp4' else 'image/png')
+    await ctx.route(re.compile(r'^https://export-download\.canva\.com/.*'), dl)
     await ctx.route(re.compile(r'^https://document-export\.canva\.com/.*'), lambda r: r.fulfill(status=200, body=PNG, content_type='image/png'))
     await ctx.route(re.compile(r'^https://(www\.)?canva\.com/.*'), lambda r: r.fulfill(status=200, body='<html>canva</html>', content_type='text/html'))
     pg = await ctx.new_page(); errs = []
@@ -94,21 +103,28 @@ async def main():
             ok(L + 'designs Canva sent no preview for get one (page 1)', await pg.evaluate("document.querySelectorAll('#cvGrid .cvd img').length===3&&!document.querySelector('#cvGrid .cvd i')"))
             un = await pg.evaluate("document.querySelectorAll('#cvGrid .cvd b')[2].textContent")
             ok(L + 'an untitled design is called "Untitled design", not "Canva"', un in ('Untitled design', 'עיצוב ללא שם'), un)
-            ok(L + 'nothing chosen yet: the bring-in buttons wait', await pg.evaluate("$('#cvImg').disabled&&$('#cvVid').disabled"))
-            # slides
-            n0 = await pg.evaluate("items.length")
-            await pg.click('#cvGrid .cvd >> nth=0'); await pg.click('#cvImg'); await pg.wait_for_timeout(2500)
-            r = await pg.evaluate(f"items.slice({n0}).map(x=>[x.type,x.name])")
-            ok(L + 'slides: every page of the design becomes a picture cue, in order', r == [['image', 'Opening slides · 1'], ['image', 'Opening slides · 2']], r)
-            ok(L + 'slides: dialog closes when done', await pg.evaluate("$('#cvDlg').hidden"))
+            ok(L + 'nothing chosen yet: the bring-in buttons wait', await pg.evaluate("$('#cvImg').disabled&&!$('#cvVid')"))
+            # a design comes in as it is in Canva: one press, every page decides for itself
+            DONE = "$('#cvDlg').hidden||$('#cvErr').textContent!==''"
+            n0 = await pg.evaluate("items.length"); await pg.click('#cvGrid .cvd >> nth=0'); await pg.click('#cvImg'); await pg.wait_for_function(DONE, timeout=90000)
+            r = await pg.evaluate(f"items.slice({n0}).map(x=>[x.type,x.name.split(' · ')[1],!!x.loop,x.out||0])")
+            ok(L + 'every page is its own cue, in order', [x[1] for x in r] == ['1', '2', '3', '4', '5'], r)
+            ok(L + 'a page that does not move and has no sound: a picture', r[0][0] == 'image', r[0])
+            ok(L + 'a page with an entrance: a video that plays once and stays on its last frame', r[1] == ['video', '2', False, 0] and await pg.evaluate(f"items[{n0}+1].onEnd!=='next'"), r[1])
+            ok(L + 'a page that empties at its end stops while it is still full', r[2][0] == 'video' and 1.5 < r[2][3] < 2.62, r[2])
+            ok(L + 'a page that breathes and ends where it began: loops by itself', r[3][:3] == ['video', '4', True], r[3])
+            ok(L + 'a still page with sound stays a video', r[4][:3] == ['video', '5', False] or r[4][:2] == ['video', '5'], r[4])
+            ok(L + 'every page was asked for once, also when Canva said "too many" for a moment', sorted(st['asked']) == [1, 2, 3, 4, 5], st['asked'])
             kept = await pg.evaluate(f"Promise.all(items.slice({n0}).map(x=>idbGet('gen:'+x.file.name).then(f=>!!f)))")
-            ok(L + 'slides: kept with the show (opens again without Canva)', all(kept), kept)
-            # video
-            await pg.evaluate("openCanva()"); await pg.wait_for_timeout(500)
-            n1 = await pg.evaluate("items.length")
-            await pg.click('#cvGrid .cvd >> nth=1'); await pg.click('#cvVid'); await pg.wait_for_timeout(2500)
-            r = await pg.evaluate(f"items.slice({n1}).map(x=>[x.type,x.name])")
-            ok(L + 'video: the design comes in as one video cue', r == [['video', 'Promo clip']], r)
+            ok(L + 'kept with the show (opens again without Canva)', all(kept), kept)
+            # one page, and it breathes
+            await pg.evaluate("openCanva()"); await pg.wait_for_timeout(500); n1 = await pg.evaluate("items.length")
+            await pg.click('#cvGrid .cvd >> nth=1'); await pg.click('#cvImg'); await pg.wait_for_function(DONE, timeout=60000)
+            r = await pg.evaluate(f"items.slice({n1}).map(x=>[x.type,x.name,!!x.loop])"); ok(L + 'a one-page animated design: one video cue, looping', r == [['video', 'Promo clip', True]], r)
+            # Canva cannot make a video of one page: that page still comes in, as a picture, and Cuey says so
+            st['novid'] = 3; await pg.evaluate("window.__f=[];window.__fl=flash;flash=m=>{__f.push(m);__fl(m)};openCanva()"); await pg.wait_for_timeout(500); n2 = await pg.evaluate("items.length")
+            await pg.click('#cvGrid .cvd >> nth=0'); await pg.click('#cvImg'); await pg.wait_for_function(DONE, timeout=90000); r = await pg.evaluate(f"items.slice({n2}).map(x=>x.type)"); m = await pg.evaluate("__f.join('|')")
+            ok(L + 'no video for one page: it comes in as a picture, and Cuey says so', r == ['image', 'video', 'image', 'video', 'video'] and ('still picture' in m or 'נכנסו כתמונה' in m), [r, m])
             # paid elements
             st['lic'] = True; await pg.evaluate("openCanva()"); await pg.wait_for_timeout(500)
             await pg.click('#cvGrid .cvd >> nth=1'); await pg.click('#cvImg'); await pg.wait_for_timeout(800)

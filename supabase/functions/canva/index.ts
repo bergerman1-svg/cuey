@@ -7,7 +7,7 @@
 //                                         (so an approval link started from someone else's account can't attach your Canva)
 //   status   (signed in)  → {connected}
 //   list     (signed in)  → {items, continuation}   your designs (title, thumbnail, pages)
-//   export   (signed in)  → {job}          {design_id, kind:'png'|'mp4'}
+//   export   (signed in)  → {job}          {design_id, kind:'png'|'mp4', page?}
 //   thumb    (signed in)  → {url}          a preview picture when Canva's list has none
 //   job      (signed in)  → {job}          {id} → status + download urls (one per page)
 //   file     (signed in)  → the file bytes {url} (only Canva's export / preview hosts), for browsers that can't fetch it directly
@@ -112,7 +112,9 @@ Deno.serve(async (req) => {
   if (action === "export") {
     const id = String(b?.design_id || "");
     if (!/^[A-Za-z0-9_-]{4,40}$/.test(id)) return json({ error: "bad_request" }, 400);
-    const format = b?.kind === "mp4" ? { type: "mp4", quality: "horizontal_1080p" } : { type: "png", width: 1920 };
+    const page = Number(b?.page) || 0; // one page only (each page of a design becomes its own cue)
+    const pages = Number.isInteger(page) && page >= 1 && page <= 1000 ? { pages: [page] } : {};
+    const format = b?.kind === "mp4" ? { type: "mp4", quality: "horizontal_1080p", ...pages } : { type: "png", width: 1920, ...pages };
     const r = await canva(uid, "/exports", { method: "POST", body: JSON.stringify({ design_id: id, format }) });
     return json(r.status === 200 ? { job: (r.body as any).job } : r.body, r.status);
   }
