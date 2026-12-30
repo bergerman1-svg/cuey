@@ -2398,13 +2398,13 @@ async function cvLook(vid,pic){const W=320,H=180,v=document.createElement('video
   try{v.muted=true;v.playsInline=true;v.preload='auto';
     await new Promise((ok,no)=>{const to=setTimeout(no,15000);v.onloadeddata=()=>{clearTimeout(to);ok()};v.onerror=()=>{clearTimeout(to);no()};v.src=u});
     const D=v.duration;if(!(D>0&&isFinite(D)))return {};
-    const at=t0=>new Promise((ok,no)=>{const to=setTimeout(no,8000);v.onseeked=()=>{clearTimeout(to);ok(px(v))};v.currentTime=Math.max(.001,Math.min(D-.04,t0))});
+    const at=t0=>new Promise((ok,no)=>{const to=setTimeout(no,8000);v.onseeked=()=>{clearTimeout(to);setTimeout(()=>ok(px(v)),60)}; /* on a busy computer the new picture arrives a moment after "seeked" */v.currentTime=Math.max(.001,Math.min(D-.04,t0))});
     const T=[0,.25,.6,1.2,D*.3,D*.45,D*.6,D*.7,D*.8,D*.9,D].filter((t0,i,a)=>t0<=D).sort((a,b)=>a-b),F=[];for(const t0 of T)F.push(await at(t0));
-    const L=F.length-1,moves=F.some(f=>diff(f,F[0],20)>.0006);
+    const L=F.length-1,mv=Math.max(...F.map(f=>diff(f,F[0],20))),moves=mv>.0006;
     if(!moves){let snd=false;try{const b=await new OfflineAudioContext(1,1,8000).decodeAudioData(await vid.arrayBuffer());for(let k=0;k<b.numberOfChannels&&!snd;k++){const d=b.getChannelData(k);for(let i=0;i<d.length;i+=7)if(Math.abs(d[i])>.002){snd=true;break}}}catch(e){}return {still:!snd}}
-    if(diff(F[0],F[L],20)<.0006)return {loop:true};
     const im=await createImageBitmap(pic),P=px(im);im.close();const from=T.findIndex(t0=>t0>=D*.3),d=F.map(f=>diff(f,P,40)),mn=Math.min(...d.slice(from));
     if(d[L]>.02&&d[L]>mn*2+.01){let k=L;while(k>from&&d[k]>mn*1.25+.005)k--;return {out:Math.round(T[k]*100)/100}}
+    if(diff(F[0],F[L],20)<Math.min(.004,mv*.2))return {loop:true}; /* the last frame is never exactly the first one: compared to how much the page moves */
     return {}}
   catch(e){return {}} // cannot be judged here: it stays a video, as Canva made it
   finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}}
