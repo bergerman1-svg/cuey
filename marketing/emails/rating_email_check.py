@@ -20,7 +20,7 @@ with sync_playwright() as p:
         g.set_content(tpl.H.replace('{{T}}',t)); g.wait_for_timeout(400); print(n,'overflow',g.evaluate('document.documentElement.scrollWidth')-w)
         g.screenshot(path=f'/tmp/g/e_{n}.png',full_page=True)
         if n=='m':
-            href=g.eval_on_selector_all('a.s','a=>a.map(x=>x.href)'); c.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); g2=c.new_page()
+            href=g.eval_on_selector_all('td.c a','a=>a.map(x=>x.href)'); c.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); g2=c.new_page()
             g2.goto(href[1]); g2.wait_for_function("document.getElementById('h').textContent.includes('saved')"); assert len(calls)==1 and '"s":2' in calls[0][1]
             g2.screenshot(path='/tmp/g/r1.png'); print('overflow',g2.evaluate('document.documentElement.scrollWidth')-w)
             g2.click('#stars button:nth-child(4)'); g2.wait_for_timeout(200); assert '"s":4' in calls[-1][1]

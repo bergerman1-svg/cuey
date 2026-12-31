@@ -18,7 +18,7 @@ h1{font-size:27px;line-height:1.25;margin:0 0 20px;color:#fff}
 p{margin:0}
 fieldset{border:0;padding:0;margin:0}
 .stars{display:flex;justify-content:center;gap:7px}
-.stars button{flex:1 1 0;min-width:0;max-width:56px;height:54px;border-radius:15px;border:1px solid #34363d;background:#1b1c21;color:#565862;font-size:30px;line-height:1;cursor:pointer;padding:0}
+.stars button{flex:1 1 0;min-width:0;max-width:56px;height:54px;border-radius:15px;border:1px solid #34363d;background:#1b1c21;color:#565862;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .stars button.on{background:#1d2013;border-color:#5d7410;color:#C8FF00}
 #word{min-height:26px;margin:10px 0 18px;color:#a0a0aa;font-size:15px}
 label{display:block;text-align:left;font-size:15px;margin-bottom:6px}
@@ -71,7 +71,7 @@ function paint(){[...$('stars').children].forEach((b,i)=>{b.className=i<s?'on':'
   $('word').textContent=W[s];$('send').disabled=!s;
   $('send').textContent=saved?'Send a note':'Send my rating';$('h').textContent=saved?'Thank you! Your rating is saved.':'How was Cuey for you?';$('face').hidden=!saved;
   $('noteL').textContent=s&&s<4?'What went wrong? I want to fix it. (optional)':'Anything you want to tell me? (optional)'}
-for(let i=1;i<6;i++){const b=document.createElement('button');b.type='button';b.textContent='★\uFE0E';b.setAttribute('aria-label',i+(i>1?' stars':' star')+', '+W[i]);b.onclick=()=>{s=i;paint();save()};$('stars').append(b)}
+for(let i=1;i<6;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="12 12 40 40" width="38" height="38" aria-hidden="true"><polygon points="32.00,16.62 36.20,27.85 48.17,28.37 38.79,35.83 41.99,47.38 32.00,40.76 22.01,47.38 25.21,35.83 15.83,28.37 27.80,27.85" fill="currentColor"/></svg>';b.setAttribute('aria-label',i+(i>1?' stars':' star')+', '+W[i]);b.onclick=()=>{s=i;paint();save()};$('stars').append(b)}
 // saves the star as it is now; one save at a time, the last star wins
 let busy=false;
 async function save(){if(busy||saved===s)return;busy=true;const now=s;$('err').hidden=true;
