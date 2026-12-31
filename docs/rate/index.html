@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Rate Cuey</title>
+<link rel="icon" href="../favicon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(900px 500px at 50% 0,#1b2408,#0a0a0c 70%);color:#d6d6dc;font:17px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center}
+main{width:100%;max-width:480px}
+.logo{width:150px;display:block;margin:0 auto 26px}
+.card{background:#15161a;border:1px solid #2a2b31;border-radius:22px;padding:32px 22px}
+h1{font-size:27px;line-height:1.25;margin:0 0 20px;color:#fff}
+p{margin:0}
+fieldset{border:0;padding:0;margin:0}
+.stars{display:flex;justify-content:center;gap:7px}
+.stars button{flex:1 1 0;min-width:0;max-width:56px;height:54px;border-radius:15px;border:1px solid #34363d;background:#1b1c21;color:#565862;font-size:30px;line-height:1;cursor:pointer;padding:0}
+.stars button.on{background:#1d2013;border-color:#5d7410;color:#C8FF00}
+#word{min-height:26px;margin:10px 0 18px;color:#a0a0aa;font-size:15px}
+label{display:block;text-align:left;font-size:15px;margin-bottom:6px}
+textarea{width:100%;min-height:96px;resize:vertical;border-radius:14px;border:1px solid #34363d;background:#0c0c0f;color:#fff;font:inherit;font-size:16px;padding:12px 14px}
+.go{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#C8FF00;color:#0a0a0c;font:inherit;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid #FF7A1A;outline-offset:2px}
+#err{color:#ffb089;margin-top:14px;font-size:15px}
+.avi{width:92px;height:92px;border-radius:50%;border:3px solid #C8FF00;margin:0 auto 18px;display:block}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="../logo-full.png" alt="Cuey">
+<div class="card">
+  <form id="rate" hidden>
+    <h1>How was Cuey for you?</h1>
+    <fieldset aria-label="Your rating"><div class="stars" id="stars"></div></fieldset>
+    <div id="word" aria-live="polite"></div>
+    <label for="note" id="noteL">Anything you want to tell me? (optional)</label>
+    <textarea id="note" maxlength="1000"></textarea>
+    <button class="go" id="send" disabled>Send my rating</button>
+  </form>
+  <div id="off" hidden>
+    <h1>Stop these emails?</h1>
+    <p>You won’t get emails like this from me again. Emails you ask for, such as sign-in links, still arrive.</p>
+    <button class="go" id="offGo" type="button">Yes, stop them</button>
+  </div>
+  <div id="done" hidden tabindex="-1">
+    <img class="avi" src="../email/avi.jpg" alt="Avi Berger">
+    <h1 id="doneH"></h1><p id="doneP"></p>
+  </div>
+  <div id="bad" hidden><h1>This link doesn’t work</h1><p>Please open it again from the email, or write to <a href="mailto:hello@cuey.live" style="color:#C8FF00">hello@cuey.live</a>.</p></div>
+  <p id="err" role="alert" hidden>That didn’t go through. Check your internet and try again.</p>
+</div>
+</main>
+<script>
+// The rating is saved only when the person presses Send: mail scanners open every link by themselves.
+const API='https://lgemvnntlgasxhrpsdww.supabase.co/rest/v1/rpc/',KEY='sb_publishable_h4rKk5eB9He62to_-CnpJg_Y0KwJmby';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),T=q.get('t')||'';
+let s=Math.min(5,Math.max(0,parseInt(q.get('s'),10)||0));
+const W=['','Poor','Not great','OK','Good','Excellent'];
+const show=i=>{for(const x of ['rate','off','done','bad'])$(x).hidden=x!==i};
+async function call(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status);return r.json()}
+function paint(){[...$('stars').children].forEach((b,i)=>{b.className=i<s?'on':'';b.setAttribute('aria-pressed',i+1===s)});
+  $('word').textContent=W[s];$('send').disabled=!s;
+  $('noteL').textContent=s&&s<4?'What went wrong? I want to fix it. (optional)':'Anything you want to tell me? (optional)'}
+for(let i=1;i<6;i++){const b=document.createElement('button');b.type='button';b.textContent='★\uFE0E';b.setAttribute('aria-label',i+(i>1?' stars':' star')+', '+W[i]);b.onclick=()=>{s=i;paint()};$('stars').append(b)}
+async function run(btn,fn,body,h,p){btn.disabled=true;$('err').hidden=true;
+  try{if(await call(fn,body)!=='ok')return show('bad');$('doneH').textContent=h;$('doneP').textContent=p;show('done');$('done').focus()}
+  catch(e){$('err').hidden=false;btn.disabled=false}}
+$('rate').onsubmit=e=>{e.preventDefault();if(s)run($('send'),'rate_from_mail',{t:T,s,n:$('note').value},'Thank you!',s<4?'I’m sorry it wasn’t better. Thank you for telling me. Avi':'It means a lot to me. Avi')};
+$('offGo').onclick=()=>run($('offGo'),'mail_opt_out',{t:T},'Done','You won’t get emails like this again.');
+paint();show(!/^[0-9a-f-]{36}$/i.test(T)?'bad':q.get('off')?'off':'rate');
+</script>
+</body>
+</html>
