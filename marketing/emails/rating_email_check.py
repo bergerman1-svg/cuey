@@ -1,5 +1,5 @@
-import sys; sys.path.insert(0,'/tmp/g')
-import tpl,json
+import sys; sys.path.insert(0,__file__.rsplit('/',1)[0])
+import rating_email as tpl
 from playwright.sync_api import sync_playwright
 D='/home/claude/siteclean/docs/'; t='11111111-1111-4111-8111-111111111111'
 calls=[]
@@ -20,11 +20,12 @@ with sync_playwright() as p:
         g.set_content(tpl.H.replace('{{T}}',t)); g.wait_for_timeout(400); print(n,'overflow',g.evaluate('document.documentElement.scrollWidth')-w)
         g.screenshot(path=f'/tmp/g/e_{n}.png',full_page=True)
         if n=='m':
-            href=g.eval_on_selector_all('a.s','a=>a.map(x=>x.href)'); g2=c.new_page()
-            g2.goto(href[1]); g2.wait_for_timeout(300); assert not calls,'saved without a press'
+            href=g.eval_on_selector_all('a.s','a=>a.map(x=>x.href)'); c.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})"); g2=c.new_page()
+            g2.goto(href[1]); g2.wait_for_function("document.getElementById('h').textContent.includes('saved')"); assert len(calls)==1 and '"s":2' in calls[0][1]
             g2.screenshot(path='/tmp/g/r1.png'); print('overflow',g2.evaluate('document.documentElement.scrollWidth')-w)
-            mode['s']=500; g2.click('#send'); g2.wait_for_selector('#err:visible'); mode['s']=200
-            g2.fill('#note','hello'); g2.click('#send'); g2.wait_for_selector('#done:visible'); g2.screenshot(path='/tmp/g/r2.png')
+            g2.click('#stars button:nth-child(4)'); g2.wait_for_timeout(200); assert '"s":4' in calls[-1][1]
+            mode['s']=500; g2.fill('#note','hello'); g2.click('#send'); g2.wait_for_selector('#err:visible'); mode['s']=200
+            g2.click('#send'); g2.wait_for_selector('#done:visible'); assert 'hello' in calls[-1][1]; g2.screenshot(path='/tmp/g/r2.png')
             g3=c.new_page(); g3.goto('https://cuey.live/rate/#t='+t+'&off=1'); g3.screenshot(path='/tmp/g/r3.png'); g3.click('#offGo'); g3.wait_for_selector('#done:visible')
             g4=c.new_page(); g4.goto('https://cuey.live/rate/'); assert g4.is_visible('#bad'); print(calls)
     b.close()

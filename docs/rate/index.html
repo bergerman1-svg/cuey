@@ -35,7 +35,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #FF7A1A;outline-of
 <img class="logo" src="../logo-full.png" alt="Cuey">
 <div class="card">
   <form id="rate" hidden>
-    <h1>How was Cuey for you?</h1>
+    <img class="avi" id="face" src="../email/avi.jpg" alt="Avi Berger" hidden>
+    <h1 id="h">How was Cuey for you?</h1>
     <fieldset aria-label="Your rating"><div class="stars" id="stars"></div></fieldset>
     <div id="word" aria-live="polite"></div>
     <label for="note" id="noteL">Anything you want to tell me? (optional)</label>
@@ -56,10 +57,11 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #FF7A1A;outline-of
 </div>
 </main>
 <script>
-// The rating is saved only when the person presses Send: mail scanners open every link by themselves.
+// One tap in the mail is enough: the star is saved when the page is really on a screen for a moment.
+// (Mail scanners that only fetch the link never get here; the key and the star are after the #.) The star can still be changed.
 const API='https://lgemvnntlgasxhrpsdww.supabase.co/rest/v1/rpc/',KEY='sb_publishable_h4rKk5eB9He62to_-CnpJg_Y0KwJmby';
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),T=q.get('t')||'';
-let s=Math.min(5,Math.max(0,parseInt(q.get('s'),10)||0));
+let saved=0,s=Math.min(5,Math.max(0,parseInt(q.get('s'),10)||0));
 const W=['','Poor','Not great','OK','Good','Excellent'];
 const show=i=>{for(const x of ['rate','off','done','bad'])$(x).hidden=x!==i};
 async function call(fn,body){
@@ -67,14 +69,23 @@ async function call(fn,body){
   if(!r.ok)throw Error(r.status);return r.json()}
 function paint(){[...$('stars').children].forEach((b,i)=>{b.className=i<s?'on':'';b.setAttribute('aria-pressed',i+1===s)});
   $('word').textContent=W[s];$('send').disabled=!s;
+  $('send').textContent=saved?'Send a note':'Send my rating';$('h').textContent=saved?'Thank you! Your rating is saved.':'How was Cuey for you?';$('face').hidden=!saved;
   $('noteL').textContent=s&&s<4?'What went wrong? I want to fix it. (optional)':'Anything you want to tell me? (optional)'}
-for(let i=1;i<6;i++){const b=document.createElement('button');b.type='button';b.textContent='★\uFE0E';b.setAttribute('aria-label',i+(i>1?' stars':' star')+', '+W[i]);b.onclick=()=>{s=i;paint()};$('stars').append(b)}
+for(let i=1;i<6;i++){const b=document.createElement('button');b.type='button';b.textContent='★\uFE0E';b.setAttribute('aria-label',i+(i>1?' stars':' star')+', '+W[i]);b.onclick=()=>{s=i;paint();save()};$('stars').append(b)}
+// saves the star as it is now; one save at a time, the last star wins
+let busy=false;
+async function save(){if(busy||saved===s)return;busy=true;const now=s;$('err').hidden=true;
+  try{if(await call('rate_from_mail',{t:T,s:now,n:''})!=='ok'){show('bad');return}saved=now;paint()}
+  catch(e){$('err').hidden=false}finally{busy=false}
+  if(saved&&saved!==s)save()}
 async function run(btn,fn,body,h,p){btn.disabled=true;$('err').hidden=true;
   try{if(await call(fn,body)!=='ok')return show('bad');$('doneH').textContent=h;$('doneP').textContent=p;show('done');$('done').focus()}
   catch(e){$('err').hidden=false;btn.disabled=false}}
 $('rate').onsubmit=e=>{e.preventDefault();if(s)run($('send'),'rate_from_mail',{t:T,s,n:$('note').value},'Thank you!',s<4?'I’m sorry it wasn’t better. Thank you for telling me. Avi':'It means a lot to me. Avi')};
 $('offGo').onclick=()=>run($('offGo'),'mail_opt_out',{t:T},'Done','You won’t get emails like this again.');
-paint();show(!/^[0-9a-f-]{36}$/i.test(T)?'bad':q.get('off')?'off':'rate');
+paint();
+if(s&&!q.get('off')&&!navigator.webdriver){const go=()=>{if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',go);setTimeout(save,700)}};document.addEventListener('visibilitychange',go);go()}
+show(!/^[0-9a-f-]{36}$/i.test(T)?'bad':q.get('off')?'off':'rate');
 </script>
 </body>
 </html>
